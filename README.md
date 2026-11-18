@@ -1,5 +1,6 @@
-# CE355_Final_Team_3
+# Draw in 3D
 Satviki Madaan, Katie Jiang
 Final Project for COMP_ENG 355 (Fall 2026)
 
-[Link to Report]()
+# System Architecture
+![Initial Design Architecture](./docs/assets/diagram.svg)
