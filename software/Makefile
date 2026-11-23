@@ -3,7 +3,7 @@ CFLAGS ?= -O2 -std=c99 -Wall -Wextra
 LDLIBS  = -lm
 
 TARGET = model
-OUT    = out.ppm
+FRAMES = frames
 HEX    = frame.hex
 
 .PHONY: all run view clean
@@ -14,10 +14,12 @@ $(TARGET): main.c
 	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
 
 run: $(TARGET)
+	mkdir -p $(FRAMES)
 	./$(TARGET)
 
+# Opens every frame in Preview; arrow keys step through the animation.
 view: run
-	open $(OUT)
+	open $(FRAMES)/*.ppm
 
 clean:
-	rm -f $(TARGET) $(OUT) $(HEX)
+	rm -rf $(TARGET) $(FRAMES) $(HEX) out.ppm

@@ -8,10 +8,10 @@ Goals:
 2. 3D rendering of multiple objects
     - **Status: not started.** There is one hard-coded cube, and its vertex and triangle arrays are local to `main()`.
     - Needed: a list of objects, each with its own mesh and transform, and a z-buffer or depth sort so overlapping objects draw correctly.
-2. changing the position of the 3D rendering/direction
+3. changing the position of the 3D rendering/direction
     - **Status: partial.** The only translation is a fixed push along z (`CAM_Z = 4`). The cube is always centered on screen.
     - Not done: moving objects in x/y, camera position or direction, and any input that changes these. All values are compile-time constants.
-3. making the 3D rendering rotate
+4. making the 3D rendering rotate
     - **Status: partial.** Rotation about Y then X is implemented. The angles are whole steps of a 256-entry sine table (about 1.4 degrees each), currently 24 and 16.
     - Not done: animation. The program renders one fixed frame. Rotating needs a loop that changes the angle and writes a sequence of frames.
 
