@@ -1,12 +1,48 @@
 // SOFTWARE REFERENCE MODEL
 // Renders a rotated wireframe cube into a 640x480 framebuffer -> out.ppm
+//
+// All geometry math is fixed-point so the model can match the VHDL bit for
+// bit. Floating point appears only in init_sin_lut(), which stands in for
+// the ROM contents the hardware will load.
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <math.h>
 
 #define W 640
 #define H 480
 static unsigned char fb[H][W][3];          // RGB888 framebuffer
+
+// ---------------------------------------------------------------------------
+// Q16.16 fixed point: 16 integer bits, 16 fraction bits, two's complement.
+// ---------------------------------------------------------------------------
+typedef int32_t fix;
+#define FRAC 16
+#define ONE  (1 << FRAC)
+#define I2F(i) ((fix)(i) * ONE)
+
+// 32x32 -> 64-bit product, then drop 16 fraction bits. The >> on a negative
+// value is an arithmetic shift (rounds toward -inf), the same as
+// shift_right() on a VHDL signed.
+static fix fmul(fix a, fix b) {
+    return (fix)(((int64_t)a * b) >> FRAC);
+}
+
+// ---------------------------------------------------------------------------
+// Sine lookup table: angles are integers, LUT_N steps per full turn.
+// cos(a) = sin(a + quarter turn), so one table serves both.
+// ---------------------------------------------------------------------------
+#define LUT_BITS 8
+#define LUT_N    (1 << LUT_BITS)          // 256 steps = ~1.4 degrees each
+#define PI       3.14159265358979323846
+static fix sin_lut[LUT_N];
+
+static void init_sin_lut(void) {
+    for (int i = 0; i < LUT_N; i++)
+        sin_lut[i] = (fix)lround(sin(2.0 * PI * i / LUT_N) * ONE);
+}
+static fix fsin(int a) { return sin_lut[a & (LUT_N - 1)]; }
+static fix fcos(int a) { return sin_lut[(a + LUT_N / 4) & (LUT_N - 1)]; }
 
 static void put(int x, int y, int r, int g, int b) {
     if (x < 0 || x >= W || y < 0 || y >= H) return;
@@ -28,30 +64,54 @@ static void line(int x0, int y0, int x1, int y1) {
 }
 
 int main(void) {
-    float v[8][3] = {{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},
-                     {-1,-1, 1},{1,-1, 1},{1,1, 1},{-1,1, 1}};
-    int e[12][2] = {{0,1},{1,2},{2,3},{3,0},{4,5},{5,6},
-                    {6,7},{7,4},{0,4},{1,5},{2,6},{3,7}};
+    init_sin_lut();
+
+    int v[8][3] = {{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},
+                   {-1,-1, 1},{1,-1, 1},{1,1, 1},{-1,1, 1}};
+    // Triangle mesh: 2 per face. Winding is counter-clockwise when the
+    // face is viewed from OUTSIDE the cube (right-hand rule -> outward
+    // normal), so back-face culling can be added from the sign of the
+    // screen-space area alone.
+    int t[12][3] = {
+        {0,3,2},{0,2,1},   // z = -1
+        {4,5,6},{4,6,7},   // z = +1
+        {0,4,7},{0,7,3},   // x = -1
+        {1,2,6},{1,6,5},   // x = +1
+        {0,1,5},{0,5,4},   // y = -1
+        {3,7,6},{3,6,2},   // y = +1
+    };
     int sx[8], sy[8];
-    float a = 0.6f, b = 0.4f;               // rotation angles (Y, X)
+
+    // Rotation angles in LUT steps (2*pi / 256 rad each)
+    int a = 24, b = 16;                     // about Y ~0.59 rad, about X ~0.39 rad
+    fix ca = fcos(a), sa = fsin(a);
+    fix cb = fcos(b), sb = fsin(b);
+    const fix CAM_Z = I2F(4);               // push cube in front of camera
+    const int F     = 300;                  // focal length in pixels
 
     // step 1 - 3D transform + perspective projection
     for (int i = 0; i < 8; i++) {
-        float x = v[i][0], y = v[i][1], z = v[i][2];
+        fix x = I2F(v[i][0]), y = I2F(v[i][1]), z = I2F(v[i][2]);
         // rotate about Y, then X
-        float x1 =  x*cosf(a) + z*sinf(a), z1 = -x*sinf(a) + z*cosf(a);
-        float y1 =  y*cosf(b) - z1*sinf(b), z2 =  y*sinf(b) + z1*cosf(b);
-        z2 += 4.0f;                          // push in front of camera
-        // perspective projection: divide by depth
-        float f = 300.0f;                    // focal length in pixels
-        sx[i] = (int)(W/2 + f * x1 / z2);
-        sy[i] = (int)(H/2 - f * y1 / z2);
+        fix x1 =  fmul(x, ca) + fmul(z, sa);
+        fix z1 = -fmul(x, sa) + fmul(z, ca);
+        fix y1 =  fmul(y, cb) - fmul(z1, sb);
+        fix z2 =  fmul(y, sb) + fmul(z1, cb) + CAM_Z;
+        // Perspective divide. F * x1 / z2: the Q16.16 scales cancel, so the
+        // quotient is already whole pixels. C integer division truncates
+        // toward zero; the VHDL divider must do the same.
+        sx[i] = W/2 + (int)(((int64_t)F * x1) / z2);
+        sy[i] = H/2 - (int)(((int64_t)F * y1) / z2);
     }
 
     // step 2 - rasterize (wireframe for now)
     // TODO: filled triangles with edge functions + z-buffer
-    for (int i = 0; i < 12; i++)
-        line(sx[e[i][0]], sy[e[i][0]], sx[e[i][1]], sy[e[i][1]]);
+    for (int i = 0; i < 12; i++) {
+        for (int k = 0; k < 3; k++) {
+            int a0 = t[i][k], a1 = t[i][(k + 1) % 3];
+            line(sx[a0], sy[a0], sx[a1], sy[a1]);
+        }
+    }
 
     FILE *fp = fopen("out.ppm", "wb");
     if (!fp) { perror("out.ppm"); return 1; }
