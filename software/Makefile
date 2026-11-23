@@ -4,6 +4,7 @@ LDLIBS  = -lm
 
 TARGET = model
 OUT    = out.ppm
+HEX    = frame.hex
 
 .PHONY: all run view clean
 
@@ -19,4 +20,4 @@ view: run
 	open $(OUT)
 
 clean:
-	rm -f $(TARGET) $(OUT)
+	rm -f $(TARGET) $(OUT) $(HEX)

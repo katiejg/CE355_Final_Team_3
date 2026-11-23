@@ -1,5 +1,7 @@
 // SOFTWARE REFERENCE MODEL
-// Renders a rotated wireframe cube into a 640x480 framebuffer -> out.ppm
+// Renders a rotated wireframe cube into a 640x480 framebuffer.
+//   out.ppm   - image to look at
+//   frame.hex - RGB686 frame-buffer contents for the VHDL testbench
 //
 // All geometry math is fixed-point so the model can match the VHDL bit for
 // bit. Floating point appears only in init_sin_lut(), which stands in for
@@ -63,6 +65,25 @@ static void line(int x0, int y0, int x1, int y1) {
     }
 }
 
+// Same bit layout as pack686() in pixel_pkg.vhd:
+//   [19:14] = R[7:2]   [13:6] = G[7:0]   [5:0] = B[7:2]
+static uint32_t pack686(const unsigned char p[3]) {
+    return ((uint32_t)(p[0] >> 2) << 14) | ((uint32_t)p[1] << 6) | (p[2] >> 2);
+}
+
+// Frame-buffer image for the testbench: one RGB686 word per line as 5 hex
+// digits (exactly 20 bits, so hread() fills a std_logic_vector(19 downto 0)),
+// in frame-buffer address order: addr = row*640 + col, 307200 lines.
+static int write_hex(const char *path) {
+    FILE *fp = fopen(path, "w");
+    if (!fp) { perror(path); return 1; }
+    for (int y = 0; y < H; y++)
+        for (int x = 0; x < W; x++)
+            fprintf(fp, "%05X\n", (unsigned)pack686(fb[y][x]));
+    fclose(fp);
+    return 0;
+}
+
 int main(void) {
     init_sin_lut();
 
@@ -118,5 +139,6 @@ int main(void) {
     fprintf(fp, "P6\n%d %d\n255\n", W, H);
     fwrite(fb, 1, sizeof fb, fp);
     fclose(fp);
-    return 0;
+
+    return write_hex("frame.hex");
 }
