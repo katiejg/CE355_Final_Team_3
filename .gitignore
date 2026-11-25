@@ -1,2 +1,11 @@
-# synthesis vhdl files - already in /vhdl/
+# SOFTWARE
+# Graphics Editor
+/software/graphics_editor/*.exe
+/software/graphics_editor/build
+/software/graphics_editor/-p
+/software/graphics_editor/*.ppm
+/software/graphics_editor/*.png
+
+# SYNTHESIS
+# Synthesis VHDL files - already in /vhdl/
 /syn/*.vhd
