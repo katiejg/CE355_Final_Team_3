@@ -1,5 +1,6 @@
 #include "tri_setup.h"
 #include "framebuffer.h"
+#include "sin_rom.h"
 
 // Light direction (0.3, 0.5, -0.8) from gp3d.c, normalised, in Q8 (|L| ~ 256).
 // -z points toward the viewer.
@@ -38,31 +39,36 @@ void tri_corners(const VertStore *vs, uint16_t id, const ScreenVert *c[3]) {
     if (flip) { const ScreenVert *t = c[1]; c[1] = c[2]; c[2] = t; }
 }
 
-static uint32_t shade_color(const ScreenVert *a, const ScreenVert *b,
-                            const ScreenVert *c) {
-    int64_t ux = b->px - a->px, uy = b->py - a->py, uz = b->pz - a->pz;
-    int64_t wx = c->px - a->px, wy = c->py - a->py, wz = c->pz - a->pz;
-    int64_t n[3] = { uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx };
-    // Shift big normals down so n.n can't overflow 64 bits (direction kept)
-    while (abs64(n[0]) > (1 << 30) || abs64(n[1]) > (1 << 30) || abs64(n[2]) > (1 << 30))
-        for (int k = 0; k < 3; k++) n[k] >>= 1;
+// Flat shade from the shape's stored unit normal, rotated by this frame's
+// angles (same rotation as transform: Y, then X). The normal is unit length
+// (Q2.10), so |n . L| needs no square root and no divide:
+//   shade = AMBIENT + DIFFUSE * |n . L| / (1024 * 256)
+typedef struct { fix ca, sa, cb, sb; } Rot;
 
-    uint32_t len = isqrt64((uint64_t)(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]));
-    uint32_t shade = AMBIENT;
-    if (len) {
-        uint64_t dot = (uint64_t)abs64(n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
-        shade += (uint32_t)((DIFFUSE * dot) / ((uint64_t)len * 256));
-        if (shade > 255) shade = 255;
-    }
-    uint32_t r = ((OBJ_COLOR >> 16) & 0xFF) * shade >> 8;
-    uint32_t g = ((OBJ_COLOR >>  8) & 0xFF) * shade >> 8;
-    uint32_t bl = (OBJ_COLOR & 0xFF) * shade >> 8;
-    return pack686((r << 16) | (g << 8) | bl);
+static uint32_t shade_color(const NormalStore *ns, const Rot *r,
+                            int layer, int j, int i, int half) {
+    const int16_t *n0 = ns->n[NORM_ADDR(j, i, half)];
+    fix nx = n0[0], ny = n0[1];
+    fix nz = layer ? -n0[2] : n0[2];          // back surface: mirror in z
+    fix x1 =  fmul(nx, r->ca) + fmul(nz, r->sa);
+    fix z1 = -fmul(nx, r->sa) + fmul(nz, r->ca);
+    fix y1 =  fmul(ny, r->cb) - fmul(z1, r->sb);
+    fix z2 =  fmul(ny, r->sb) + fmul(z1, r->cb);
+
+    int64_t dot = abs64(x1 * LIGHT[0] + y1 * LIGHT[1] + z2 * LIGHT[2]);
+    uint32_t shade = AMBIENT + (uint32_t)((DIFFUSE * dot) >> (NORM_FRAC + 8));
+    if (shade > 255) shade = 255;
+
+    uint32_t cr = ((OBJ_COLOR >> 16) & 0xFF) * shade >> 8;
+    uint32_t cg = ((OBJ_COLOR >>  8) & 0xFF) * shade >> 8;
+    uint32_t cb = (OBJ_COLOR & 0xFF) * shade >> 8;
+    return pack686((cr << 16) | (cg << 8) | cb);
 }
 
 // Set up one triangle (layer, cell j/i, half) if it's visible. Returns 1 if
 // an entry was written.
-static int emit(TriStore *ts, const VertStore *vs, int layer, int j, int i, int half) {
+static int emit(TriStore *ts, const VertStore *vs, const NormalStore *ns,
+                const Rot *r, int layer, int j, int i, int half) {
     if (ts->count >= MAX_TRIS) return 0;
 
     const ScreenVert *c[3];
@@ -99,15 +105,23 @@ static int emit(TriStore *ts, const VertStore *vs, int layer, int j, int i, int 
     // determinant). One divide per slope per triangle, none per pixel.
     int64_t dx1 = b->sx - a->sx, dy1 = b->sy - a->sy, dz1 = b->z - a->z;
     int64_t dx2 = d->sx - a->sx, dy2 = d->sy - a->sy, dz2 = d->z - a->z;
-    t->dzdx = sat_slope((dz1 * dy2 - dz2 * dy1) / area);
-    t->dzdy = sat_slope((dx1 * dz2 - dx2 * dz1) / area);
+    int64_t numzx = dz1 * dy2 - dz2 * dy1, numzy = dx1 * dz2 - dx2 * dz1;
+    CHECK_SBITS("slope divide numerator (dzdx)", numzx, DIV_NUMER_BITS);
+    CHECK_SBITS("slope divide numerator (dzdy)", numzy, DIV_NUMER_BITS);
+    CHECK_SBITS("slope divide denominator (area)", area, DIV_DENOM_BITS);
+    CHECK_SBITS("slope dzdx", numzx / area, SLOPE_BITS);
+    CHECK_SBITS("slope dzdy", numzy / area, SLOPE_BITS);
+    t->dzdx = sat_slope(numzx / area);
+    t->dzdy = sat_slope(numzy / area);
 
-    t->color = shade_color(a, b, d);
+    t->color = shade_color(ns, r, layer, j, i, half);
     ts->count++;
     return 1;
 }
 
-void tri_setup_build(const HeightGrid *g, const VertStore *vs, TriStore *ts) {
+void tri_setup_build(const HeightGrid *g, const NormalStore *ns, const VertStore *vs,
+                     int ry, int rx, TriStore *ts) {
+    Rot r = { cos_rom(ry), sin_rom(ry), cos_rom(rx), sin_rom(rx) };
     ts->count = 0;
     for (int layer = 0; layer < 2; layer++)
         for (int j = 0; j < GRID - 1; j++) {
@@ -123,7 +137,7 @@ void tri_setup_build(const HeightGrid *g, const VertStore *vs, TriStore *ts) {
                 if (!(g->inside[j][i]     && g->inside[j][i + 1] &&
                       g->inside[j + 1][i] && g->inside[j + 1][i + 1])) continue;
                 for (int half = 0; half < 2; half++) {
-                    if (!emit(ts, vs, layer, j, i, half)) continue;
+                    if (!emit(ts, vs, ns, &r, layer, j, i, half)) continue;
                     const TriEntry *t = &ts->t[ts->count - 1];
                     if (t->ymin < grp->ymin) grp->ymin = t->ymin;
                     if (t->ymax > grp->ymax) grp->ymax = t->ymax;

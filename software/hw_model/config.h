@@ -33,6 +33,12 @@
 // Each grid cell = 2 triangles on the front + 2 on the back.
 #define MAX_TRIS (4 * (GRID - 1) * (GRID - 1))   // 3844
 
+// ---- VHDL widths (see vhdl/3d-render-vhdl-status.md) ----
+#define DIV_NUMER_BITS 40             // shared lpm_divide: numerator (Q10)
+#define DIV_DENOM_BITS 32             //                    denominator
+#define SQRT_IN_BITS   40             // shared altsqrt radicand (Q9)
+#define DEPTH_BITS     27             // z in vertex store + line z-buffer (Q6)
+
 // ---- colors (RGB888; packed to RGB686 on the way into the frame buffer) ----
 #define BG_COLOR  0x202028
 #define OBJ_COLOR 0xE0A040

@@ -10,7 +10,7 @@ OBJS   = $(SRCS:%.c=$(BUILD)/%.o)
 
 POINTS ?= points/blob.txt
 
-.PHONY: all run view mif clean
+.PHONY: all run view mif dump clean
 
 all: $(TARGET)
 
@@ -35,6 +35,14 @@ view: run
 # Sine ROM contents for the VHDL
 mif: $(TARGET)
 	./$(TARGET) --mif sin_rom.mif
+
+# Reference data for the VHDL testbenches (VHDL status, Q20), plus the sine
+# table package. make dump POINTS=points/star.txt for another shape.
+RENDER3D = ../../vhdl/render3d
+dump: $(TARGET)
+	mkdir -p frames $(RENDER3D)/tb_data
+	./$(TARGET) --vhdl-sin $(RENDER3D)/sin_table_pkg.vhd
+	./$(TARGET) --dump $(RENDER3D)/tb_data $(POINTS)
 
 clean:
 	rm -rf $(BUILD) $(TARGET) frames frame.hex sin_rom.mif

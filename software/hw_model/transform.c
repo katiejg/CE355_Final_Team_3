@@ -1,8 +1,6 @@
 #include "transform.h"
 #include "sin_rom.h"
 
-#define Q4_SHIFT (FRAC - 4)    // Q16.16 -> Q4 for the shading normal
-
 void transform_grid(const HeightGrid *g, int ry, int rx, VertStore *vs) {
     fix ca = cos_rom(ry), sa = sin_rom(ry);
     fix cb = cos_rom(rx), sb = sin_rom(rx);
@@ -35,12 +33,14 @@ void transform_grid(const HeightGrid *g, int ry, int rx, VertStore *vs) {
 
                 // Perspective divide: the Q16.16 scales cancel, so the
                 // quotient is whole px. Truncates toward zero, like C.
-                v->sx = SCREEN_W / 2 + (int32_t)(((int64_t)FOCAL * x1) / z2);
-                v->sy = SCREEN_H / 2 - (int32_t)(((int64_t)FOCAL * y1) / z2);
+                int64_t numx = (int64_t)FOCAL * x1, numy = (int64_t)FOCAL * y1;
+                CHECK_SBITS("transform divide numerator FOCAL*x1", numx, DIV_NUMER_BITS);
+                CHECK_SBITS("transform divide numerator FOCAL*y1", numy, DIV_NUMER_BITS);
+                CHECK_SBITS("transform divide denominator z2", z2, DIV_DENOM_BITS);
+                CHECK_SBITS("vertex depth z2", z2, DEPTH_BITS);
+                v->sx = SCREEN_W / 2 + (int32_t)(numx / z2);
+                v->sy = SCREEN_H / 2 - (int32_t)(numy / z2);
                 v->z  = z2;
-                v->px = x1 >> Q4_SHIFT;
-                v->py = y1 >> Q4_SHIFT;
-                v->pz = z2 >> Q4_SHIFT;
                 v->valid = 1;
             }
 }

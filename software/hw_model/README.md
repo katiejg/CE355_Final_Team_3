@@ -11,6 +11,7 @@ make run                              # Katie's blob -> frames/000..031.ppm + fr
 make run POINTS=points/l_shape.txt    # any file of "x y" lines, up to 32 points
 make view                             # run, then open the frames in Preview
 make mif                              # sin_rom.mif for the VHDL sine ROM
+make dump                             # testbench data + sin_table_pkg.vhd into ../../vhdl/render3d/
 ```
 
 Scope, status, run commands and open decisions are tracked in
@@ -38,9 +39,11 @@ Scope, status, run commands and open decisions are tracked in
 | `vertex_buffer.c` | vertex register file | `cursor_x`, `cursor_y`, `place` → 32 points + count | 32 × 20 bits | none |
 | `stroke.c` | curve generator | points → ≤256 outline points | weight ROM 8 × 4 | 4 multiply-adds per point, exact integer weights |
 | `inflate.c` | inflate FSM | outline → 32 × 32 inside mask + heights | 2 grid RAMs (1024 words) | inside test: 2 mults per edge; chamfer: adds/mins; heights: `isqrt` |
+| `normals.c` | part of shape_builder (`normals_gen`) | height grid → unit normal per front triangle (Q2.10) | 2048 × 36 bits | per triangle, once per shape: 1 `isqrt`, 3 divides |
+| `dump.c` | — (software only) | every stage → hex files for the VHDL testbenches (`make dump`) | — | — |
 | `sin_rom.c` | sine ROM | angle → sin, cos | 256 × 18 bits (`sin_rom.mif`) | none |
 | `transform.c` | vertex pipeline | grid + angles → screen x, y, depth | 2 × 1024 vertices | 6 mults, 3 adds, 2 divides per vertex |
-| `tri_setup.c` | triangle setup FSM | screen vertices → slim triangle entries + 62 group boxes | ≤3844 × ~99 bits; 62 × ~42 bits | per triangle: 2 divides (depth slopes), 1 `isqrt` + 1 divide (shade) |
+| `tri_setup.c` | triangle setup FSM | screen vertices → slim triangle entries + 62 group boxes | ≤3844 × ~115 bits; 62 × ~42 bits | per triangle: 2 divides (depth slopes); shade = rotate the stored normal + 1 dot product |
 | `raster.c` | scanline rasterizer | groups → triangles → corners (from vertex store) → one row at a time | 640 depth + 640 colour (line buffers) | per line: group + triangle range checks; per pixel: 3 edge + 1 depth accumulator, compares |
 | `framebuffer.c` | existing `bram` + `pixel_pkg` | rows → RGB686 frame | 640 × 480 × 20 bits | `pack686` / `unpack686` |
 | `main.c` | top level + control FSM | — | — | — |
@@ -56,7 +59,7 @@ Scope, status, run commands and open decisions are tracked in
 | Orthographic projection | Perspective (`FOCAL = CAM_DIST`, so 1:1 when facing the camera) | Matches the earlier model; costs a divider |
 | Full-screen float z-buffer | One-line z-buffer, scanline order | Full z-buffer (~4.9 Mbit) doesn't fit beside the frame buffer |
 | Depth from barycentric weights (3 divides per pixel) | Depth plane slopes set up once per triangle | No per-pixel divides |
-| Shade with float `sqrt` | Integer normal, `isqrt`, one divide per triangle | Same look, integer only |
+| Shade with float `sqrt`, every frame | Unit normal per triangle computed once per shape (`normals.c`), rotated each frame | Same look (≤ 2/255 difference), no square root or shading divide per frame |
 
 ## Open questions for the VHDL
 
@@ -64,11 +67,12 @@ Scope, status, run commands and open decisions are tracked in
   triangles: ~2.2 ms for the blob, ~8 ms for the biggest square (measured,
   100 MHz, check pass only), against a 16.7 ms frame. Details and the memory
   trade-offs are in [`sw-hw-model-status.md`](sw-hw-model-status.md).
-- **Tearing.** There is only room for one frame buffer, so redrawing while it
-  is displayed can tear. Options: draw only during vertical blanking, or
-  accept it.
+- **Tearing.** Decided for the VHDL: no frame buffer for the object. Each
+  line is drawn just before HDMI shows it ("race the beam") into two line
+  buffers, so there is nothing to tear. The C framebuffer is only for
+  checking output.
 - **Grid resolution.** 32 × 32 makes the edges visibly blocky. A 64 × 64 grid
   is 4× the triangles and setup RAM.
-- **Divider.** `transform` (2 per vertex) and `tri_setup` (3 per triangle)
-  share the same division shape (64-bit / 32-bit), so a single pipelined or
-  iterative divider could serve both.
+- **Divider.** Decided: one shared pipelined 40-bit / 32-bit divider
+  (`lpm_divide`) serves `transform` (2 per vertex), `tri_setup` (2 per
+  triangle) and `normals_gen` (3 per triangle, once per shape).

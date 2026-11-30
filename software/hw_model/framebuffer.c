@@ -14,8 +14,10 @@ uint32_t unpack686(uint32_t w) {
     return (r << 16) | (g8 << 8) | b;
 }
 
-void fb_write_row(Framebuffer *fb, int y, const uint32_t row[SCREEN_W]) {
+void fb_write_row(Framebuffer *fb, int y, const uint32_t row[SCREEN_W],
+                  const uint8_t covered[SCREEN_W]) {
     memcpy(fb->px[y], row, sizeof fb->px[y]);
+    memcpy(fb->covered[y], covered, sizeof fb->covered[y]);
 }
 
 int fb_write_ppm(const Framebuffer *fb, const char *path) {

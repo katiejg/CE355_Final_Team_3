@@ -15,3 +15,13 @@
 /software/out.ppm
 /software/frames/
 /software/frame.hex
+
+# hardware-structured software model outputs (make run / make mif in /software/hw_model/)
+/software/hw_model/model
+/software/hw_model/build/
+/software/hw_model/frames/
+/software/hw_model/frame.hex
+/software/hw_model/sin_rom.mif
+
+# VHDL testbench reference data (regenerate: make dump in /software/hw_model/)
+/vhdl/render3d/tb_data/

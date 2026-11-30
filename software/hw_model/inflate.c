@@ -100,6 +100,7 @@ void inflate_build(const Outline *o, HeightGrid *g) {
             if (!g->inside[j][i]) continue;
             int e = dist[j][i] > CH_DIAG ? dist[j][i] - CH_DIAG : 0;
             uint64_t twice_px = (uint64_t)e << s;
+            CHECK_UBITS("inflate sqrt input", twice_px << 31, SQRT_IN_BITS);
             g->h[j][i] = INFLATE_K * (fix)isqrt64(twice_px << 31);
         }
 }

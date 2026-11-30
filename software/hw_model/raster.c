@@ -31,6 +31,7 @@ static void draw_span(const TriEntry *t, const ScreenVert *c[3], int y,
         // dzdx / dzdy reaches.
         int64_t z = c[0]->z + (int64_t)t->dzdx * (x - c[0]->sx)
                             + (int64_t)t->dzdy * (y - c[0]->sy);
+        CHECK_SBITS("pixel depth", z, DEPTH_BITS);
         if (z < line_z[x]) {
             line_z[x] = z < INT32_MIN ? INT32_MIN : (fix)z;
             line_c[x] = t->color;
@@ -41,6 +42,7 @@ static void draw_span(const TriEntry *t, const ScreenVert *c[3], int y,
 void raster_frame(const TriStore *ts, const VertStore *vs, Framebuffer *fb) {
     static fix      line_z[SCREEN_W];
     static uint32_t line_c[SCREEN_W];
+    static uint8_t  line_cov[SCREEN_W];
     const uint32_t  bg = pack686(BG_COLOR);
 
     for (int y = 0; y < SCREEN_H; y++) {
@@ -57,6 +59,7 @@ void raster_frame(const TriStore *ts, const VertStore *vs, Framebuffer *fb) {
                 draw_span(t, c, y, line_z, line_c);
             }
         }
-        fb_write_row(fb, y, line_c);
+        for (int x = 0; x < SCREEN_W; x++) line_cov[x] = line_z[x] != INT32_MAX;
+        fb_write_row(fb, y, line_c, line_cov);
     }
 }

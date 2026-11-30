@@ -14,10 +14,17 @@ Last updated: 2026-11-30
   `cursor_control.vhd` exists but isn't wired into `draw_system` yet, and
   `draw_system_tb.vhd` is a placeholder.
 - **Memory:** fits after switching to slim triangle entries + group boxes:
-  ~39 of the 58 M20K blocks left after the frame buffer (was ~65). See
+  ~43 of the 58 M20K blocks left after the frame buffer (was ~65). See
   [Memory budget](#memory-budget-estimate).
 - **Biggest remaining risk:** frame time for big shapes (~19 ms with an
   iterative divider vs a 16.7 ms frame; decision 4).
+
+**Update (VHDL work started):** shading now uses unit normals computed once
+per shape (`normals.c`), so per-frame setup needs no square root or shade
+divide (VHDL status, Q21); shading differs from before by at most 1–2 levels
+of 255. The vertex store no longer keeps Q4 positions (~52 bits per vertex).
+`make dump` writes every stage's output for the VHDL testbenches. The VHDL
+itself is tracked in `vhdl/3d-render-vhdl-status.md`.
 
 ## Projected latencies and memory usage
 
@@ -29,8 +36,8 @@ per divide. Not yet checked in VHDL simulation.
 
 | | Before | After |
 |---|---|---|
-| **Memory (M20K, 58 free)** | ~65 ❌ | ~39 ✅ |
-| Triangle RAM | ~46 | ~20 |
+| **Memory (M20K, 58 free)** | ~65 ❌ | ~43 ✅ |
+| Triangle RAM | ~46 | ~24 |
 | Everything else | ~19 | ~19 |
 | **Drawing time, blob** | 5.1 ms | 2.2 ms |
 | **Drawing time, biggest square** | 16.1 ms | 8.0 ms |
@@ -137,7 +144,7 @@ Outputs:
 | `inflate.c` → inflate FSM | ✅ done | ⬜ not started | ⬜ | Chamfer distance instead of exact distance |
 | `sin_rom.c` → sine ROM | ✅ done | ⬜ not started | ⬜ | `make mif` writes `sin_rom.mif` (256 × 18 bits) |
 | `transform.c` → vertex pipeline | ✅ done | ⬜ not started | ⬜ | 6 multiplies + 2 divides per vertex |
-| `tri_setup.c` → triangle setup FSM | ✅ done | ⬜ not started | ⬜ | 3 divides + 1 `isqrt` per triangle. Writes slim entries (13-bit cell ID, line range, 24-bit slopes, colour) + 62 group boxes |
+| `tri_setup.c` → triangle setup FSM | ✅ done | ⬜ not started | ⬜ | 3 divides + 1 `isqrt` per triangle. Writes slim entries (13-bit cell ID, line range, 32-bit slopes, colour) + 62 group boxes |
 | `raster.c` → scanline rasterizer | ✅ done | ⬜ not started | ⬜ | One-line z-buffer. Per line: check group boxes → triangle line ranges → read 3 corners from the vertex store by cell ID |
 | `framebuffer.c` → existing `bram` | ✅ done | ✅ exists (`bram.vhd`) | ⬜ | Today `bram` is written only by the camera (decision 7) |
 | `main.c` → top level + control FSM | ✅ done | ⬜ not started | ⬜ | Fixed spin: 32 frames, tilt 16 steps (~22°) |
@@ -176,10 +183,10 @@ estimates; the VHDL widths aren't chosen yet (decision 11).
 | Inside + distance + height grid | `inflate` | 1024 × ~32 bits | 2 |
 | Sine ROM | `sin_rom` | 256 × 18 bits | 1 |
 | Projected vertices (front + back) | `transform` | 2048 × ~100 bits | ~12 |
-| Triangle RAM, slim + y-range entries, 3844 | `tri_setup` | 3844 × ~99 bits | ~20 |
+| Triangle RAM, slim + y-range entries, 3844 | `tri_setup` | 3844 × ~115 bits | ~24 |
 | Group boxes | `tri_setup` | 62 × ~42 bits | 0 (registers) |
 | Line z-buffer + line colour buffer | `raster` | 640 × 32 + 640 × 20 bits | 2–3 |
-| **Total** | | | **~39 of 58** ✅ |
+| **Total** | | | **~43 of 58** ✅ |
 
 **Implemented in the C model** (slim entries + group boxes). With full
 222-bit entries the triangle RAM alone was ~46 M20K and the total ~65, over
@@ -213,6 +220,10 @@ hardware, not the C struct (48 bytes, padded):
 | `dzdx`, `dzdy` | Depth slopes (each needs a divide, so stored) | 64 (Q16.16) | 48 (Q8.16, ±128; steeper saturate) |
 | `color` | Shaded RGB686 | 20 | 20 |
 | **Total** | | **~222** | **~99** |
+
+**Update:** the VHDL design chose 32-bit Q16.16 slopes (VHDL status, Q7), so
+the chosen entry is **~115 bits**: 12 × 2 = ~24 M20K, total ~43 of 58. With
+32-bit slopes the output is bit-identical to the original model.
 
 Without the y-range (pure slim, ~81 bits), `raster` has to fetch all 3
 corners before it can tell whether a triangle touches the line: ~4× the raster
@@ -320,12 +331,9 @@ A pipelined divider (one result per clock) would cut `transform` and
 
 - **Worst-case frame time over 16.7 ms** with an iterative divider (~19 ms
   for a 470 px square; ~11 ms with a pipelined divider).
-- **24-bit depth slopes change a few pixels.** Triangles seen nearly
-  edge-on can have slopes beyond ±128, which saturate; the slightly wrong
-  depth can flip which surface shows at that pixel. Measured vs 32-bit
-  slopes: at most 16 px in a frame (of 307,200), blob 107 px over 32 frames.
-  Everything else about the slim + group redesign is bit-identical to the
-  previous version.
+- **Resolved: 24-bit slopes changed a few pixels** (up to 16 px per frame).
+  Slopes are now 32-bit; all 11 test shapes are bit-identical to the
+  original model.
 - **Blocky edges.** The 32 × 32 grid gives 16 px cells for a shape ~300 px
   wide, so outlines look stair-stepped.
 - **Thin parts go flat.** Anything narrower than ~2 cells (star tips) has no
@@ -355,7 +363,7 @@ A pipelined divider (one result per clock) would cut `transform` and
 | 8 | User control | Fixed spin / keys set rotation and position | Fixed spin |
 | 9 | Color | Fixed / user picks from a table / per-vertex / from camera image | Fixed orange |
 | 10 | Shading | Flat per triangle / smooth (per-vertex, interpolated) / none | Flat |
-| 11 | Triangle RAM size and bit widths | Full entries (doesn't fit) / 2048 cap (drops triangles) / slim (fits, raster 4× slower) / slim + y-range (fits, +6–14% raster time) | ✅ Slim + y-range, 24-bit slopes (in C model). Open: 32-bit slopes instead (+16 bits/entry, ~+4 M20K) would remove the ≤16 px/frame difference |
+| 11 | Triangle RAM size and bit widths | Full entries (doesn't fit) / 2048 cap (drops triangles) / slim (fits, raster 4× slower) / slim + y-range (fits, +6–14% raster time) | ✅ Slim + y-range, 32-bit slopes (~115 bits/entry, ~24 M20K; in C model) |
 | 12 | Height scaling | Fixed `INFLATE_K` / normalise each shape to a set peak height | Fixed `INFLATE_K = 6` |
 
 ## Next steps

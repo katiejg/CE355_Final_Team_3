@@ -11,7 +11,6 @@
 typedef struct {
     int32_t sx, sy;        // screen px
     fix     z;             // camera-space depth, Q16.16 (bigger = farther)
-    int32_t px, py, pz;    // camera-space position, Q4 (for shading normals)
     uint8_t valid;         // inside the shape and in front of the near plane
 } ScreenVert;
 

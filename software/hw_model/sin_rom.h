@@ -15,4 +15,8 @@ fix  cos_rom(int angle);
 // (values run -65536..65536, which needs 18 bits). Returns 0 on success.
 int  sin_rom_write_mif(const char *path);
 
+// The same table as a VHDL package (sin_table_pkg) with a constant array, so
+// the VHDL sin_rom needs no .mif file in simulation or synthesis.
+int  sin_rom_write_vhdl(const char *path);
+
 #endif
