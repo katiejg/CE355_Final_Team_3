@@ -72,7 +72,7 @@ int main(int argc, char **argv) {
     for (int f = 0; f < NFRAMES; f++) {
         transform_grid(&grid, f * SPIN_STEP, TILT, &verts);
         tri_setup_build(&grid, &verts, &tris);
-        raster_frame(&tris, &fb);
+        raster_frame(&tris, &verts, &fb);
 
         char path[32];
         snprintf(path, sizeof path, "frames/%03d.ppm", f);

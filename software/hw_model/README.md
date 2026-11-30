@@ -40,8 +40,8 @@ Scope, status, run commands and open decisions are tracked in
 | `inflate.c` | inflate FSM | outline → 32 × 32 inside mask + heights | 2 grid RAMs (1024 words) | inside test: 2 mults per edge; chamfer: adds/mins; heights: `isqrt` |
 | `sin_rom.c` | sine ROM | angle → sin, cos | 256 × 18 bits (`sin_rom.mif`) | none |
 | `transform.c` | vertex pipeline | grid + angles → screen x, y, depth | 2 × 1024 vertices | 6 mults, 3 adds, 2 divides per vertex |
-| `tri_setup.c` | triangle setup FSM | screen vertices → per-triangle setup | ≤3844 entries | per triangle: 2 divides (depth slopes), 1 `isqrt` + 1 divide (shade) |
-| `raster.c` | scanline rasterizer | triangles → one row at a time | 640 depth + 640 colour (line buffers) | per pixel: 3 edge + 1 depth accumulator, compares |
+| `tri_setup.c` | triangle setup FSM | screen vertices → slim triangle entries + 62 group boxes | ≤3844 × ~99 bits; 62 × ~42 bits | per triangle: 2 divides (depth slopes), 1 `isqrt` + 1 divide (shade) |
+| `raster.c` | scanline rasterizer | groups → triangles → corners (from vertex store) → one row at a time | 640 depth + 640 colour (line buffers) | per line: group + triangle range checks; per pixel: 3 edge + 1 depth accumulator, compares |
 | `framebuffer.c` | existing `bram` + `pixel_pkg` | rows → RGB686 frame | 640 × 480 × 20 bits | `pack686` / `unpack686` |
 | `main.c` | top level + control FSM | — | — | — |
 
@@ -60,11 +60,10 @@ Scope, status, run commands and open decisions are tracked in
 
 ## Open questions for the VHDL
 
-- **Raster speed.** Each line scans the whole triangle RAM: about 1000 triangles
-  × 480 lines ≈ 0.5M checks plus the pixel work, per frame. At 100 MHz and one
-  check per clock that's ~5 ms against a 16.7 ms frame. It's fine for this
-  shape, but the worst case (3844 triangles) is ~18 ms. If it's too slow, sort
-  triangles into bands of lines first.
+- **Raster speed.** Group boxes let each line skip whole cell rows of
+  triangles: ~2.2 ms for the blob, ~8 ms for the biggest square (measured,
+  100 MHz, check pass only), against a 16.7 ms frame. Details and the memory
+  trade-offs are in [`sw-hw-model-status.md`](sw-hw-model-status.md).
 - **Tearing.** There is only room for one frame buffer, so redrawing while it
   is displayed can tear. Options: draw only during vertical blanking, or
   accept it.
