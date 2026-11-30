@@ -19,10 +19,15 @@ use work.tb_util.all;
 -- the object colour where obj_fNN.hex says covered, else the camera
 -- pattern for that pixel. Also reports `missed` (a line ran out of time).
 -- Passes with "tb_render3d: PASS".  Long: ~10 M clocks.
+--
+-- Each checked frame is also saved as a binary PPM (P6), OUT/render3d_fNN.ppm,
+-- so it can be viewed and diffed against the C model (sim/compare_frame.py).
+-- Undefined ('X') pixel bits are saved as 0.
 --------------------------------------------------------------------------
 entity tb_render3d is
     generic (
         DATA       : string  := "../vhdl/render3d/tb_data/";
+        OUT        : string  := "out/";
         CHECK_F04  : boolean := true
     );
 end entity tb_render3d;
@@ -44,6 +49,9 @@ architecture sim of tb_render3d is
     signal cam_addr_q  : std_logic_vector(18 downto 0) := (others => '0');
     signal pixel       : std_logic_vector(23 downto 0);
     signal pixel_valid, missed : std_logic;
+
+    -- raw bytes for the PPM image
+    type byte_file_t is file of character;
 
     -- camera pattern: a different RGB686 word per frame-buffer address
     function cam(addr : std_logic_vector(18 downto 0)) return std_logic_vector is
@@ -96,13 +104,29 @@ begin
         variable n, errors : natural := 0;
         variable expect : std_logic_vector(19 downto 0);
 
-        procedure check_frame(name : string; variable errors : inout natural) is
+        file img : byte_file_t;
+
+        procedure put(s : string) is
         begin
+            for k in s'range loop write(img, s(k)); end loop;
+        end procedure;
+
+        procedure check_frame(name, image : string; variable errors : inout natural) is
+            variable before : natural;
+            variable px     : unsigned(23 downto 0);
+        begin
+            before := errors;
             file_open(f, DATA & name, read_mode);
+            file_open(img, OUT & image, write_mode);
+            put("P6" & LF & "640 480" & LF & "255" & LF);
             -- wait for the end of vertical blanking: the frame starts
             wait until rising_edge(clock) and frame_sync = '0';
             for p in 0 to SCREEN_W * SCREEN_H - 1 loop
                 wait until rising_edge(clock) and pixel_valid = '1';
+                px := to_01(unsigned(pixel), '0');
+                write(img, character'val(to_integer(px(23 downto 16))));
+                write(img, character'val(to_integer(px(15 downto  8))));
+                write(img, character'val(to_integer(px( 7 downto  0))));
                 next_line(f, l);  hex(l, h4);  hex(l, h20);
                 if h4(0) = '1' then
                     expect := h20;                                     -- object
@@ -114,7 +138,9 @@ begin
                       & integer'image(p / SCREEN_W) & ")", errors);
             end loop;
             file_close(f);
-            report name & " checked";
+            file_close(img);
+            report name & " checked: " & integer'image(errors - before)
+                   & " mismatched pixels, image saved to " & OUT & image;
         end procedure;
     begin
         wait for 50 ns;
@@ -137,14 +163,14 @@ begin
         -- first setup, which happens in a vertical blanking interval.
         wait until rising_edge(clock) and << signal .tb_render3d.dut.obj_en : std_logic >> = '1';
         wait until rising_edge(clock) and frame_sync = '1';
-        check_frame("obj_f00.hex", errors);
+        check_frame("obj_f00.hex", "render3d_f00.ppm", errors);
         if CHECK_F04 then
             for k in 1 to 3 loop                                 -- frames 1..3
                 wait until rising_edge(clock) and frame_sync = '1';
                 wait until rising_edge(clock) and frame_sync = '0';
             end loop;
             wait until rising_edge(clock) and frame_sync = '1';
-            check_frame("obj_f04.hex", errors);
+            check_frame("obj_f04.hex", "render3d_f04.ppm", errors);
         end if;
 
         if missed = '1' then

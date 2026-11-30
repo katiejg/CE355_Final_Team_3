@@ -7,6 +7,11 @@
 #     vsim -c -do "do render3d.do tb_frame_setup -gFRAME=4"  (frame 4)
 #     vsim -c -do "do render3d.do tb_render3d"               (whole design, long)
 #
+# -c = no GUI. Output goes to sim/out/ (commit and push it for review):
+#     out/<tb>[_<generic>].log    full transcript, compile errors included
+#     out/render3d_f00.ppm, out/render3d_f04.ppm   frames tb_render3d saw
+# Compare an image with the C model:  python3 compare_frame.py 0   (or 4)
+#
 # The testbenches read the C model's dumps from ../vhdl/render3d/tb_data/.
 # Make them first:  cd software/hw_model && make dump
 # (that also regenerates ../vhdl/render3d/sin_table_pkg.vhd).
@@ -19,6 +24,14 @@ set tb    tb_shape_builder
 set extra ""
 if {$argc >= 1} { set tb $1 }
 if {$argc >= 2} { set extra $2 }
+
+# log everything to out/<tb>[_<generic>].log; never hang at the prompt on an error
+file mkdir out
+set log $tb
+if {$extra ne ""} { append log "_" [string map {-g "" = ""} $extra] }
+transcript file out/$log.log
+onerror {quit -code 1 -f}
+onbreak {quit -f}
 
 if {[file exists work]} { vdel -lib work -all }
 vlib work

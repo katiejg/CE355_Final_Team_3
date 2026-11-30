@@ -25,3 +25,7 @@
 
 # VHDL testbench reference data (regenerate: make dump in /software/hw_model/)
 /vhdl/render3d/tb_data/
+
+# compare_frame.py outputs (derived; regenerate from the pushed render3d_fNN.ppm)
+/sim/out/expected_*.ppm
+/sim/out/diff_*.ppm

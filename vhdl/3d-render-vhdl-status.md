@@ -235,7 +235,20 @@ vsim -c -do "do render3d.do tb_render3d"   # whole design, ~10 M clocks
 ```
 
 Each prints `PASS` or the first 20 mismatches. `make dump POINTS=points/star.txt`
-tests another shape.
+tests another shape. `-c` means no GUI.
+
+**Results to push for review** (all in `sim/out/`):
+- `<tb>.log` (e.g. `tb_frame_setup_FRAME4.log`): the full transcript of each
+  run, compile errors included. The script quits on an error instead of
+  waiting at the prompt.
+- `render3d_f00.ppm`, `render3d_f04.ppm`: the frames `tb_render3d` saw
+  (binary PPM, ~0.9 MB each).
+
+`python3 sim/compare_frame.py 0` (or `4`) rebuilds the expected frame from
+the C dump and writes `out/expected_fNN.ppm` and `out/diff_fNN.ppm` (VHDL
+frame dimmed; red = object pixel wrong, yellow = object drawn where camera
+should be). It also prints the mismatch count and bounding box. These two
+are git-ignored since they're derived.
 
 | Testbench | Checks against | Covers |
 |---|---|---|
