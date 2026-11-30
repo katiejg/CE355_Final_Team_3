@@ -20,14 +20,14 @@ use work.tb_util.all;
 -- pattern for that pixel. Also reports `missed` (a line ran out of time).
 -- Passes with "tb_render3d: PASS".  Long: ~10 M clocks.
 --
--- Each checked frame is also saved as a binary PPM (P6), OUT/render3d_fNN.ppm,
+-- Each checked frame is also saved as a binary PPM (P6), OUT_DIR/render3d_fNN.ppm,
 -- so it can be viewed and diffed against the C model (sim/compare_frame.py).
 -- Undefined ('X') pixel bits are saved as 0.
 --------------------------------------------------------------------------
 entity tb_render3d is
     generic (
         DATA       : string  := "../vhdl/render3d/tb_data/";
-        OUT        : string  := "out/";
+        OUT_DIR        : string  := "out/";
         CHECK_F04  : boolean := true
     );
 end entity tb_render3d;
@@ -117,7 +117,7 @@ begin
         begin
             before := errors;
             file_open(f, DATA & name, read_mode);
-            file_open(img, OUT & image, write_mode);
+            file_open(img, OUT_DIR & image, write_mode);
             put("P6" & LF & "640 480" & LF & "255" & LF);
             -- wait for the end of vertical blanking: the frame starts
             wait until rising_edge(clock) and frame_sync = '0';
@@ -140,7 +140,7 @@ begin
             file_close(f);
             file_close(img);
             report name & " checked: " & integer'image(errors - before)
-                   & " mismatched pixels, image saved to " & OUT & image;
+                   & " mismatched pixels, image saved to " & OUT_DIR & image;
         end procedure;
     begin
         wait for 50 ns;
