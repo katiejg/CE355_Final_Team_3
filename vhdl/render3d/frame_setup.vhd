@@ -12,8 +12,9 @@ use work.fixed_pkg.all;
 -- the group boxes. Their read ports go to line_renderer, which only reads
 -- them outside setup (the control FSM makes sure of that).
 --
--- FSM:  IDLE --start--> TRIG (4 sine reads: cos Y, sin Y, cos X, sin X)
---       -> XFORM (run transform) -> TRIS (run tri_setup) -> IDLE (done)
+-- FSM (two-process):  S_IDLE --start--> (S_TRIG_ADDR <-> S_TRIG_WAIT) x4
+--       (sine reads: cos Y, sin Y, cos X, sin X) -> S_XFORM (run transform)
+--       -> S_TRIS (run tri_setup) -> S_IDLE (done)
 --------------------------------------------------------------------------
 entity frame_setup is
     port (
@@ -49,16 +50,18 @@ entity frame_setup is
 end entity frame_setup;
 
 architecture rtl of frame_setup is
-    type state_t is (IDLE, TRIG_ADDR, TRIG_WAIT, XFORM, TRIS);
-    signal state : state_t;
-    signal go_x, go_t, dn_x, dn_t : std_logic;
+    type state_t is (S_IDLE, S_TRIG_ADDR, S_TRIG_WAIT, S_XFORM, S_TRIS);
+    signal state, state_c : state_t;
+    signal go_x, go_x_c, go_t, go_t_c : std_logic;          -- start pulses
+    signal done_r, done_c : std_logic;
+    signal dn_x, dn_t     : std_logic;
 
     -- sine ROM
     signal sin_addr : unsigned(ANGLE_W - 1 downto 0);
     signal sin_val  : fix_t;
-    signal tk       : integer range 0 to 3;
+    signal tk, tk_c : integer range 0 to 3;
     type trig_t is array (0 to 3) of fix_t;
-    signal trig     : trig_t;                                -- ca, sa, cb, sb
+    signal trig, trig_c : trig_t;                            -- ca, sa, cb, sb
 
     -- per-block ports, muxed below
     signal xg_addr, tg_addr : unsigned(GRID_AW - 1 downto 0);
@@ -86,30 +89,73 @@ begin
         rx + 64 when 2,
         rx      when others;
 
-    process (clock)
+    clocked_process : process (clock, reset)
     begin
-        if rising_edge(clock) then
-            go_x <= '0'; go_t <= '0'; done <= '0';
-            if reset = '1' then
-                state <= IDLE;
-            else
-                case state is
-                    when IDLE =>
-                        if start = '1' then tk <= 0; state <= TRIG_ADDR; end if;
-                    when TRIG_ADDR =>
-                        state <= TRIG_WAIT;
-                    when TRIG_WAIT =>
-                        trig(tk) <= sin_val;
-                        if tk = 3 then go_x <= '1'; state <= XFORM;
-                        else tk <= tk + 1; state <= TRIG_ADDR; end if;
-                    when XFORM =>
-                        if dn_x = '1' then go_t <= '1'; state <= TRIS; end if;
-                    when TRIS =>
-                        if dn_t = '1' then done <= '1'; state <= IDLE; end if;
-                end case;
-            end if;
+        if (reset = '1') then
+            state  <= S_IDLE;
+            tk     <= 0;
+            trig   <= (others => (others => '0'));
+            go_x   <= '0';
+            go_t   <= '0';
+            done_r <= '0';
+        elsif (rising_edge(clock)) then
+            state  <= state_c;
+            tk     <= tk_c;
+            trig   <= trig_c;
+            go_x   <= go_x_c;
+            go_t   <= go_t_c;
+            done_r <= done_c;
         end if;
-    end process;
+    end process clocked_process;
+
+    fsm_process : process (all)
+    begin
+        -- defaults: hold every register, no pulses
+        state_c <= state;
+        tk_c    <= tk;
+        trig_c  <= trig;
+        go_x_c  <= '0';
+        go_t_c  <= '0';
+        done_c  <= '0';
+
+        case state is
+            when S_IDLE =>
+                if (start = '1') then
+                    tk_c    <= 0;
+                    state_c <= S_TRIG_ADDR;
+                end if;
+
+            when S_TRIG_ADDR =>
+                state_c <= S_TRIG_WAIT;
+
+            when S_TRIG_WAIT =>
+                trig_c(tk) <= sin_val;
+                if (tk = 3) then
+                    go_x_c  <= '1';
+                    state_c <= S_XFORM;
+                else
+                    tk_c    <= tk + 1;
+                    state_c <= S_TRIG_ADDR;
+                end if;
+
+            when S_XFORM =>
+                if (dn_x = '1') then
+                    go_t_c  <= '1';
+                    state_c <= S_TRIS;
+                end if;
+
+            when S_TRIS =>
+                if (dn_t = '1') then
+                    done_c  <= '1';
+                    state_c <= S_IDLE;
+                end if;
+
+            when OTHERS =>
+                state_c <= S_IDLE;
+        end case;
+    end process fsm_process;
+
+    done <= done_r;
 
     u_sin : entity work.sin_rom port map (clock, sin_addr, sin_val);
 
@@ -128,16 +174,16 @@ begin
     -- ---- muxes: transform runs first, then tri_setup ----
     -- Each collector only sees divider results while its own block runs,
     -- so an idle collector can't write stale data.
-    x_done    <= div_done when state = XFORM else '0';
-    t_done    <= div_done when state = TRIS  else '0';
-    g_addr    <= xg_addr when state = XFORM else tg_addr;
-    div_valid <= x_dv    when state = XFORM else t_dv;
-    div_numer <= x_dn    when state = XFORM else t_dn;
-    div_denom <= x_dd    when state = XFORM else t_dd;
-    div_tag   <= x_dt    when state = XFORM else t_dt;
+    x_done    <= div_done when state = S_XFORM else '0';
+    t_done    <= div_done when state = S_TRIS  else '0';
+    g_addr    <= xg_addr when state = S_XFORM else tg_addr;
+    div_valid <= x_dv    when state = S_XFORM else t_dv;
+    div_numer <= x_dn    when state = S_XFORM else t_dn;
+    div_denom <= x_dd    when state = S_XFORM else t_dd;
+    div_tag   <= x_dt    when state = S_XFORM else t_dt;
 
-    -- Vertex store read port: tri_setup during TRIS, line_renderer otherwise
-    v_rd_mux  <= v_rd_ts when state = TRIS else lr_v_addr;
+    -- Vertex store read port: tri_setup during S_TRIS, line_renderer otherwise
+    v_rd_mux  <= v_rd_ts when state = S_TRIS else lr_v_addr;
     lr_v_data <= v_rd_data;
 
     u_v_ram : entity work.bram

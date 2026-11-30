@@ -18,9 +18,13 @@ use work.fixed_pkg.all;
 -- The tag carries everything the collector needs: which half (x/y),
 -- valid, vertex address and depth.
 --
--- Front-end FSM:  GRID_RD -> GRID_WAIT -> (not inside: SKIP)
---                 -> ROT1 -> ROT2 -> MOVE -> (behind near plane: SKIP)
---                 -> ISSUE_X -> ISSUE_Y -> next vertex
+-- Two-process: fsm_process (front end) and collect_process (collector)
+-- compute next values *_c; clocked_process registers both.
+--
+-- Front-end FSM:  S_GRID_RD -> S_GRID_WAIT -> (not inside: S_SKIP)
+--                 -> S_ROT1 -> S_ROT2 -> S_MOVE -> (behind near plane: S_SKIP)
+--                 -> S_ISSUE_X -> S_ISSUE_Y -> S_NEXT_V -> next vertex, or
+--                 S_WAIT_DONE (until the collector has written all 2048)
 --------------------------------------------------------------------------
 entity transform is
     port (
@@ -54,17 +58,26 @@ end entity transform;
 architecture rtl of transform is
     -- tag: [0] which (0 = x, 1 = y), [1] valid, [12:2] vertex address,
     --      [39:13] depth
-    type state_t is (IDLE, GRID_RD, GRID_WAIT, ROT1, ROT2, MOVE, ISSUE_X, ISSUE_Y,
-                     SKIP, NEXT_V, WAIT_DONE);
-    signal state : state_t;
+    type state_t is (S_IDLE, S_GRID_RD, S_GRID_WAIT, S_ROT1, S_ROT2, S_MOVE,
+                     S_ISSUE_X, S_ISSUE_Y, S_SKIP, S_NEXT_V, S_WAIT_DONE);
+    signal state, state_c : state_t;
 
-    signal v           : unsigned(VERT_AW - 1 downto 0);       -- layer & j & i
-    signal front_done  : std_logic;
-    signal written     : integer range 0 to 2 * GRID * GRID;
-    signal x, y, z     : fix_t;
-    signal x1, y1, z1  : fix_t;
-    signal z2          : fix_t;
-    signal qx          : signed(DIV_NUMER_W - 1 downto 0);     -- collector: x result
+    -- front end
+    signal v, v_c             : unsigned(VERT_AW - 1 downto 0);       -- layer & j & i
+    signal x, x_c, y, y_c, z, z_c       : fix_t;
+    signal x1, x1_c, y1, y1_c, z1, z1_c : fix_t;
+    signal z2, z2_c           : fix_t;
+    signal div_valid_r, div_valid_c : std_logic;
+    signal div_numer_r, div_numer_c : signed(DIV_NUMER_W - 1 downto 0);
+    signal div_denom_r, div_denom_c : signed(DIV_DENOM_W - 1 downto 0);
+    signal div_tag_r, div_tag_c     : std_logic_vector(DIV_TAG_W - 1 downto 0);
+    -- collector
+    signal written, written_c : integer range 0 to 2 * GRID * GRID;
+    signal qx, qx_c           : signed(DIV_NUMER_W - 1 downto 0);     -- x result
+    signal v_we_r, v_we_c     : std_logic;
+    signal v_addr_r, v_addr_c : unsigned(VERT_AW - 1 downto 0);
+    signal v_data_r, v_data_c : std_logic_vector(VERT_DW - 1 downto 0);
+    signal done_r, done_c     : std_logic;
 
     function tag(which, valid : std_logic; addr : unsigned; depth : fix_t)
         return std_logic_vector is
@@ -76,132 +89,186 @@ begin
 
     g_addr <= v(GRID_AW - 1 downto 0);                         -- j & i (layer ignored)
 
+    clocked_process : process (clock, reset)
+    begin
+        if (reset = '1') then
+            state       <= S_IDLE;
+            v           <= (others => '0');
+            x  <= (others => '0');  y  <= (others => '0');  z  <= (others => '0');
+            x1 <= (others => '0');  y1 <= (others => '0');  z1 <= (others => '0');
+            z2          <= (others => '0');
+            div_valid_r <= '0';
+            div_numer_r <= (others => '0');
+            div_denom_r <= (others => '0');
+            div_tag_r   <= (others => '0');
+            written     <= 0;
+            qx          <= (others => '0');
+            v_we_r      <= '0';
+            v_addr_r    <= (others => '0');
+            v_data_r    <= (others => '0');
+            done_r      <= '0';
+        elsif (rising_edge(clock)) then
+            state       <= state_c;
+            v           <= v_c;
+            x  <= x_c;   y  <= y_c;   z  <= z_c;
+            x1 <= x1_c;  y1 <= y1_c;  z1 <= z1_c;
+            z2          <= z2_c;
+            div_valid_r <= div_valid_c;
+            div_numer_r <= div_numer_c;
+            div_denom_r <= div_denom_c;
+            div_tag_r   <= div_tag_c;
+            written     <= written_c;
+            qx          <= qx_c;
+            v_we_r      <= v_we_c;
+            v_addr_r    <= v_addr_c;
+            v_data_r    <= v_data_c;
+            done_r      <= done_c;
+        end if;
+    end process clocked_process;
+
     -- ---- front end ----
-    process (clock)
+    fsm_process : process (all)
         variable gi, gj : signed(15 downto 0);
     begin
-        if rising_edge(clock) then
-            div_valid <= '0';
-            if reset = '1' then
-                state      <= IDLE;
-                front_done <= '1';
-            else
-                case state is
-                    when IDLE =>
-                        if start = '1' then
-                            v          <= (others => '0');
-                            front_done <= '0';
-                            state      <= GRID_RD;
-                        end if;
+        -- defaults: hold every register, no pulses
+        state_c     <= state;
+        v_c         <= v;
+        x_c  <= x;   y_c  <= y;   z_c  <= z;
+        x1_c <= x1;  y1_c <= y1;  z1_c <= z1;
+        z2_c        <= z2;
+        div_valid_c <= '0';
+        div_numer_c <= div_numer_r;
+        div_denom_c <= div_denom_r;
+        div_tag_c   <= div_tag_r;
 
-                    when GRID_RD =>
-                        state <= GRID_WAIT;
+        case state is
+            when S_IDLE =>
+                if (start = '1') then
+                    v_c     <= (others => '0');
+                    state_c <= S_GRID_RD;
+                end if;
 
-                    when GRID_WAIT =>
-                        if g_data(24) = '0' then
-                            state <= SKIP;
-                        else
-                            gi := resize(signed('0' & v(4 downto 0)), 16);
-                            gj := resize(signed('0' & v(9 downto 5)), 16);
-                            -- object space: px relative to the pivot, y up
-                            x <= to_fix(resize(x0, 16) + shift_left(gi, to_integer(shift)) - resize(cx, 16));
-                            y <= to_fix(resize(cy, 16) - resize(y0, 16) - shift_left(gj, to_integer(shift)));
-                            if v(10) = '1' then
-                                z <= resize(signed(g_data(23 downto 0)), 32);      --  h (back)
-                            else
-                                z <= -resize(signed(g_data(23 downto 0)), 32);     -- -h (front)
-                            end if;
-                            state <= ROT1;
-                        end if;
+            when S_GRID_RD =>
+                state_c <= S_GRID_WAIT;
 
-                    when ROT1 =>                                -- rotate about Y
-                        x1 <=  fmul(x, ca) + fmul(z, sa);
-                        z1 <= -fmul(x, sa) + fmul(z, ca);
-                        state <= ROT2;
+            when S_GRID_WAIT =>
+                if (g_data(24) = '0') then
+                    state_c <= S_SKIP;
+                else
+                    gi := resize(signed('0' & v(4 downto 0)), 16);
+                    gj := resize(signed('0' & v(9 downto 5)), 16);
+                    -- object space: px relative to the pivot, y up
+                    x_c <= to_fix(resize(x0, 16) + shift_left(gi, to_integer(shift)) - resize(cx, 16));
+                    y_c <= to_fix(resize(cy, 16) - resize(y0, 16) - shift_left(gj, to_integer(shift)));
+                    if (v(10) = '1') then
+                        z_c <= resize(signed(g_data(23 downto 0)), 32);      --  h (back)
+                    else
+                        z_c <= -resize(signed(g_data(23 downto 0)), 32);     -- -h (front)
+                    end if;
+                    state_c <= S_ROT1;
+                end if;
 
-                    when ROT2 =>                                -- rotate about X
-                        y1 <= fmul(y, cb) - fmul(z1, sb);
-                        z2 <= fmul(y, sb) + fmul(z1, cb);
-                        state <= MOVE;
+            when S_ROT1 =>                                      -- rotate about Y
+                x1_c    <=  fmul(x, ca) + fmul(z, sa);
+                z1_c    <= -fmul(x, sa) + fmul(z, ca);
+                state_c <= S_ROT2;
 
-                    when MOVE =>                                -- translate
-                        x1 <= x1 + to_fix(resize(cx, 16) - SCREEN_W / 2);
-                        y1 <= y1 + to_fix(SCREEN_H / 2 - resize(cy, 16));
-                        z2 <= z2 + to_fix(CAM_DIST);
-                        if z2 + to_fix(CAM_DIST) < to_fix(NEAR_Z_PX) then
-                            state <= SKIP;
-                        else
-                            state <= ISSUE_X;
-                        end if;
+            when S_ROT2 =>                                      -- rotate about X
+                y1_c    <= fmul(y, cb) - fmul(z1, sb);
+                z2_c    <= fmul(y, sb) + fmul(z1, cb);
+                state_c <= S_MOVE;
 
-                    -- FOCAL * x1 / z2, FOCAL = 2^FOCAL_LOG2
-                    when ISSUE_X =>
-                        div_valid <= '1';
-                        div_numer <= shift_left(resize(x1, DIV_NUMER_W), FOCAL_LOG2);
-                        div_denom <= z2;
-                        div_tag   <= tag('0', '1', v, z2);
-                        state     <= ISSUE_Y;
+            when S_MOVE =>                                      -- translate
+                x1_c <= x1 + to_fix(resize(cx, 16) - SCREEN_W / 2);
+                y1_c <= y1 + to_fix(SCREEN_H / 2 - resize(cy, 16));
+                z2_c <= z2 + to_fix(CAM_DIST);
+                if (z2 + to_fix(CAM_DIST) < to_fix(NEAR_Z_PX)) then
+                    state_c <= S_SKIP;
+                else
+                    state_c <= S_ISSUE_X;
+                end if;
 
-                    when ISSUE_Y =>
-                        div_valid <= '1';
-                        div_numer <= shift_left(resize(y1, DIV_NUMER_W), FOCAL_LOG2);
-                        div_denom <= z2;
-                        div_tag   <= tag('1', '1', v, z2);
-                        state     <= NEXT_V;
+            -- FOCAL * x1 / z2, FOCAL = 2^FOCAL_LOG2
+            when S_ISSUE_X =>
+                div_valid_c <= '1';
+                div_numer_c <= shift_left(resize(x1, DIV_NUMER_W), FOCAL_LOG2);
+                div_denom_c <= z2;
+                div_tag_c   <= tag('0', '1', v, z2);
+                state_c     <= S_ISSUE_Y;
 
-                    -- Not drawn: one dummy entry (0 / 1) marked invalid
-                    when SKIP =>
-                        div_valid <= '1';
-                        div_numer <= (others => '0');
-                        div_denom <= to_signed(1, DIV_DENOM_W);
-                        div_tag   <= tag('1', '0', v, to_signed(0, 32));
-                        state     <= NEXT_V;
+            when S_ISSUE_Y =>
+                div_valid_c <= '1';
+                div_numer_c <= shift_left(resize(y1, DIV_NUMER_W), FOCAL_LOG2);
+                div_denom_c <= z2;
+                div_tag_c   <= tag('1', '1', v, z2);
+                state_c     <= S_NEXT_V;
 
-                    when NEXT_V =>
-                        if v = 2 ** VERT_AW - 1 then
-                            front_done <= '1';
-                            state      <= WAIT_DONE;
-                        else
-                            v     <= v + 1;
-                            state <= GRID_RD;
-                        end if;
+            -- Not drawn: one dummy entry (0 / 1) marked invalid
+            when S_SKIP =>
+                div_valid_c <= '1';
+                div_numer_c <= (others => '0');
+                div_denom_c <= to_signed(1, DIV_DENOM_W);
+                div_tag_c   <= tag('1', '0', v, to_signed(0, 32));
+                state_c     <= S_NEXT_V;
 
-                    when WAIT_DONE =>
-                        if written = 2 * GRID * GRID then state <= IDLE; end if;
-                end case;
-            end if;
-        end if;
-    end process;
+            when S_NEXT_V =>
+                if (v = 2 ** VERT_AW - 1) then
+                    state_c <= S_WAIT_DONE;
+                else
+                    v_c     <= v + 1;
+                    state_c <= S_GRID_RD;
+                end if;
+
+            when S_WAIT_DONE =>
+                if (written = 2 * GRID * GRID) then state_c <= S_IDLE; end if;
+
+            when OTHERS =>
+                state_c <= S_IDLE;
+        end case;
+    end process fsm_process;
 
     -- ---- collector ----
-    process (clock)
+    collect_process : process (all)
         variable vt : vert_t;
     begin
-        if rising_edge(clock) then
-            v_we <= '0';
-            done <= '0';
-            if reset = '1' or (start = '1' and state = IDLE) then
-                written <= 0;
-            elsif div_done = '1' then
-                if div_tag_out(0) = '0' then
-                    qx <= div_q;                                     -- x: hold it
+        -- defaults: hold every register, no pulses
+        written_c <= written;
+        qx_c      <= qx;
+        v_we_c    <= '0';
+        v_addr_c  <= v_addr_r;
+        v_data_c  <= v_data_r;
+        done_c    <= '0';
+
+        if (start = '1' and state = S_IDLE) then
+            written_c <= 0;
+        elsif (div_done = '1') then
+            if (div_tag_out(0) = '0') then
+                qx_c <= div_q;                                       -- x: hold it
+            else
+                if (div_tag_out(1) = '1') then
+                    vt.valid := '1';
+                    vt.sx    := to_signed(SCREEN_W / 2, COORD_W) + qx(COORD_W - 1 downto 0);
+                    vt.sy    := to_signed(SCREEN_H / 2, COORD_W) - div_q(COORD_W - 1 downto 0);
+                    vt.z     := signed(div_tag_out(13 + DEPTH_W - 1 downto 13));
                 else
-                    if div_tag_out(1) = '1' then
-                        vt.valid := '1';
-                        vt.sx    := to_signed(SCREEN_W / 2, COORD_W) + qx(COORD_W - 1 downto 0);
-                        vt.sy    := to_signed(SCREEN_H / 2, COORD_W) - div_q(COORD_W - 1 downto 0);
-                        vt.z     := signed(div_tag_out(13 + DEPTH_W - 1 downto 13));
-                    else
-                        vt := VERT_NONE;
-                    end if;
-                    v_we    <= '1';
-                    v_addr  <= unsigned(div_tag_out(12 downto 2));
-                    v_data  <= pack_vert(vt);
-                    written <= written + 1;
-                    if written + 1 = 2 * GRID * GRID then done <= '1'; end if;
+                    vt := VERT_NONE;
                 end if;
+                v_we_c    <= '1';
+                v_addr_c  <= unsigned(div_tag_out(12 downto 2));
+                v_data_c  <= pack_vert(vt);
+                written_c <= written + 1;
+                if (written + 1 = 2 * GRID * GRID) then done_c <= '1'; end if;
             end if;
         end if;
-    end process;
+    end process collect_process;
+
+    div_valid <= div_valid_r;
+    div_numer <= div_numer_r;
+    div_denom <= div_denom_r;
+    div_tag   <= div_tag_r;
+    v_we      <= v_we_r;
+    v_addr    <= v_addr_r;
+    v_data    <= v_data_r;
+    done      <= done_r;
 
 end architecture rtl;

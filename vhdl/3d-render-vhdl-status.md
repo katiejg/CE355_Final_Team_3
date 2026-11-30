@@ -66,6 +66,7 @@ Answers to the questions below go here as they're settled.
 | Q19 | RAM ownership | **The writer owns each RAM** and exposes a read port to later blocks. The control FSM makes sure writes only happen when nobody is reading (vblank). | 2026-11-30 |
 | Q20 | Testing against C | **Per-block C dumps.** A `--dump` option in the C model writes each stage's output as hex; each block's testbench checks against its stage, then a top test checks `frame.hex`. | 2026-11-30 |
 | Q21 | Per-frame setup speed | **Normals once per shape + overlapped divides.** Unit normals (Q2.10) are computed when the shape is built; per frame `tri_setup` only rotates them (no square root, no shade divide). Slope divides overlap across triangles. C model changed to match: shading differs from before by at most 1–2 levels of 255 on ~15% of triangles. Vertex store drops the Q4 positions (~100 → ~52 bits). | 2026-11-30 |
+| Q22 | Line renderer speed | **1-clock pixels + stop at the triangle's right edge + 1-clock triangle checks.** First full run missed the 3,200-clock line deadline (blob, frame 4: worst line 3,856 clocks, 113 lines late). Counted from that run's data: these bring the worst line to 2,387 (frame 4) / 2,246 (frame 0). Same pixels as the C model; only fewer clocks. | 2026-11-30 |
 
 ### What Round 1 implies
 
@@ -299,7 +300,7 @@ commit the three input files, rerun step 1.
 | 100 MHz timing | `normals_gen` CROSS/NORM (48-bit multiplies), `tri_setup` SHADE1, `line_renderer` SPAN, `inflate_mask` EDGES | Split the state into two |
 | DSP block count | Multiplies are not shared between states (~100 DSPs possible) | Share multipliers, or narrow Q16.16 (Q5) |
 | `lpm_divide` / `altsqrt` latency at 100 MHz | `DIV_LATENCY` = 20, `SQRT_LATENCY` = 10 in `render_pkg` | Raise them; nothing else depends on the exact value |
-| Busy lines miss the 3,200-clock deadline | `line_renderer` (biggest shapes) | Check `missed` in `tb_render3d`; then 1-clock pixels |
+| Busy lines miss the 3,200-clock deadline | `line_renderer` (biggest shapes) | Happened in the first run; fixed by Q22 for the blob (worst 2,387). Bigger shapes (square, letters) not yet measured. Check `missed` in the `tb_render3d` log |
 | `altsqrt` generic names | `sqrt_pipe` | Match the component in `altera_mf_components` |
 | Sim models differ from the real IP | `div_pipe` / `sqrt_pipe` are simulated with `sim_models/`, never with `lpm_divide` / `altsqrt` | If the board disagrees with simulation, check the IP's latency (`LPM_PIPELINE` = clocks to result?) and rounding in Quartus's RTL/IP docs or a Quartus-machine sim |
 
@@ -325,12 +326,21 @@ Out of scope for the first version; listed so they aren't lost.
 
 ## Next steps
 
-1. **You:** run the three testbenches in Questa (commands under "How to
-   test") and send the output. Expect compile errors on the first run.
-2. Fix until `tb_shape_builder`, then `tb_frame_setup` (frames 0 and 4), then
-   `tb_render3d` pass.
-3. Compile in Quartus: check timing at 100 MHz and DSP / M20K use against the
-   estimates.
+First full run (2026-11-30, blob): `grid`, `normals`, `verts`, `tris` and
+`groups` (frames 0 and 4) all **match the C model bit for bit**. Shape
+build 113,444 clocks; frame setup 44,906 clocks (31% of vertical blanking).
+The two images had 199 / 306 wrong pixels from two `line_renderer` bugs,
+both fixed (not yet re-run):
+- pixel x = 639 was taken from the wrong line buffer (`disp_sel` flipped
+  before the data came back; the mux now uses the select from the read clock);
+- lines ran out of time (`missed = 1`), which put junk at x = 0 and left
+  gaps; sped up per Q22.
+
+1. **You:** re-run `tb_render3d` and push `sim/out/`; expect 0 differences
+   and `missed = 0`.
+2. Try a bigger shape (`make dump POINTS=points/square.txt`, commit the 3
+   inputs, re-run all) to check the line deadline.
+3. Compile in Quartus: timing at 100 MHz and DSP / M20K use.
 4. Wire `render3d` into `image_processor` in place of `filters`, and decide
    where the point list comes from (Q14).
 
@@ -339,18 +349,29 @@ Out of scope for the first version; listed so they aren't lost.
 Every non-trivial FSM, in pipeline order. Each is also described in the
 header comment of its file.
 
+All use the two-process style from the earlier labs (Lab 6):
+- `clocked_process : process (clock, reset)`: asynchronous reset, then on
+  each rising edge every register `x` takes its next value `x_c`.
+- `fsm_process : process (all)`: first holds every register (`x_c <= x`)
+  and sets pulses to '0', then `case state is ... when OTHERS =>` computes
+  the next values. States are named `S_...`.
+- Registered outputs are internal `x_r` / `x_c` pairs driven to the port
+  (`done <= done_r`), so every output keeps the same clock timing as before.
+- `transform` and `tri_setup` have a second combinational process,
+  `collect_process`, for the collector; both share one `clocked_process`.
+
 | FSM | File | States (in order) | What it does |
 |---|---|---|---|
-| Build sequencer | `shape_builder.vhd` | IDLE → STROKE → MASK → HEIGHT → NORMALS → IDLE | Runs the 4 shape stages one after another on `build`; pulses `done` |
-| Curve | `stroke.vhd` | IDLE → (RD_ADDR ↔ RD_WAIT) ×4 → CALC ×8 → … → FINISH | Per placed point: read 4 neighbours, write 8 outline points |
-| Inside mask | `inflate_mask.vhd` | IDLE → BBOX → SHIFT_UP → PARAMS → per vertex: PREV_ADDR → PREV_WAIT → EDGES → WRITE → … → FINISH (CLEAR if < 3 points) | Bounding box and cell size, then a crossing test of every grid vertex against every outline edge |
-| Distance + heights | `inflate_height.vhd` | IDLE → per vertex: SELF_ADDR → SELF_WAIT → (NB_ADDR ↔ NB_WAIT) ×4 → WRITE_D → NEXT_V; 3 passes FWD, BWD, HEIGHT (HEIGHT: SQ_ISSUE → SQ_WAIT → WRITE_G) → FINISH | Two chamfer passes over the grid, then one square root per inside vertex |
-| Normals | `normals_gen.vhd` | IDLE → per cell: (C_ADDR ↔ C_WAIT) ×4 → ZERO0/ZERO1 or per half: CROSS → NORM → SQ_ISSUE → SQ_WAIT → DIV_ISSUE ×3 → DIV_WAIT ×3 → WRITE → NEXT_CELL → FINISH | Unit normal per front triangle: cross product, length, 3 divides |
-| Frame sequencer | `frame_setup.vhd` | IDLE → (TRIG_ADDR ↔ TRIG_WAIT) ×4 → XFORM → TRIS → IDLE | Reads cos/sin of both angles, runs transform then tri_setup; pulses `done` |
-| Vertex front end | `transform.vhd` | IDLE → per vertex: GRID_RD → GRID_WAIT → ROT1 → ROT2 → MOVE → ISSUE_X → ISSUE_Y (or SKIP) → NEXT_V → WAIT_DONE | Rotates and translates each vertex and issues its 2 divides. A separate **collector** process writes each vertex when its y result returns |
-| Triangle front end | `tri_setup.vhd` | IDLE → per cell: (CELL_ADDR ↔ CELL_WAIT) ×4 → per half: (VERT_RD ↔ VERT_WAIT) ×4 → CALC_AREA → ORIENT → CLIP → SHADE1 → SHADE2 → ISSUE_X → ISSUE_Y → NEXT_HALF → NEXT_CELL → WAIT_DONE | Sets up each visible triangle and issues its 2 slope divides. A separate **collector** writes the entry and grows its group box when the dzdy result returns |
-| Line renderer | `line_renderer.vhd` | INIT → IDLE → GROUP_CHK → TRI_RD → TRI_WAIT → (VERT_RD ↔ VERT_WAIT) ×3 → SPAN → (PIX ↔ PIX_WAIT) → back to TRI_RD / GROUP_CHK / IDLE | Per line: skip groups, skip triangles, fetch corners, scan the span. A new `line_start` while busy abandons the line and sets `missed` |
-| Control | `render_ctrl.vhd` | EMPTY → BUILD_S → WAIT_VB → SETUP → LINE0_S → WAIT_VB … | Build on request; every vertical blank run frame_setup, then start line 0; advance the angle every `FRAMES_PER_STEP` frames |
+| Build sequencer | `shape_builder.vhd` | S_IDLE → S_STROKE → S_MASK → S_HEIGHT → S_NORMALS → S_IDLE | Runs the 4 shape stages one after another on `build`; pulses `done` |
+| Curve | `stroke.vhd` | S_IDLE → (S_RD_ADDR ↔ S_RD_WAIT) ×4 → S_CALC ×8 → … → S_FINISH | Per placed point: read 4 neighbours, write 8 outline points |
+| Inside mask | `inflate_mask.vhd` | S_IDLE → S_BBOX → S_SHIFT_UP → S_PARAMS → per vertex: S_PREV_ADDR → S_PREV_WAIT → S_EDGES → S_WRITE → … → S_FINISH (S_CLEAR if < 3 points) | Bounding box and cell size, then a crossing test of every grid vertex against every outline edge |
+| Distance + heights | `inflate_height.vhd` | S_IDLE → per vertex: S_SELF_ADDR → S_SELF_WAIT → (S_NB_ADDR ↔ S_NB_WAIT) ×4 → S_WRITE_D → S_NEXT_V; 3 passes FWD, BWD, HEIGHT (HEIGHT pass: S_SQ_ISSUE → S_SQ_WAIT → S_WRITE_G) → S_FINISH | Two chamfer passes over the grid, then one square root per inside vertex |
+| Normals | `normals_gen.vhd` | S_IDLE → per cell: (S_C_ADDR ↔ S_C_WAIT) ×4 → S_ZERO0/S_ZERO1 or per half: S_CROSS → S_NORM → S_SQ_ISSUE → S_SQ_WAIT → S_DIV_ISSUE ×3 → S_DIV_WAIT ×3 → S_WRITE → S_NEXT_CELL → S_FINISH | Unit normal per front triangle: cross product, length, 3 divides |
+| Frame sequencer | `frame_setup.vhd` | S_IDLE → (S_TRIG_ADDR ↔ S_TRIG_WAIT) ×4 → S_XFORM → S_TRIS → S_IDLE | Reads cos/sin of both angles, runs transform then tri_setup; pulses `done` |
+| Vertex front end | `transform.vhd` | S_IDLE → per vertex: S_GRID_RD → S_GRID_WAIT → S_ROT1 → S_ROT2 → S_MOVE → S_ISSUE_X → S_ISSUE_Y (or S_SKIP) → S_NEXT_V → S_WAIT_DONE | Rotates and translates each vertex and issues its 2 divides. A separate **collector** process writes each vertex when its y result returns |
+| Triangle front end | `tri_setup.vhd` | S_IDLE → per cell: (S_CELL_ADDR ↔ S_CELL_WAIT) ×4 → per half: (S_VERT_RD ↔ S_VERT_WAIT) ×4 → S_CALC_AREA → S_ORIENT → S_CLIP → S_SHADE1 → S_SHADE2 → S_ISSUE_X → S_ISSUE_Y → S_NEXT_HALF → S_NEXT_CELL → S_WAIT_DONE | Sets up each visible triangle and issues its 2 slope divides. A separate **collector** writes the entry and grows its group box when the dzdy result returns |
+| Line renderer | `line_renderer.vhd` | S_INIT → S_IDLE → S_GROUP_CHK → S_TRI_RD → S_TRI_CHK (1 clock per skipped triangle) → (S_VERT_RD ↔ S_VERT_WAIT) ×3 → S_SPAN → S_PIX (1 clock per pixel; the depth test/write is a second pipeline stage) → back to S_TRI_RD / S_GROUP_CHK / S_IDLE | Per line: skip groups, skip triangles, fetch corners, scan the span until it leaves the triangle. A new `line_start` while busy abandons the line and sets `missed` |
+| Control | `render_ctrl.vhd` | S_EMPTY → S_BUILD → S_WAIT_VB → S_SETUP → S_LINE0 → S_WAIT_VB … | Build on request; every vertical blank run frame_setup, then start line 0; advance the angle every `FRAMES_PER_STEP` frames |
 
 The compositor has no FSM: two counters (x, y) and a per-pixel choice.
 

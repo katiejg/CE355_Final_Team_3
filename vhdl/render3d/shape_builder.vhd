@@ -12,7 +12,8 @@ use work.render_pkg.all;
 -- frame_setup; the control FSM only lets frame_setup read them when no
 -- build is running.
 --
--- FSM:  IDLE --build--> STROKE -> MASK -> HEIGHT -> NORMALS -> IDLE (done)
+-- FSM (two-process):  S_IDLE --build--> S_STROKE -> S_MASK -> S_HEIGHT
+--       -> S_NORMALS -> S_IDLE (done)
 --------------------------------------------------------------------------
 entity shape_builder is
     port (
@@ -48,11 +49,14 @@ entity shape_builder is
 end entity shape_builder;
 
 architecture rtl of shape_builder is
-    type state_t is (IDLE, STROKE, MASK, HEIGHT, NORMALS);
-    signal state : state_t;
-    signal go_stroke, go_mask, go_height, go_normals : std_logic;
+    type state_t is (S_IDLE, S_STROKE, S_MASK, S_HEIGHT, S_NORMALS);
+    signal state, state_c : state_t;
+    -- start pulses to each stage, and done
+    signal go_stroke, go_stroke_c, go_mask, go_mask_c   : std_logic;
+    signal go_height, go_height_c, go_normals, go_normals_c : std_logic;
+    signal done_r, done_c : std_logic;
     signal dn_stroke, dn_mask, dn_height, dn_normals : std_logic;
-    signal count_r : unsigned(5 downto 0);
+    signal count_r, count_c : unsigned(5 downto 0);
 
     -- point RAM
     signal pt_rd_addr : unsigned(POINT_AW - 1 downto 0);
@@ -85,34 +89,77 @@ architecture rtl of shape_builder is
 begin
 
     -- ---- control ----
-    process (clock)
+    clocked_process : process (clock, reset)
     begin
-        if rising_edge(clock) then
-            go_stroke <= '0'; go_mask <= '0'; go_height <= '0'; go_normals <= '0';
-            done <= '0';
-            if reset = '1' then
-                state <= IDLE;
-            else
-                case state is
-                    when IDLE =>
-                        if build = '1' then
-                            count_r   <= pt_count;
-                            go_stroke <= '1';
-                            state     <= STROKE;
-                        end if;
-                    when STROKE =>
-                        if dn_stroke = '1' then go_mask <= '1'; state <= MASK; end if;
-                    when MASK =>
-                        if dn_mask = '1' then go_height <= '1'; state <= HEIGHT; end if;
-                    when HEIGHT =>
-                        if dn_height = '1' then go_normals <= '1'; state <= NORMALS; end if;
-                    when NORMALS =>
-                        if dn_normals = '1' then done <= '1'; state <= IDLE; end if;
-                end case;
-            end if;
+        if (reset = '1') then
+            state      <= S_IDLE;
+            count_r    <= (others => '0');
+            go_stroke  <= '0';
+            go_mask    <= '0';
+            go_height  <= '0';
+            go_normals <= '0';
+            done_r     <= '0';
+        elsif (rising_edge(clock)) then
+            state      <= state_c;
+            count_r    <= count_c;
+            go_stroke  <= go_stroke_c;
+            go_mask    <= go_mask_c;
+            go_height  <= go_height_c;
+            go_normals <= go_normals_c;
+            done_r     <= done_c;
         end if;
-    end process;
-    busy <= '0' when state = IDLE else '1';
+    end process clocked_process;
+
+    fsm_process : process (all)
+    begin
+        -- defaults: hold every register, no pulses
+        state_c      <= state;
+        count_c      <= count_r;
+        go_stroke_c  <= '0';
+        go_mask_c    <= '0';
+        go_height_c  <= '0';
+        go_normals_c <= '0';
+        done_c       <= '0';
+
+        case state is
+            when S_IDLE =>
+                if (build = '1') then
+                    count_c     <= pt_count;
+                    go_stroke_c <= '1';
+                    state_c     <= S_STROKE;
+                end if;
+
+            when S_STROKE =>
+                if (dn_stroke = '1') then
+                    go_mask_c <= '1';
+                    state_c   <= S_MASK;
+                end if;
+
+            when S_MASK =>
+                if (dn_mask = '1') then
+                    go_height_c <= '1';
+                    state_c     <= S_HEIGHT;
+                end if;
+
+            when S_HEIGHT =>
+                if (dn_height = '1') then
+                    go_normals_c <= '1';
+                    state_c      <= S_NORMALS;
+                end if;
+
+            when S_NORMALS =>
+                if (dn_normals = '1') then
+                    done_c  <= '1';
+                    state_c <= S_IDLE;
+                end if;
+
+            when OTHERS =>
+                state_c <= S_IDLE;
+        end case;
+    end process fsm_process;
+
+    done <= done_r;
+    busy <= '0' when state = S_IDLE else '1';
 
     -- ---- stages ----
     u_stroke : entity work.stroke
@@ -135,8 +182,8 @@ begin
                   n_we, n_wr_addr, n_wr_data, dn_normals);
 
     -- ---- square root: heights first, then normals (never both) ----
-    sq_valid <= sqh_valid when state = HEIGHT else sqn_valid;
-    sq_rad   <= sqh_rad   when state = HEIGHT else sqn_rad;
+    sq_valid <= sqh_valid when state = S_HEIGHT else sqn_valid;
+    sq_rad   <= sqh_rad   when state = S_HEIGHT else sqn_rad;
     u_sqrt : entity work.sqrt_pipe
         port map (clock, reset, sq_valid, sq_rad, sq_done, sq_root);
 
@@ -151,17 +198,17 @@ begin
         port map (clock, std_logic_vector(ol_rd_addr), std_logic_vector(ol_wr_addr), ol_we,
                   ol_rd_data, ol_wr_data);
 
-    d_we      <= dm_we      when state = MASK else dh_we;
-    d_wr_addr <= dm_addr    when state = MASK else dh_wr_addr;
-    d_wr_data <= dm_data    when state = MASK else dh_wr_data;
+    d_we      <= dm_we      when state = S_MASK else dh_we;
+    d_wr_addr <= dm_addr    when state = S_MASK else dh_wr_addr;
+    d_wr_data <= dm_data    when state = S_MASK else dh_wr_data;
     d_wr_slv  <= std_logic_vector(d_wr_data);
     u_d_ram : entity work.bram
         generic map (GRID * GRID, GRID_AW, DIST_W)
         port map (clock, std_logic_vector(d_rd_addr), std_logic_vector(d_wr_addr), d_we,
                   d_rd_slv, d_wr_slv);
 
-    -- Grid read port: normals_gen during NORMALS, frame_setup otherwise
-    g_rd_mux  <= g_addr_ng when state = NORMALS else g_rd_addr;
+    -- Grid read port: normals_gen during S_NORMALS, frame_setup otherwise
+    g_rd_mux  <= g_addr_ng when state = S_NORMALS else g_rd_addr;
     u_g_ram : entity work.bram
         generic map (GRID * GRID, GRID_AW, GRID_DW)
         port map (clock, std_logic_vector(g_rd_mux), std_logic_vector(g_wr_addr), g_we,
