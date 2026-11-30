@@ -23,7 +23,7 @@ use work.fixed_pkg.all;
 --
 -- Front-end FSM:
 --   CELL_ADDR <-> CELL_WAIT (4 corners) -> not all inside: NEXT_CELL
---   -> per half: V_ADDR <-> V_WAIT (3 corners + normal) -> AREA -> ORIENT
+--   -> per half: VERT_RD <-> VERT_WAIT (3 corners + normal) -> CALC_AREA -> ORIENT
 --   -> CLIP -> SHADE1 -> SHADE2 -> ISSUE_X -> ISSUE_Y -> NEXT_HALF
 --------------------------------------------------------------------------
 entity tri_setup is
@@ -61,7 +61,7 @@ entity tri_setup is
 end entity tri_setup;
 
 architecture rtl of tri_setup is
-    type state_t is (IDLE, CELL_ADDR, CELL_WAIT, V_ADDR, V_WAIT, AREA, ORIENT,
+    type state_t is (IDLE, CELL_ADDR, CELL_WAIT, VERT_RD, VERT_WAIT, CALC_AREA, ORIENT,
                      CLIP, SHADE1, SHADE2, ISSUE_X, ISSUE_Y, NEXT_HALF, NEXT_CELL,
                      WAIT_DONE);
     signal state : state_t;
@@ -90,27 +90,27 @@ architecture rtl of tri_setup is
 
     -- Grid position of corner k of this cell/half (k = 0, 1, 2 -> a, b, c;
     -- 3 = the 4th cell corner, only used for the inside check)
-    function corner_ji(j_, i_ : unsigned(4 downto 0); half_ : std_logic; k : integer)
+    function corner_ji(cj, ci : unsigned(4 downto 0); hf : std_logic; k : integer)
         return unsigned is                                  -- returns j & i
         variable dj, di : integer;
     begin
-        if half_ = '0' then
+        if hf = '0' then
             case k is when 0 => dj := 0; di := 0;  when 1 => dj := 0; di := 1;
                       when 2 => dj := 1; di := 0;  when others => dj := 1; di := 1; end case;
         else
             case k is when 0 => dj := 0; di := 1;  when 1 => dj := 1; di := 1;
                       when 2 => dj := 1; di := 0;  when others => dj := 1; di := 1; end case;
         end if;
-        return (j_ + dj) & (i_ + di);
+        return (cj + dj) & (ci + di);
     end function;
 
-    function min3(a, b, c_ : signed) return signed is
+    function min3(a, b, c3 : signed) return signed is
     begin
-        if a <= b and a <= c_ then return a; elsif b <= c_ then return b; else return c_; end if;
+        if a <= b and a <= c3 then return a; elsif b <= c3 then return b; else return c3; end if;
     end function;
-    function max3(a, b, c_ : signed) return signed is
+    function max3(a, b, c3 : signed) return signed is
     begin
-        if a >= b and a >= c_ then return a; elsif b >= c_ then return b; else return c_; end if;
+        if a >= b and a >= c3 then return a; elsif b >= c3 then return b; else return c3; end if;
     end function;
 begin
 
@@ -154,7 +154,7 @@ begin
                         if ck = 3 then
                             ck   <= 0;
                             half <= '0';
-                            if all_in = '1' and g_data(24) = '1' then state <= V_ADDR;
+                            if all_in = '1' and g_data(24) = '1' then state <= VERT_RD;
                             else state <= NEXT_CELL; end if;
                         else
                             ck    <= ck + 1;
@@ -162,14 +162,14 @@ begin
                         end if;
 
                     -- 3 corner vertices (ck = 0..2), then the normal (ck = 3)
-                    when V_ADDR =>
-                        state <= V_WAIT;
+                    when VERT_RD =>
+                        state <= VERT_WAIT;
 
-                    when V_WAIT =>
+                    when VERT_WAIT =>
                         if ck < 3 then
                             c(ck) <= unpack_vert(v_data);
                             ck    <= ck + 1;
-                            state <= V_ADDR;
+                            state <= VERT_RD;
                         else
                             nx <= resize(signed(n_data(35 downto 24)), 32);
                             ny <= resize(signed(n_data(23 downto 12)), 32);
@@ -179,10 +179,10 @@ begin
                                 nz <=  resize(signed(n_data(11 downto 0)), 32);
                             end if;
                             ck    <= 0;
-                            state <= AREA;
+                            state <= CALC_AREA;
                         end if;
 
-                    when AREA =>
+                    when CALC_AREA =>
                         if c(0).valid = '0' or c(1).valid = '0' or c(2).valid = '0' then
                             state <= NEXT_HALF;
                         else
@@ -274,7 +274,7 @@ begin
                         ck <= 0;
                         if half = '0' then
                             half  <= '1';
-                            state <= V_ADDR;
+                            state <= VERT_RD;
                         else
                             state <= NEXT_CELL;
                         end if;

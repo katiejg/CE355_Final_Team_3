@@ -72,9 +72,9 @@ architecture rtl of normals_gen is
     signal comp   : c3_t;
 
     -- Corner ck of cell (j, i): 0 = (j, i), 1 = (j, i+1), 2 = (j+1, i), 3 = (j+1, i+1)
-    function corner_addr(j_, i_, c : integer) return unsigned is
+    function corner_addr(jj, ii, c : integer) return unsigned is
     begin
-        return to_unsigned((j_ + c / 2) * GRID + i_ + c mod 2, GRID_AW);
+        return to_unsigned((jj + c / 2) * GRID + ii + c mod 2, GRID_AW);
     end function;
 begin
 

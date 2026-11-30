@@ -18,7 +18,7 @@ use work.fixed_pkg.all;
 -- The tag carries everything the collector needs: which half (x/y),
 -- valid, vertex address and depth.
 --
--- Front-end FSM:  G_ADDR -> G_WAIT -> (not inside: SKIP)
+-- Front-end FSM:  GRID_RD -> GRID_WAIT -> (not inside: SKIP)
 --                 -> ROT1 -> ROT2 -> MOVE -> (behind near plane: SKIP)
 --                 -> ISSUE_X -> ISSUE_Y -> next vertex
 --------------------------------------------------------------------------
@@ -54,7 +54,7 @@ end entity transform;
 architecture rtl of transform is
     -- tag: [0] which (0 = x, 1 = y), [1] valid, [12:2] vertex address,
     --      [39:13] depth
-    type state_t is (IDLE, G_ADDR, G_WAIT, ROT1, ROT2, MOVE, ISSUE_X, ISSUE_Y,
+    type state_t is (IDLE, GRID_RD, GRID_WAIT, ROT1, ROT2, MOVE, ISSUE_X, ISSUE_Y,
                      SKIP, NEXT_V, WAIT_DONE);
     signal state : state_t;
 
@@ -91,13 +91,13 @@ begin
                         if start = '1' then
                             v          <= (others => '0');
                             front_done <= '0';
-                            state      <= G_ADDR;
+                            state      <= GRID_RD;
                         end if;
 
-                    when G_ADDR =>
-                        state <= G_WAIT;
+                    when GRID_RD =>
+                        state <= GRID_WAIT;
 
-                    when G_WAIT =>
+                    when GRID_WAIT =>
                         if g_data(24) = '0' then
                             state <= SKIP;
                         else
@@ -163,7 +163,7 @@ begin
                             state      <= WAIT_DONE;
                         else
                             v     <= v + 1;
-                            state <= G_ADDR;
+                            state <= GRID_RD;
                         end if;
 
                     when WAIT_DONE =>

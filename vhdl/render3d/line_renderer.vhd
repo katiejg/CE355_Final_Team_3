@@ -22,9 +22,9 @@ use work.render_pkg.all;
 -- A new line_start while still drawing abandons the old line (whatever was
 -- drawn is shown) and sets the sticky `missed` flag (Q17).
 --
--- FSM:  INIT (clear) -> IDLE --line_start--> GROUP -> T_ADDR -> T_WAIT
---       -> V_ADDR <-> V_WAIT (3 corners) -> SPAN -> PIX <-> PIX_WAIT
---       -> next triangle (T_ADDR) / next group (GROUP) / IDLE
+-- FSM:  INIT (clear) -> IDLE --line_start--> GROUP_CHK -> TRI_RD -> TRI_WAIT
+--       -> VERT_RD <-> VERT_WAIT (3 corners) -> SPAN -> PIX <-> PIX_WAIT
+--       -> next triangle (TRI_RD) / next group (GROUP_CHK) / IDLE
 --------------------------------------------------------------------------
 entity line_renderer is
     port (
@@ -53,7 +53,7 @@ end entity line_renderer;
 architecture rtl of line_renderer is
     constant LB_DW : natural := 1 + 20 + DEPTH_W;           -- 48
 
-    type state_t is (INIT, IDLE, GROUP, T_ADDR, T_WAIT, V_ADDR, V_WAIT, SPAN,
+    type state_t is (INIT, IDLE, GROUP_CHK, TRI_RD, TRI_WAIT, VERT_RD, VERT_WAIT, SPAN,
                      PIX, PIX_WAIT);
     signal state : state_t;
 
@@ -86,8 +86,8 @@ architecture rtl of line_renderer is
     signal d_clr_sel  : std_logic;                          -- buffer to clear
 
     -- Corner k of a triangle, from its cell ID (same as C tri_corners)
-    function corner_addr(id : unsigned(ID_W - 1 downto 0); k_ : integer) return unsigned is
-        variable kk     : integer := k_;
+    function corner_addr(id : unsigned(ID_W - 1 downto 0); kin : integer) return unsigned is
+        variable kk     : integer := kin;
         variable dj, di : integer;
     begin
         if id(0) = '1' and kk /= 0 then kk := 3 - kk; end if;          -- flip: swap 1 and 2
@@ -172,7 +172,7 @@ begin
                 -- Out of time: abandon this line, start the next (Q17)
                 missed_r <= '1';
                 y <= line_y;  rsel <= line_y(0);  gi <= 0;
-                if enable = '1' then state <= GROUP; else state <= IDLE; end if;
+                if enable = '1' then state <= GROUP_CHK; else state <= IDLE; end if;
             else
                 case state is
                     when INIT =>                                -- clear both buffers
@@ -181,10 +181,10 @@ begin
                     when IDLE =>
                         if line_start = '1' and enable = '1' then
                             y <= line_y;  rsel <= line_y(0);  gi <= 0;
-                            state <= GROUP;
+                            state <= GROUP_CHK;
                         end if;
 
-                    when GROUP =>
+                    when GROUP_CHK =>
                         if gi = NGROUPS then
                             state <= IDLE;
                         elsif groups(gi).count /= 0 and signed("00" & y) >= groups(gi).ymin
@@ -192,31 +192,31 @@ begin
                             k     <= resize(groups(gi).first, TRI_AW + 1);
                             kend  <= resize(groups(gi).first, TRI_AW + 1) + groups(gi).count;
                             gi    <= gi + 1;
-                            state <= T_ADDR;
+                            state <= TRI_RD;
                         else
                             gi <= gi + 1;
                         end if;
 
-                    when T_ADDR =>
-                        if k = kend then state <= GROUP; else state <= T_WAIT; end if;
+                    when TRI_RD =>
+                        if k = kend then state <= GROUP_CHK; else state <= TRI_WAIT; end if;
 
-                    when T_WAIT =>
+                    when TRI_WAIT =>
                         tt  := unpack_tri(t_data);
                         tri <= tt;
                         if y >= tt.ymin and y <= tt.ymax then
                             vk    <= 0;
-                            state <= V_ADDR;
+                            state <= VERT_RD;
                         else
                             k     <= k + 1;
-                            state <= T_ADDR;
+                            state <= TRI_RD;
                         end if;
 
-                    when V_ADDR =>
-                        state <= V_WAIT;
+                    when VERT_RD =>
+                        state <= VERT_WAIT;
 
-                    when V_WAIT =>
+                    when VERT_WAIT =>
                         c(vk) <= unpack_vert(v_data);
-                        if vk = 2 then state <= SPAN; else vk <= vk + 1; state <= V_ADDR; end if;
+                        if vk = 2 then state <= SPAN; else vk <= vk + 1; state <= VERT_RD; end if;
 
                     -- Column range from the corners; edge and depth values at
                     -- the first column, and how much they change per column
@@ -245,7 +245,7 @@ begin
                     when PIX =>
                         if x > xmax then
                             k     <= k + 1;
-                            state <= T_ADDR;
+                            state <= TRI_RD;
                         elsif e(0) >= 0 and e(1) >= 0 and e(2) >= 0 then
                             state <= PIX_WAIT;                       -- read this pixel
                         else

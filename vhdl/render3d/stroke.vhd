@@ -10,11 +10,11 @@ use work.render_pkg.all;
 -- For each point i: read its 4 neighbours (i-1, i, i+1, i+2, wrapping),
 -- then write CURVE_STEPS outline points, one per clock:
 --     x = (w0*p0 + w1*p1 + w2*p2 + w3*p3) >> SHIFT      (same for y)
--- The weights are exact integers (they sum to 2*S^3), so the only rounding
+-- The weights are exact integers (they sum to 2*STEPS^3), so the only rounding
 -- is the final arithmetic shift (floor), as in C.
 -- Fewer than 3 points: each point is copied once (step 0 only), as in C.
 --
--- FSM:  IDLE -> RD_ADDR <-> RD_WAIT (4 neighbours) -> CALC (S outline
+-- FSM:  IDLE -> RD_ADDR <-> RD_WAIT (4 neighbours) -> CALC (CURVE_STEPS outline
 --       points) -> back to RD_ADDR for the next point, or FINISH.
 --------------------------------------------------------------------------
 entity stroke is
@@ -36,20 +36,20 @@ entity stroke is
 end entity stroke;
 
 architecture rtl of stroke is
-    constant S     : integer := CURVE_STEPS;
+    constant STEPS : integer := CURVE_STEPS;
     constant SHIFT : natural := 1 + 3 * CURVE_STEPS_LOG2;
 
     type weights_t is array (0 to CURVE_STEPS - 1, 0 to 3) of integer;
     function make_weights return weights_t is
-        variable w : weights_t;
+        variable wt : weights_t;
     begin
-        for s_ in 0 to S - 1 loop
-            w(s_, 0) :=    -s_*s_*s_ + 2*s_*s_*S -   s_*S*S;
-            w(s_, 1) :=  3*s_*s_*s_ - 5*s_*s_*S + 2*S*S*S;
-            w(s_, 2) := -3*s_*s_*s_ + 4*s_*s_*S +   s_*S*S;
-            w(s_, 3) :=     s_*s_*s_ -   s_*s_*S;
+        for t in 0 to STEPS - 1 loop
+            wt(t, 0) :=    -t*t*t + 2*t*t*STEPS -   t*STEPS*STEPS;
+            wt(t, 1) :=  3*t*t*t - 5*t*t*STEPS + 2*STEPS*STEPS*STEPS;
+            wt(t, 2) := -3*t*t*t + 4*t*t*STEPS +   t*STEPS*STEPS;
+            wt(t, 3) :=     t*t*t -   t*t*STEPS;
         end loop;
-        return w;
+        return wt;
     end function;
     constant W : weights_t := make_weights;
 
@@ -71,7 +71,7 @@ architecture rtl of stroke is
     signal n         : integer range 0 to MAX_POINTS;
     signal i         : integer range 0 to MAX_POINTS - 1;
     signal k         : integer range 0 to 3;
-    signal s         : integer range 0 to CURVE_STEPS - 1;
+    signal step      : integer range 0 to CURVE_STEPS - 1;
     signal last_s    : integer range 0 to CURVE_STEPS - 1;
     signal olc       : unsigned(OUTLINE_AW downto 0);
 begin
@@ -98,7 +98,7 @@ begin
                             i   <= 0;
                             k   <= 0;
                             olc <= (others => '0');
-                            if count < 3 then last_s <= 0; else last_s <= S - 1; end if;
+                            if count < 3 then last_s <= 0; else last_s <= STEPS - 1; end if;
                             if count = 0 then state <= FINISH; else state <= RD_ADDR; end if;
                         end if;
 
@@ -109,7 +109,7 @@ begin
                         px(k) <= to_integer(unsigned(pt_data(19 downto 10)));
                         py(k) <= to_integer(unsigned(pt_data(9 downto 0)));
                         if k = 3 then
-                            s     <= 0;
+                            step  <= 0;
                             state <= CALC;
                         else
                             k     <= k + 1;
@@ -117,15 +117,15 @@ begin
                         end if;
 
                     when CALC =>
-                        sx := to_signed(W(s,0)*px(0) + W(s,1)*px(1) + W(s,2)*px(2) + W(s,3)*px(3), 32);
-                        sy := to_signed(W(s,0)*py(0) + W(s,1)*py(1) + W(s,2)*py(2) + W(s,3)*py(3), 32);
+                        sx := to_signed(W(step,0)*px(0) + W(step,1)*px(1) + W(step,2)*px(2) + W(step,3)*px(3), 32);
+                        sy := to_signed(W(step,0)*py(0) + W(step,1)*py(1) + W(step,2)*py(2) + W(step,3)*py(3), 32);
                         sx := shift_right(sx, SHIFT);                  -- floor, like C >>
                         sy := shift_right(sy, SHIFT);
                         ol_we   <= '1';
                         ol_addr <= olc(OUTLINE_AW - 1 downto 0);
                         ol_data <= std_logic_vector(sx(11 downto 0)) & std_logic_vector(sy(11 downto 0));
                         olc     <= olc + 1;
-                        if s = last_s then
+                        if step = last_s then
                             if i = n - 1 then
                                 state <= FINISH;
                             else
@@ -134,7 +134,7 @@ begin
                                 state <= RD_ADDR;
                             end if;
                         else
-                            s <= s + 1;
+                            step <= step + 1;
                         end if;
 
                     when FINISH =>
