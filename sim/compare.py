@@ -4,9 +4,9 @@
 The testbenches only WRITE their results (sim/out/); this script, run
 later on a machine that has the C model's dumps, does all the checking.
 
-    cd software/hw_model && make dump     # C results -> vhdl/render3d/tb_data/
-    python3 sim/compare.py                # every result file found in sim/out/
-    python3 sim/compare.py grid tris_f04  # only these (names without .hex/.ppm)
+    cd software/hw_model && make dump     # C results -> vhdl/render3d/tb_data/<shape>/
+    python3 sim/compare.py                # every shape folder in sim/out/
+    python3 sim/compare.py square star    # only these shapes
 
 Text files (same format as the C dumps, see software/hw_model/dump.h):
     grid.hex, normals.hex             from tb_shape_builder
@@ -29,8 +29,9 @@ import sys
 W, H = 640, 480
 GRID = 32
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-DATA = os.path.join(HERE, "..", "vhdl", "render3d", "tb_data")
+OUT_ROOT = os.path.join(HERE, "out")
+DATA_ROOT = os.path.join(HERE, "..", "vhdl", "render3d", "tb_data")
+OUT = DATA = ""                             # this shape's folders (set in main)
 SHOW = 10                                   # mismatches listed per file
 
 
@@ -195,24 +196,52 @@ def compare_image(name):
 
 # ---------------------------------------------------------------------- main
 
-def main():
-    found = sorted(os.path.splitext(os.path.basename(p))[0]
+def log_notes():
+    """Timing lines from this shape's logs."""
+    notes = []
+    for log in sorted(glob.glob(os.path.join(OUT, "*.log"))):
+        with open(log, errors="replace") as f:
+            for line in f:
+                m = re.search(r"(shape built in .*|frame setup took .*|slowest line: .*"
+                              r"|no line ran out .*|a line ran out .*|Fatal: .*)", line)
+                if m:
+                    notes.append(f"  {os.path.basename(log)[:-4]}: {m.group(1).strip()}")
+    return notes
+
+
+def compare_shape(shape):
+    global OUT, DATA
+    OUT = os.path.join(OUT_ROOT, shape)
+    DATA = os.path.join(DATA_ROOT, shape)
+    print(f"=== {shape}")
+    names = sorted(os.path.splitext(os.path.basename(p))[0]
                    for p in glob.glob(os.path.join(OUT, "*.hex"))
                    + glob.glob(os.path.join(OUT, "render3d_f*.ppm")))
-    names = sys.argv[1:] or found
     if not names:
-        print(f"no results in {OUT} -- run the testbenches first")
-        return 1
+        print(f"  no results in {OUT}")
+        return False
     ok = True
     for name in names:
-        if name not in found:
-            print(f"{name}: not in {OUT} (testbench not run?)")
-            ok = False
-        elif name.startswith("render3d_f"):
+        print("  ", end="")
+        if name.startswith("render3d_f"):
             ok &= compare_image(name)
         else:
             ok &= compare_text(name)
-    return 0 if ok else 1
+    print("\n".join(log_notes()))
+    return ok
+
+
+def main():
+    shapes = sys.argv[1:] or sorted(d for d in os.listdir(OUT_ROOT)
+                                    if os.path.isdir(os.path.join(OUT_ROOT, d)))
+    if not shapes:
+        print(f"no shape folders in {OUT_ROOT} -- run the testbenches first")
+        return 1
+    results = {s: compare_shape(s) for s in shapes}
+    print("\n=== summary")
+    for s, ok in results.items():
+        print(f"  {s:9s} {'all match' if ok else 'DIFFERENCES (see above)'}")
+    return 0 if all(results.values()) else 1
 
 
 if __name__ == "__main__":

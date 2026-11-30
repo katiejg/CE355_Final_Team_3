@@ -26,14 +26,16 @@
 # VHDL testbench data (make dump in /software/hw_model/). Only the testbench
 # INPUTS are committed; the C results stay local and sim/compare.py checks
 # the simulation's results (sim/out/) against them after the run.
-/vhdl/render3d/tb_data/*
-!/vhdl/render3d/tb_data/points.hex
-!/vhdl/render3d/tb_data/grid.hex
-!/vhdl/render3d/tb_data/normals.hex
+# One folder per shape: tb_data/<shape>/.
+/vhdl/render3d/tb_data/*/*
+!/vhdl/render3d/tb_data/*/points.hex
+!/vhdl/render3d/tb_data/*/grid.hex
+!/vhdl/render3d/tb_data/*/normals.hex
 
 # compare.py outputs (derived; regenerate from the pushed render3d_fNN.ppm)
-/sim/out/expected_*.ppm
-/sim/out/diff_*.ppm
+/sim/out/*/expected_*.ppm
+/sim/out/*/diff_*.ppm
+/sim/out/transcript
 
 # ModelSim build products (sim/)
 /sim/work/

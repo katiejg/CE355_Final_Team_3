@@ -2,19 +2,23 @@
 # ModelSim or Questa (any edition; no Quartus needed).
 #
 # Run from the sim/ directory:
-#     vsim -c -do "do render3d.do tb_shape_builder"
-#     vsim -c -do "do render3d.do tb_frame_setup"           (frame 0)
-#     vsim -c -do "do render3d.do tb_frame_setup -gFRAME=4"  (frame 4)
-#     vsim -c -do "do render3d.do tb_render3d"               (whole design, long)
+#     vsim -c -do "do render3d.do <testbench> [shape] [-gNAME=value]"
+#
+#     vsim -c -do "do render3d.do tb_shape_builder"                 (shape: blob)
+#     vsim -c -do "do render3d.do tb_shape_builder square"
+#     vsim -c -do "do render3d.do tb_frame_setup square -gFRAME=8"  (frame 0..31)
+#     vsim -c -do "do render3d.do tb_render3d square"   (frames 0,4,8,12,16; long)
+#     vsim -c -do "do render3d.do tb_render3d square -gSAVE_LAST=4" (frames 0,4)
+# Or everything, every shape:  ./run_all.sh
 #
 # -c = no GUI. The testbenches do NOT check anything; they only write their
-# results to sim/out/ (commit and push it):
-#     out/<tb>[_<generic>].log             full transcript, compile errors included
-#     out/grid.hex, out/normals.hex        tb_shape_builder
-#     out/verts_fNN.hex, tris_fNN.hex, groups_fNN.hex    tb_frame_setup
-#     out/render3d_f00.ppm, render3d_f04.ppm             tb_render3d
+# results to sim/out/<shape>/ (commit and push it):
+#     <tb>[_<generic>].log                  full transcript, compile errors included
+#     grid.hex, normals.hex                 tb_shape_builder
+#     verts_fNN.hex, tris_fNN.hex, groups_fNN.hex    tb_frame_setup
+#     render3d_fNN.ppm                      tb_render3d (+ slowest line in its log)
 #
-# Inputs come from ../vhdl/render3d/tb_data/ (points.hex, grid.hex,
+# Inputs come from ../vhdl/render3d/tb_data/<shape>/ (points.hex, grid.hex,
 # normals.hex -- committed). No C runs on this machine.
 #
 # Comparison happens later, on a machine with the C model:
@@ -26,17 +30,26 @@
 # and plain ModelSim works. Quartus synthesis uses the real IP wrappers
 # (div_pipe.vhd -> lpm_divide, sqrt_pipe.vhd -> altsqrt) instead.
 
-# "do render3d.do <tb> [generic]": Questa passes these as $1, $2
+# Arguments arrive as $1, $2, $3: testbench, then shape and/or -g generics
 set tb    tb_shape_builder
+set shape blob
 set extra ""
 if {$argc >= 1} { set tb $1 }
-if {$argc >= 2} { set extra $2 }
+set rest {}
+if {$argc >= 2} { lappend rest $2 }
+if {$argc >= 3} { lappend rest $3 }
+if {$argc >= 4} { lappend rest $4 }
+foreach a $rest {
+    if {[string match -g* $a]} { append extra " " $a } else { set shape $a }
+}
+set extra [string trim $extra]
 
-# log everything to out/<tb>[_<generic>].log; never hang at the prompt on an error
-file mkdir out
+# log everything to out/<shape>/<tb>[_<generic>].log; never hang on an error
+set outdir out/$shape
+file mkdir $outdir
 set log $tb
-if {$extra ne ""} { append log "_" [string map {-g "" = ""} $extra] }
-transcript file out/$log.log
+if {$extra ne ""} { append log "_" [string map {-g "" = "" " " "_"} $extra] }
+transcript file $outdir/$log.log
 onerror {quit -code 1 -f}
 onbreak {quit -f}
 
@@ -73,6 +86,10 @@ vcom -2008 -work work \
     $R/tb/tb_frame_setup.vhd \
     $R/tb/tb_render3d.vhd
 
-eval vsim $extra work.$tb
+eval vsim -gDATA=../vhdl/render3d/tb_data/$shape/ -gOUT_DIR=$outdir/ $extra work.$tb
+# numeric_std warns whenever a combinational process sees an unset ('X') RAM
+# output between clock edges (thousands per run, never used). Silence them so
+# real messages stand out; results are checked by compare.py anyway.
+set NumericStdNoWarnings 1
 run -all
 quit -f

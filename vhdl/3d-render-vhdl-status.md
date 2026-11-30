@@ -232,40 +232,47 @@ written on. The first Questa run will likely turn up compile errors to fix.
 ### How to test
 
 Two steps on two machines. The simulation only **writes** results; all
-checking happens afterwards on the laptop.
+checking happens afterwards on the laptop. One folder per shape (7 shapes:
+blob, circle, l_shape, letter_a, letter_s, square, star).
+
+**0. Laptop, only when shapes or the C model change:**
+```
+cd software/hw_model && make dump      # all shapes, frames 0 4 8 12 16
+```
+Commit `vhdl/render3d/tb_data/*/{points,grid,normals}.hex` (the inputs,
+280 KB); the rest of `tb_data/` stays local.
 
 **1. ModelSim machine** (plain ModelSim 2020.1, no Quartus, no C):
 ```
 git pull
 cd sim
-vsim -c -do "do render3d.do tb_shape_builder"
-vsim -c -do "do render3d.do tb_frame_setup"
-vsim -c -do "do render3d.do tb_frame_setup -gFRAME=4"
-vsim -c -do "do render3d.do tb_render3d"       # whole design, ~10 M clocks
+./run_all.sh                     # every shape: ~2 min each
+./run_all.sh square star         # or just some
 git add out && git commit -m "sim results" && git push
 ```
-`-c` means no GUI. Inputs are the committed `tb_data/points.hex`,
-`grid.hex` and `normals.hex`.
+Single runs: `vsim -c -do "do render3d.do <tb> [shape] [-gNAME=value]"`,
+e.g. `do render3d.do tb_frame_setup square -gFRAME=8`. Results go to
+`sim/out/<shape>/`.
 
-**2. Laptop** (has the C model):
+**2. Laptop:**
 ```
 git pull
-cd software/hw_model && make dump      # C results into vhdl/render3d/tb_data/ (not committed)
-cd ../.. && python3 sim/compare.py     # every result in sim/out/
+python3 sim/compare.py           # every shape in sim/out/
+python3 sim/compare.py square    # or one
 ```
-Prints `OK` or the first 10 differences per file (with which vertex,
-triangle or pixel they are), and writes `sim/out/diff_fNN.ppm` (VHDL frame
-dimmed; red = wrong where the object should be, yellow = object where the
-camera should be) and `expected_fNN.ppm` for each image.
+Per shape: `OK` or the first 10 differences per file, the timing lines from
+the logs (build clocks, setup clocks, slowest line, `missed`), and a summary.
+Images: `sim/out/<shape>/diff_fNN.ppm` (VHDL frame dimmed; red = wrong
+where the object should be, yellow = object where the camera should be).
 
-To test another shape: `make dump POINTS=points/star.txt` on the laptop,
-commit the three input files, rerun step 1.
+| Testbench | Input | Writes to `sim/out/<shape>/` | Covers |
+|---|---|---|---|
+| `tb_shape_builder` | `points.hex` | `grid.hex`, `normals.hex` | stroke, inflate_mask, inflate_height, normals_gen, sqrt, divider |
+| `tb_frame_setup` (`-gFRAME=N`) | `grid.hex`, `normals.hex` | `verts_fNN.hex`, `tris_fNN.hex`, `groups_fNN.hex` | sin_rom, transform, tri_setup, divider |
+| `tb_render3d` (`-gSAVE_STEP`, `-gSAVE_LAST`) | `points.hex` | `render3d_fNN.ppm` (frames 0, 4, 8, 12, 16), slowest line + `missed` in the log | everything, with HDMI timing; camera alignment |
 
-| Testbench | Input | Writes to `sim/out/` | Compared with (`tb_data/`) | Covers |
-|---|---|---|---|---|
-| `tb_shape_builder` | `points.hex` | `grid.hex`, `normals.hex` | same names | stroke, inflate_mask, inflate_height, normals_gen, sqrt, divider |
-| `tb_frame_setup` | `grid.hex`, `normals.hex` | `verts_fNN.hex`, `tris_fNN.hex`, `groups_fNN.hex` | same names | sin_rom, transform, tri_setup, divider (frame 0 and 4) |
-| `tb_render3d` | `points.hex` | `render3d_f00.ppm`, `render3d_f04.ppm` (+ `missed` in the log) | `obj_fNN.hex` + the camera pattern | everything, with HDMI timing; camera alignment |
+Frame N is rotated N x 11.25 degrees about Y (4 = 45, 8 = 90 side view,
+16 = 180 back).
 
 ### Interfaces (summary)
 
@@ -326,20 +333,22 @@ Out of scope for the first version; listed so they aren't lost.
 
 ## Next steps
 
-First full run (2026-11-30, blob): `grid`, `normals`, `verts`, `tris` and
-`groups` (frames 0 and 4) all **match the C model bit for bit**. Shape
-build 113,444 clocks; frame setup 44,906 clocks (31% of vertical blanking).
-The two images had 199 / 306 wrong pixels from two `line_renderer` bugs,
-both fixed (not yet re-run):
-- pixel x = 639 was taken from the wrong line buffer (`disp_sel` flipped
-  before the data came back; the mux now uses the select from the read clock);
-- lines ran out of time (`missed = 1`), which put junk at x = 0 and left
-  gaps; sped up per Q22.
+**Status (2026-11-30): all testbenches match the C model exactly** (blob
+shape), after the two-process conversion:
+- `grid`, `normals`, `verts` / `tris` / `groups` for frames 0 and 4: identical.
+- `tb_render3d` images, frames 0 and 4: every pixel identical (object and
+  camera); `missed = 0`.
+- Shape build 113,444 clocks (1.1 ms); frame setup 44,906 clocks (31% of
+  vertical blanking).
 
-1. **You:** re-run `tb_render3d` and push `sim/out/`; expect 0 differences
-   and `missed = 0`.
-2. Try a bigger shape (`make dump POINTS=points/square.txt`, commit the 3
-   inputs, re-run all) to check the line deadline.
+Fixed along the way: wrong line buffer on pixel x = 639; lines running out
+of time (Q22 speed-ups); delta-cycle range errors after the two-process
+conversion (one count of headroom on the collector counters).
+
+1. **You:** run `./run_all.sh` (all 7 shapes, frames 0/4/8/12/16) and push
+   `sim/out/`. Predicted from the C data: slowest line 2,546 clocks of
+   3,200 (square, frame 0); every shape fits.
+2. (merged into 1)
 3. Compile in Quartus: timing at 100 MHz and DSP / M20K use.
 4. Wire `render3d` into `image_processor` in place of `filters`, and decide
    where the point list comes from (Q14).

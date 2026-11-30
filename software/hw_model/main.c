@@ -5,11 +5,12 @@
 // usage: ./model [points.txt]       render frames/NNN.ppm + frame.hex
 //        ./model --mif sin_rom.mif  write the sine ROM contents and exit
 //        ./model --vhdl-sin FILE    write the sine table as a VHDL package
-//        ./model --dump DIR [points.txt]
+//        ./model --dump DIR [--frames 0,4,8] [points.txt]
 //                                   also write each stage's output as hex
-//                                   into DIR (frames 0 and 4) for the VHDL
-//                                   testbenches; formats in dump.h
+//                                   into DIR for the VHDL testbenches
+//                                   (default frames 0 and 4); formats in dump.h
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "config.h"
 #include "vertex_buffer.h"
@@ -26,8 +27,7 @@
 #define NFRAMES   32
 #define SPIN_STEP (SIN_N / NFRAMES)   // one full turn over the animation
 #define TILT      16                  // fixed rotation about X (~22 degrees)
-#define DUMP_FRAME_A 0                // unrotated
-#define DUMP_FRAME_B 4                // 45 degrees about Y
+// Frame f is rotated f * 360/32 degrees about Y: 4 = 45, 8 = 90 (side), 16 = 180
 
 // Module state. Static, since several are too big for the stack.
 static VertexBuffer vb;
@@ -48,12 +48,26 @@ int main(int argc, char **argv) {
     sin_rom_init();
 
     const char *points_path = NULL, *dump_dir = NULL;
+    int dump_f[NFRAMES] = {0};              // dump_f[f] = 1: dump frame f
+    dump_f[0] = dump_f[4] = 1;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--mif") == 0 && i + 1 < argc)
             return sin_rom_write_mif(argv[i + 1]);
         if (strcmp(argv[i], "--vhdl-sin") == 0 && i + 1 < argc)
             return sin_rom_write_vhdl(argv[i + 1]);
         if (strcmp(argv[i], "--dump") == 0 && i + 1 < argc) { dump_dir = argv[++i]; continue; }
+        if (strcmp(argv[i], "--frames") == 0 && i + 1 < argc) {
+            memset(dump_f, 0, sizeof dump_f);
+            for (char *t = strtok(argv[++i], ", "); t; t = strtok(NULL, ", ")) {
+                int f = atoi(t);
+                if (f < 0 || f >= NFRAMES) {
+                    fprintf(stderr, "--frames: %d is not 0..%d\n", f, NFRAMES - 1);
+                    return 1;
+                }
+                dump_f[f] = 1;
+            }
+            continue;
+        }
         points_path = argv[i];
     }
 
@@ -96,7 +110,7 @@ int main(int argc, char **argv) {
             printf("frame 0: %d triangles\n", tris.count);
             if (fb_write_hex(&fb, "frame.hex")) return 1;
         }
-        if (dump_dir && (f == DUMP_FRAME_A || f == DUMP_FRAME_B) &&
+        if (dump_dir && dump_f[f] &&
             dump_frame(dump_dir, f, &verts, &tris, &fb)) return 1;
     }
     printf("wrote frames/000.ppm .. frames/%03d.ppm and frame.hex\n", NFRAMES - 1);

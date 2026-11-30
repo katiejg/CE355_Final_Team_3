@@ -15,18 +15,22 @@ use work.tb_util.all;
 -- a pattern made from its read address ('0' & address, as RGB686), so its
 -- alignment shows up in the comparison too.
 --
--- No checking here. It WRITES two displayed frames as binary PPM images:
---     OUT_DIR/render3d_f00.ppm   first frame with the object (C frame 0)
---     OUT_DIR/render3d_f04.ppm   5th frame (C frame 4; FRAMES_PER_STEP = 1)
--- and reports whether any line ran out of time (`missed`).
--- Undefined ('X') pixel bits are saved as 0. Long: ~10 M clocks.
+-- No checking here. It WRITES displayed frames as binary PPM images,
+-- OUT_DIR/render3d_fNN.ppm for NN = 0, SAVE_STEP, 2*SAVE_STEP, ... up to
+-- SAVE_LAST (FRAMES_PER_STEP = 1, so displayed frame NN is the C model's
+-- frame NN), and reports:
+--   * whether any line ran out of time (`missed`);
+--   * the slowest line: clocks from line_renderer going busy to idle again,
+--     against the 3,200-clock budget (one line period).
+-- Undefined ('X') pixel bits are saved as 0. ~1.7 M clocks per frame.
 -- Compare later, on any machine with the C dumps:  python3 sim/compare.py
 --------------------------------------------------------------------------
 entity tb_render3d is
     generic (
         DATA      : string  := "../vhdl/render3d/tb_data/";    -- inputs
         OUT_DIR   : string  := "out/";                         -- results
-        SAVE_F04  : boolean := true
+        SAVE_STEP : positive := 4;                             -- save every 4th frame
+        SAVE_LAST : natural  := 16                             -- up to this one
     );
 end entity tb_render3d;
 
@@ -47,6 +51,7 @@ architecture sim of tb_render3d is
     signal cam_addr_q  : std_logic_vector(18 downto 0) := (others => '0');
     signal pixel       : std_logic_vector(23 downto 0);
     signal pixel_valid, missed : std_logic;
+    signal worst_line, worst_line_y : natural := 0;          -- from line_timer
 
     -- raw bytes for the PPM image
     type byte_file_t is file of character;
@@ -88,6 +93,31 @@ begin
                     for c in 1 to PIX_DIV - 1 loop wait until rising_edge(clock); end loop;
                 end loop;
             end loop;
+        end loop;
+    end process;
+
+    -- ---- line timing monitor ----
+    -- Clocks each line takes, from line_renderer leaving idle to returning
+    -- to idle. A missed line keeps it busy into the next one, so it shows
+    -- up here as more than 3,200 clocks.
+    line_timer : process
+        variable n, worst : natural := 0;
+        variable worst_y  : natural := 0;
+    begin
+        wait until reset = '0';
+        loop
+            wait until rising_edge(clock);
+            if << signal .tb_render3d.dut.u_lines.busy : std_logic >> = '1' then
+                n := n + 1;
+            elsif n > 0 then
+                if n > worst then
+                    worst   := n;
+                    worst_y := to_integer(<< signal .tb_render3d.dut.u_lines.y : unsigned(8 downto 0) >>);
+                end if;
+                n := 0;
+            end if;
+            worst_line <= worst;
+            worst_line_y <= worst_y;
         end loop;
     end process;
 
@@ -144,22 +174,25 @@ begin
         -- Skip frames until the object is on: render_ctrl shows it after the
         -- first setup, which happens in a vertical blanking interval.
         wait until rising_edge(clock) and << signal .tb_render3d.dut.obj_en : std_logic >> = '1';
-        wait until rising_edge(clock) and frame_sync = '1';
-        save_frame("render3d_f00.ppm");
-        if SAVE_F04 then
-            for k in 1 to 3 loop                                 -- frames 1..3
-                wait until rising_edge(clock) and frame_sync = '1';
-                wait until rising_edge(clock) and frame_sync = '0';
-            end loop;
+        -- Displayed frame f (0 = first with the object); each starts when
+        -- frame_sync falls after vertical blanking.
+        for f in 0 to SAVE_LAST loop
             wait until rising_edge(clock) and frame_sync = '1';
-            save_frame("render3d_f04.ppm");
-        end if;
+            if f mod SAVE_STEP = 0 then
+                if f < 10 then save_frame("render3d_f0" & integer'image(f) & ".ppm");
+                else           save_frame("render3d_f"  & integer'image(f) & ".ppm"); end if;
+            else
+                wait until rising_edge(clock) and frame_sync = '0';
+            end if;
+        end loop;
 
         if missed = '1' then
             report "a line ran out of time (missed = 1)" severity warning;
         else
             report "no line ran out of time (missed = 0)";
         end if;
+        report "slowest line: " & integer'image(worst_line) & " clocks of 3200 (line "
+               & integer'image(worst_line_y) & ")";
         report "tb_render3d: done, results in " & OUT_DIR;
         std.env.stop;
         wait;
