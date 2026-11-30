@@ -29,3 +29,10 @@
 # compare_frame.py outputs (derived; regenerate from the pushed render3d_fNN.ppm)
 /sim/out/expected_*.ppm
 /sim/out/diff_*.ppm
+
+# ModelSim build products (sim/)
+/sim/work/
+/sim/modelsim.ini
+/sim/transcript
+/sim/*.wlf
+/sim/__pycache__/

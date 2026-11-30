@@ -57,7 +57,7 @@ Answers to the questions below go here as they're settled.
 | Q10 | Divider width | **40-bit signed numerator ÷ 32-bit signed denominator** (measured 36 ÷ 28, plus 4 bits margin). | 2026-11-30 |
 | Q11 | Number of dividers | **One, shared.** `transform` runs first, then `tri_setup`; a mux switches the divider between them. ~14,000 divides per frame worst case. | 2026-11-30 |
 | Q12 | Width checks in C | **Yes.** The C model stops with a message if a value doesn't fit its chosen VHDL width (`CHECK_SBITS` / `CHECK_UBITS` in `fixed.h`). | 2026-11-30 |
-| Q13 | Simulator | **Questa/ModelSim – Intel FPGA Edition.** Real IP models used directly (`vsim -L lpm -L altera_mf`). | 2026-11-30 |
+| Q13 | Simulator | ~~Questa/ModelSim – Intel FPGA Edition with the real IP models.~~ **Changed:** the sim machine has plain ModelSim 2020.1 and no Quartus, so simulation uses plain-VHDL models of the divider and square root (`sim_models/`). | 2026-11-30 |
 | Q14 | Finishing / clearing a shape | **Out of scope.** The 3D design takes a finished point list (≤ 32 points + count) and a `build` strobe as inputs. How the user produces `done` / `clear` is decided elsewhere. | 2026-11-30 |
 | Q15 | Feedback while placing points | **Cursor crosshair + a dot at each placed point**, drawn over the camera image by the compositor. | 2026-11-30 |
 | Q16 | Rotation control | **Fixed spin** (about Y, fixed tilt), same as the C model, so frames compare exactly. Other options listed under Future work. | 2026-11-30 |
@@ -154,9 +154,14 @@ Edition has them precompiled (`vsim -L lpm -L altera_mf`); other simulators
 need them compiled once. Proposed: wrap each IP in our own entity with two
 architectures, `ip` (the real IP) and `behav` (plain VHDL: `numeric_std` `/`
 or a square root, plus a shift register of the same latency), so module
-testbenches don't depend on Intel's libraries. **Settled by Q13:** Questa
-Intel edition runs the real IP models, so testbenches use them directly;
-`behav` versions are only a fallback if another simulator is ever needed.
+testbenches don't depend on Intel's libraries. **Settled by Q13 (changed):** the
+simulation machine has only plain ModelSim, so `sim_models/div_pipe_sim.vhd`
+and `sim_models/sqrt_pipe_sim.vhd` are the plain-VHDL versions: same entity
+names and ports, `numeric_std` `/` (truncates toward zero) and a bit-by-bit
+square root, each followed by a shift register of the IP's latency.
+`render3d.do` compiles those instead of `div_pipe.vhd` / `sqrt_pipe.vhd`;
+Quartus synthesis compiles the IP wrappers. The IP wrappers themselves are
+therefore only checked by Quartus (see Known risks).
 
 ### Round 3: simulator, user input and display ✅
 - [x] Q13 Simulator
@@ -291,6 +296,7 @@ are git-ignored since they're derived.
 | `lpm_divide` / `altsqrt` latency at 100 MHz | `DIV_LATENCY` = 20, `SQRT_LATENCY` = 10 in `render_pkg` | Raise them; nothing else depends on the exact value |
 | Busy lines miss the 3,200-clock deadline | `line_renderer` (biggest shapes) | Check `missed` in `tb_render3d`; then 1-clock pixels |
 | `altsqrt` generic names | `sqrt_pipe` | Match the component in `altera_mf_components` |
+| Sim models differ from the real IP | `div_pipe` / `sqrt_pipe` are simulated with `sim_models/`, never with `lpm_divide` / `altsqrt` | If the board disagrees with simulation, check the IP's latency (`LPM_PIPELINE` = clocks to result?) and rounding in Quartus's RTL/IP docs or a Quartus-machine sim |
 
 ## Future work
 

@@ -1,5 +1,5 @@
 # render3d.do -- compile and run the 3D renderer testbenches in
-# Questa/ModelSim - Intel FPGA Edition (decision Q13).
+# ModelSim or Questa (any edition; no Quartus needed).
 #
 # Run from the sim/ directory:
 #     vsim -c -do "do render3d.do tb_shape_builder"
@@ -16,8 +16,10 @@
 # Make them first:  cd software/hw_model && make dump
 # (that also regenerates ../vhdl/render3d/sin_table_pkg.vhd).
 #
-# lpm (divider) and altera_mf (square root) come precompiled with the Intel
-# edition of Questa; -L points vsim at them.
+# Simulation uses plain-VHDL models of the divider and square root
+# (../vhdl/render3d/sim_models/), so no Quartus or Intel libraries are needed
+# and plain ModelSim works. Quartus synthesis uses the real IP wrappers
+# (div_pipe.vhd -> lpm_divide, sqrt_pipe.vhd -> altsqrt) instead.
 
 # "do render3d.do <tb> [generic]": Questa passes these as $1, $2
 set tb    tb_shape_builder
@@ -46,8 +48,8 @@ vcom -2008 -work work \
     $R/render_pkg.vhd \
     $R/fixed_pkg.vhd \
     $R/sin_table_pkg.vhd \
-    $R/div_pipe.vhd \
-    $R/sqrt_pipe.vhd \
+    $R/sim_models/div_pipe_sim.vhd \
+    $R/sim_models/sqrt_pipe_sim.vhd \
     $R/sin_rom.vhd \
     $R/stroke.vhd \
     $R/inflate_mask.vhd \
@@ -66,6 +68,6 @@ vcom -2008 -work work \
     $R/tb/tb_frame_setup.vhd \
     $R/tb/tb_render3d.vhd
 
-eval vsim -L lpm -L altera_mf $extra work.$tb
+eval vsim $extra work.$tb
 run -all
 quit -f
