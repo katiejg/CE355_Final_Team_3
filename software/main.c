@@ -7,6 +7,9 @@
 // All geometry math is fixed-point so the model can match the VHDL bit for
 // bit. Floating point appears only in init_sin_lut(), which stands in for
 // the ROM contents the hardware will load.
+#define _POSIX_C_SOURCE 200809L   // for usleep() under -std=c99
+#include <signal.h>
+#include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -162,10 +165,64 @@ static void draw_object(const Object *o) {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Live mode: spin one cube forever and show the framebuffer in the terminal.
+// Each character cell covers an 8x16 pixel block, split into a top and a
+// bottom 8x8 half drawn with half-block characters, so 640x480 -> 80x30.
+// A half is lit if ANY pixel in it is lit, so 1-pixel lines don't vanish.
+// ---------------------------------------------------------------------------
+#define CELL_W 8
+#define CELL_H 8
+static volatile sig_atomic_t running = 1;
+static void on_sigint(int sig) { (void)sig; running = 0; }
+
+static int block_lit(int bx, int by) {
+    for (int y = by * CELL_H; y < (by + 1) * CELL_H; y++)
+        for (int x = bx * CELL_W; x < (bx + 1) * CELL_W; x++)
+            if (fb[y][x][0] | fb[y][x][1] | fb[y][x][2]) return 1;
+    return 0;
+}
+
+static void show_terminal(void) {
+    fputs("\x1b[H", stdout);                       // cursor to top-left
+    for (int row = 0; row < H / (2 * CELL_H); row++) {
+        for (int col = 0; col < W / CELL_W; col++) {
+            int top = block_lit(col, 2 * row), bot = block_lit(col, 2 * row + 1);
+            fputs(top ? (bot ? "█" : "▀") : (bot ? "▄" : " "), stdout);
+        }
+        fputc('\n', stdout);
+    }
+    fflush(stdout);
+}
+
+// axis: "y" (default), "x", or "xy"
+static void run_live(const char *axis) {
+    int dry = strchr(axis, 'y') ? 2 : 0;
+    int drx = strchr(axis, 'x') ? 2 : 0;
+    Object o = { 0, 0, I2F(4), 0, 0, 0, 0, 0, dry, drx };
+
+    signal(SIGINT, on_sigint);
+    fputs("\x1b[2J\x1b[?25l", stdout);             // clear screen, hide cursor
+    while (running) {
+        memset(fb, 0, sizeof fb);
+        draw_object(&o);
+        show_terminal();
+        o.ry = (o.ry + o.dry) & (LUT_N - 1);
+        o.rx = (o.rx + o.drx) & (LUT_N - 1);
+        usleep(33000);                             // ~30 frames per second
+    }
+    fputs("\x1b[?25h\n", stdout);                  // show cursor again
+}
+
 #define NFRAMES 64         // 64 frames x 4 steps of spin = one full turn
 
-int main(void) {
+int main(int argc, char **argv) {
     init_sin_lut();
+
+    if (argc > 1 && strcmp(argv[1], "live") == 0) {
+        run_live(argc > 2 ? argv[2] : "y");
+        return 0;
+    }
 
     Object objs[] = {
         //  x        y       z         ry  rx   vx        vy  vz  dry drx
