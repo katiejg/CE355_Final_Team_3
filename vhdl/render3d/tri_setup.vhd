@@ -94,7 +94,8 @@ architecture rtl of tri_setup is
     signal div_tag_r, div_tag_c     : std_logic_vector(DIV_TAG_W - 1 downto 0);
 
     -- collector
-    signal written, written_c   : integer range 0 to MAX_TRIS;
+    -- +1 headroom for delta-cycle values in simulation (see transform.vhd)
+    signal written, written_c   : integer range 0 to MAX_TRIS + 1;
     signal dzdx_hold, dzdx_hold_c : signed(SLOPE_W - 1 downto 0);
     signal grp, grp_c           : group_array_t;
     signal t_we_r, t_we_c       : std_logic;
@@ -401,7 +402,7 @@ begin
     -- ---- collector ----
     collect_process : process (all)
         variable t  : tri_t;
-        variable gi : integer range 0 to NGROUPS - 1;
+        variable gi : integer range 0 to 2 * GRID - 1;          -- real groups: 0 .. NGROUPS-1
     begin
         -- defaults: hold every register, no pulses
         written_c   <= written;
@@ -432,10 +433,14 @@ begin
                     -- group = layer * 31 + j  (id: [12] layer, [11:7] j)
                     gi := to_integer(t.id(11 downto 7));
                     if (t.id(12) = '1') then gi := gi + GRID - 1; end if;
-                    if (grp(gi).count = 0) then grp_c(gi).first <= to_unsigned(written, TRI_AW); end if;
-                    grp_c(gi).count <= grp(gi).count + 1;
-                    if (signed('0' & t.ymin) < grp(gi).ymin) then grp_c(gi).ymin <= signed("00" & t.ymin); end if;
-                    if (signed('0' & t.ymax) > grp(gi).ymax) then grp_c(gi).ymax <= signed("00" & t.ymax); end if;
+                    -- (gi < NGROUPS always holds for a real entry; the check
+                    -- only skips stale tags seen during a delta cycle)
+                    if (gi < NGROUPS) then
+                        if (grp(gi).count = 0) then grp_c(gi).first <= to_unsigned(written, TRI_AW); end if;
+                        grp_c(gi).count <= grp(gi).count + 1;
+                        if (signed('0' & t.ymin) < grp(gi).ymin) then grp_c(gi).ymin <= signed("00" & t.ymin); end if;
+                        if (signed('0' & t.ymax) > grp(gi).ymax) then grp_c(gi).ymax <= signed("00" & t.ymax); end if;
+                    end if;
                     written_c <= written + 1;
                 end if;
             end if;

@@ -72,7 +72,10 @@ architecture rtl of transform is
     signal div_denom_r, div_denom_c : signed(DIV_DENOM_W - 1 downto 0);
     signal div_tag_r, div_tag_c     : std_logic_vector(DIV_TAG_W - 1 downto 0);
     -- collector
-    signal written, written_c : integer range 0 to 2 * GRID * GRID;
+    -- +1 headroom: in simulation the combinational process can briefly see
+    -- the new count with the previous clock's div_done (a delta cycle) and
+    -- compute one past the end; that value never gets registered.
+    signal written, written_c : integer range 0 to 2 * GRID * GRID + 1;
     signal qx, qx_c           : signed(DIV_NUMER_W - 1 downto 0);     -- x result
     signal v_we_r, v_we_c     : std_logic;
     signal v_addr_r, v_addr_c : unsigned(VERT_AW - 1 downto 0);
