@@ -9,26 +9,24 @@ use work.tb_util.all;
 --------------------------------------------------------------------------
 -- tb_render3d -- the whole 3D design, end to end.
 --
--- Loads points.hex, pulses build, then plays HDMI timing exactly like
--- hdmi.vhd (800 x 525 pixel periods of 4 clocks; pixel_req once per active
--- pixel; frame_sync high in vertical blanking). The "camera" returns a
--- pattern made from its read address, so its alignment is checked too.
+-- Loads points.hex (input), pulses build, then plays HDMI timing exactly
+-- like hdmi.vhd (800 x 525 pixel periods of 4 clocks; pixel_req once per
+-- active pixel; frame_sync high in vertical blanking). The "camera" returns
+-- a pattern made from its read address ('0' & address, as RGB686), so its
+-- alignment shows up in the comparison too.
 --
--- The first displayed frame with the object is the C model's frame 0; with
--- FRAMES_PER_STEP = 1 the 5th is its frame 4. Each displayed pixel must be
--- the object colour where obj_fNN.hex says covered, else the camera
--- pattern for that pixel. Also reports `missed` (a line ran out of time).
--- Passes with "tb_render3d: PASS".  Long: ~10 M clocks.
---
--- Each checked frame is also saved as a binary PPM (P6), OUT_DIR/render3d_fNN.ppm,
--- so it can be viewed and diffed against the C model (sim/compare_frame.py).
--- Undefined ('X') pixel bits are saved as 0.
+-- No checking here. It WRITES two displayed frames as binary PPM images:
+--     OUT_DIR/render3d_f00.ppm   first frame with the object (C frame 0)
+--     OUT_DIR/render3d_f04.ppm   5th frame (C frame 4; FRAMES_PER_STEP = 1)
+-- and reports whether any line ran out of time (`missed`).
+-- Undefined ('X') pixel bits are saved as 0. Long: ~10 M clocks.
+-- Compare later, on any machine with the C dumps:  python3 sim/compare.py
 --------------------------------------------------------------------------
 entity tb_render3d is
     generic (
-        DATA       : string  := "../vhdl/render3d/tb_data/";
-        OUT_DIR        : string  := "out/";
-        CHECK_F04  : boolean := true
+        DATA      : string  := "../vhdl/render3d/tb_data/";    -- inputs
+        OUT_DIR   : string  := "out/";                         -- results
+        SAVE_F04  : boolean := true
     );
 end entity tb_render3d;
 
@@ -93,16 +91,13 @@ begin
         end loop;
     end process;
 
-    -- ---- stimulus and checking ----
+    -- ---- stimulus and frame capture ----
     process
         file f       : text;
         variable l   : line;
-        variable h4  : std_logic_vector(3 downto 0);
         variable h8  : std_logic_vector(7 downto 0);
         variable h12a, h12b : std_logic_vector(11 downto 0);
-        variable h20 : std_logic_vector(19 downto 0);
-        variable n, errors : natural := 0;
-        variable expect : std_logic_vector(19 downto 0);
+        variable n   : natural := 0;
 
         file img : byte_file_t;
 
@@ -111,12 +106,10 @@ begin
             for k in s'range loop write(img, s(k)); end loop;
         end procedure;
 
-        procedure check_frame(name, image : string; variable errors : inout natural) is
-            variable before : natural;
-            variable px     : unsigned(23 downto 0);
+        -- Save the next displayed frame as OUT_DIR/image
+        procedure save_frame(image : string) is
+            variable px : unsigned(23 downto 0);
         begin
-            before := errors;
-            file_open(f, DATA & name, read_mode);
             file_open(img, OUT_DIR & image, write_mode);
             put("P6" & LF & "640 480" & LF & "255" & LF);
             -- wait for the end of vertical blanking: the frame starts
@@ -127,20 +120,9 @@ begin
                 write(img, character'val(to_integer(px(23 downto 16))));
                 write(img, character'val(to_integer(px(15 downto  8))));
                 write(img, character'val(to_integer(px( 7 downto  0))));
-                next_line(f, l);  hex(l, h4);  hex(l, h20);
-                if h4(0) = '1' then
-                    expect := h20;                                     -- object
-                else
-                    expect := cam(std_logic_vector(to_unsigned(p, 19)));  -- camera
-                end if;
-                check(pixel = pack888(unpack686(expect)),
-                      name & " pixel (" & integer'image(p mod SCREEN_W) & ", "
-                      & integer'image(p / SCREEN_W) & ")", errors);
             end loop;
-            file_close(f);
             file_close(img);
-            report name & " checked: " & integer'image(errors - before)
-                   & " mismatched pixels, image saved to " & OUT_DIR & image;
+            report "saved " & OUT_DIR & image;
         end procedure;
     begin
         wait for 50 ns;
@@ -163,24 +145,22 @@ begin
         -- first setup, which happens in a vertical blanking interval.
         wait until rising_edge(clock) and << signal .tb_render3d.dut.obj_en : std_logic >> = '1';
         wait until rising_edge(clock) and frame_sync = '1';
-        check_frame("obj_f00.hex", "render3d_f00.ppm", errors);
-        if CHECK_F04 then
+        save_frame("render3d_f00.ppm");
+        if SAVE_F04 then
             for k in 1 to 3 loop                                 -- frames 1..3
                 wait until rising_edge(clock) and frame_sync = '1';
                 wait until rising_edge(clock) and frame_sync = '0';
             end loop;
             wait until rising_edge(clock) and frame_sync = '1';
-            check_frame("obj_f04.hex", "render3d_f04.ppm", errors);
+            save_frame("render3d_f04.ppm");
         end if;
 
         if missed = '1' then
             report "a line ran out of time (missed = 1)" severity warning;
-        end if;
-        if errors = 0 then
-            report "tb_render3d: PASS";
         else
-            report "tb_render3d: FAIL, " & integer'image(errors) & " mismatches" severity error;
+            report "no line ran out of time (missed = 0)";
         end if;
+        report "tb_render3d: done, results in " & OUT_DIR;
         std.env.stop;
         wait;
     end process;

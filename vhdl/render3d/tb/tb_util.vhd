@@ -4,17 +4,23 @@ use ieee.numeric_std.all;
 use std.textio.all;
 
 --------------------------------------------------------------------------
--- tb_util -- helpers for reading the C model's dumps (software/hw_model/
--- dump.h describes every file). Regenerate them with `make dump` in
--- software/hw_model/. VHDL-2008 (hread skips leading spaces).
+-- tb_util -- helpers for the testbenches' text files. VHDL-2008.
+--
+-- Inputs come from the C model (software/hw_model/dump.h describes every
+-- file). Outputs are written in the SAME format as the C model's files,
+-- so they can be compared after the run with sim/compare.py.
 --------------------------------------------------------------------------
 package tb_util is
     -- Next hex token on the line into v (v'length = 4 x digits).
     procedure hex(variable l : inout line; variable v : out std_logic_vector);
     -- Next line of the file (fails the test at end of file).
     procedure next_line(file f : text; variable l : inout line);
-    -- Report a mismatch and count it.
-    procedure check(cond : boolean; msg : string; variable errors : inout natural);
+    -- v as `digits` uppercase hex digits, like C's "%0<digits>X".
+    -- sgn = true sign-extends (two's complement), else zero-extends.
+    -- Undefined bits show up as X in the text.
+    function hx(v : std_logic_vector; digits : positive; sgn : boolean := false) return string;
+    -- Write s as one line of the file.
+    procedure put_line(file f : text; s : string);
 end package tb_util;
 
 package body tb_util is
@@ -31,13 +37,22 @@ package body tb_util is
         readline(f, l);
     end procedure;
 
-    procedure check(cond : boolean; msg : string; variable errors : inout natural) is
+    function hx(v : std_logic_vector; digits : positive; sgn : boolean := false) return string is
+        variable x : std_logic_vector(v'length - 1 downto 0) := v;
+        variable w : std_logic_vector(4 * digits - 1 downto 0);
     begin
-        if not cond then
-            errors := errors + 1;
-            if errors <= 20 then
-                report "MISMATCH: " & msg severity error;
-            end if;
+        if sgn then
+            w := std_logic_vector(resize(signed(x), 4 * digits));
+        else
+            w := std_logic_vector(resize(unsigned(x), 4 * digits));
         end if;
+        return to_hstring(w);
+    end function;
+
+    procedure put_line(file f : text; s : string) is
+        variable l : line;
+    begin
+        write(l, s);
+        writeline(f, l);
     end procedure;
 end package body tb_util;

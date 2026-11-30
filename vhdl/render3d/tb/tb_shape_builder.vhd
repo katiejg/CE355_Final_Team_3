@@ -6,12 +6,17 @@ use work.render_pkg.all;
 use work.tb_util.all;
 
 --------------------------------------------------------------------------
--- tb_shape_builder -- loads points.hex, builds the shape, and compares the
--- grid parameters, grid RAM and normal RAM with grid.hex and normals.hex.
--- Passes if it ends with "tb_shape_builder: PASS".
+-- tb_shape_builder -- loads points.hex (input), builds the shape, and
+-- WRITES the result in the C model's formats (no checking here):
+--     OUT_DIR/grid.hex      grid parameters + grid RAM
+--     OUT_DIR/normals.hex   normal RAM (all 2048 words)
+-- Compare later, on any machine with the C dumps:  python3 sim/compare.py
 --------------------------------------------------------------------------
 entity tb_shape_builder is
-    generic (DATA : string := "../vhdl/render3d/tb_data/");
+    generic (
+        DATA    : string := "../vhdl/render3d/tb_data/";     -- inputs
+        OUT_DIR : string := "out/"                          -- results
+    );
 end entity tb_shape_builder;
 
 architecture sim of tb_shape_builder is
@@ -46,10 +51,8 @@ begin
         variable l  : line;
         variable h4 : std_logic_vector(3 downto 0);
         variable h8 : std_logic_vector(7 downto 0);
-        variable h12a, h12b, h12c : std_logic_vector(11 downto 0);
-        variable h16 : std_logic_vector(15 downto 0);
-        variable h24 : std_logic_vector(23 downto 0);
-        variable n, errors : natural := 0;
+        variable h12a, h12b : std_logic_vector(11 downto 0);
+        variable n         : natural := 0;
         variable cycles    : natural := 0;
     begin
         wait for 50 ns;
@@ -77,44 +80,32 @@ begin
         end loop;
         report "shape built in " & integer'image(cycles) & " clocks";
 
-        -- ---- grid parameters ----
-        file_open(f, DATA & "grid.hex", read_mode);
-        next_line(f, l);
-        hex(l, h16);  check(resize(x0, 16) = signed(h16), "x0", errors);
-        hex(l, h16);  check(resize(y0, 16) = signed(h16), "y0", errors);
-        hex(l, h16);  check(resize(shift, 16) = unsigned(h16), "shift", errors);
-        hex(l, h16);  check(resize(cx, 16) = signed(h16), "cx", errors);
-        hex(l, h16);  check(resize(cy, 16) = signed(h16), "cy", errors);
-
-        -- ---- grid RAM ----
+        -- ---- grid parameters + grid RAM -> grid.hex ----
+        file_open(f, OUT_DIR & "grid.hex", write_mode);
+        put_line(f, hx(std_logic_vector(x0), 4, true) & " " & hx(std_logic_vector(y0), 4, true) & " "
+                  & hx(std_logic_vector(shift), 4) & " "
+                  & hx(std_logic_vector(cx), 4, true) & " " & hx(std_logic_vector(cy), 4, true));
         for a in 0 to GRID * GRID - 1 loop
-            next_line(f, l);  hex(l, h4);  hex(l, h24);
             g_addr <= to_unsigned(a, GRID_AW);
             wait until rising_edge(clock);              -- address latched
             wait for 1 ns;                              -- data out
-            check(g_data(24) = h4(0) and g_data(23 downto 0) = h24,
-                  "grid[" & integer'image(a) & "]", errors);
+            put_line(f, hx(g_data(24 downto 24), 1) & " " & hx(g_data(23 downto 0), 6, true));
         end loop;
         file_close(f);
 
-        -- ---- normal RAM (cells i, j <= 30 only; the rest is never written) ----
-        file_open(f, DATA & "normals.hex", read_mode);
+        -- ---- normal RAM -> normals.hex (cells with i or j = 31 are never
+        --      written; they show up as X and the compare skips them) ----
+        file_open(f, OUT_DIR & "normals.hex", write_mode);
         for a in 0 to 2 ** NORM_AW - 1 loop
-            next_line(f, l);  hex(l, h12a);  hex(l, h12b);  hex(l, h12c);
-            if a / 64 <= GRID - 2 and (a mod 64) / 2 <= GRID - 2 then
-                n_addr <= to_unsigned(a, NORM_AW);
-                wait until rising_edge(clock);
-                wait for 1 ns;
-                check(n_data = h12a & h12b & h12c, "normal[" & integer'image(a) & "]", errors);
-            end if;
+            n_addr <= to_unsigned(a, NORM_AW);
+            wait until rising_edge(clock);
+            wait for 1 ns;
+            put_line(f, hx(n_data(35 downto 24), 3, true) & " " & hx(n_data(23 downto 12), 3, true)
+                      & " " & hx(n_data(11 downto 0), 3, true));
         end loop;
         file_close(f);
 
-        if errors = 0 then
-            report "tb_shape_builder: PASS";
-        else
-            report "tb_shape_builder: FAIL, " & integer'image(errors) & " mismatches" severity error;
-        end if;
+        report "tb_shape_builder: done, results in " & OUT_DIR;
         std.env.stop;
         wait;
     end process;

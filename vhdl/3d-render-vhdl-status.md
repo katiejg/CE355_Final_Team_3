@@ -228,38 +228,43 @@ written on. The first Questa run will likely turn up compile errors to fix.
 **Not done yet:** wiring `render3d` into `image_processor` / `draw_system`
 (replacing `filters`), and the source of the point list (Q14, out of scope).
 
-### How to test (Questa)
+### How to test
 
+Two steps on two machines. The simulation only **writes** results; all
+checking happens afterwards on the laptop.
+
+**1. ModelSim machine** (plain ModelSim 2020.1, no Quartus, no C):
 ```
-cd software/hw_model && make dump          # C reference data + sin_table_pkg.vhd
-cd ../../sim
+git pull
+cd sim
 vsim -c -do "do render3d.do tb_shape_builder"
 vsim -c -do "do render3d.do tb_frame_setup"
 vsim -c -do "do render3d.do tb_frame_setup -gFRAME=4"
-vsim -c -do "do render3d.do tb_render3d"   # whole design, ~10 M clocks
+vsim -c -do "do render3d.do tb_render3d"       # whole design, ~10 M clocks
+git add out && git commit -m "sim results" && git push
 ```
+`-c` means no GUI. Inputs are the committed `tb_data/points.hex`,
+`grid.hex` and `normals.hex`.
 
-Each prints `PASS` or the first 20 mismatches. `make dump POINTS=points/star.txt`
-tests another shape. `-c` means no GUI.
+**2. Laptop** (has the C model):
+```
+git pull
+cd software/hw_model && make dump      # C results into vhdl/render3d/tb_data/ (not committed)
+cd ../.. && python3 sim/compare.py     # every result in sim/out/
+```
+Prints `OK` or the first 10 differences per file (with which vertex,
+triangle or pixel they are), and writes `sim/out/diff_fNN.ppm` (VHDL frame
+dimmed; red = wrong where the object should be, yellow = object where the
+camera should be) and `expected_fNN.ppm` for each image.
 
-**Results to push for review** (all in `sim/out/`):
-- `<tb>.log` (e.g. `tb_frame_setup_FRAME4.log`): the full transcript of each
-  run, compile errors included. The script quits on an error instead of
-  waiting at the prompt.
-- `render3d_f00.ppm`, `render3d_f04.ppm`: the frames `tb_render3d` saw
-  (binary PPM, ~0.9 MB each).
+To test another shape: `make dump POINTS=points/star.txt` on the laptop,
+commit the three input files, rerun step 1.
 
-`python3 sim/compare_frame.py 0` (or `4`) rebuilds the expected frame from
-the C dump and writes `out/expected_fNN.ppm` and `out/diff_fNN.ppm` (VHDL
-frame dimmed; red = object pixel wrong, yellow = object drawn where camera
-should be). It also prints the mismatch count and bounding box. These two
-are git-ignored since they're derived.
-
-| Testbench | Checks against | Covers |
-|---|---|---|
-| `tb_shape_builder` | `grid.hex`, `normals.hex` | stroke, inflate_mask, inflate_height, normals_gen, sqrt, divider |
-| `tb_frame_setup` | `verts_fNN.hex`, `tris_fNN.hex`, `groups_fNN.hex` | sin_rom, transform, tri_setup, divider (frame 0 and 4) |
-| `tb_render3d` | `obj_f00.hex`, `obj_f04.hex` + a camera pattern | everything, with HDMI timing; also camera alignment and `missed` |
+| Testbench | Input | Writes to `sim/out/` | Compared with (`tb_data/`) | Covers |
+|---|---|---|---|---|
+| `tb_shape_builder` | `points.hex` | `grid.hex`, `normals.hex` | same names | stroke, inflate_mask, inflate_height, normals_gen, sqrt, divider |
+| `tb_frame_setup` | `grid.hex`, `normals.hex` | `verts_fNN.hex`, `tris_fNN.hex`, `groups_fNN.hex` | same names | sin_rom, transform, tri_setup, divider (frame 0 and 4) |
+| `tb_render3d` | `points.hex` | `render3d_f00.ppm`, `render3d_f04.ppm` (+ `missed` in the log) | `obj_fNN.hex` + the camera pattern | everything, with HDMI timing; camera alignment |
 
 ### Interfaces (summary)
 

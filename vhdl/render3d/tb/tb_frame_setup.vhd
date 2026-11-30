@@ -7,23 +7,28 @@ use work.tb_util.all;
 
 --------------------------------------------------------------------------
 -- tb_frame_setup -- feeds frame_setup the C model's grid and normals
--- (grid.hex, normals.hex), runs one frame at angle FRAME * SPIN_STEP, and
--- compares the vertex store, triangle RAM and group boxes with
--- verts_fNN.hex, tris_fNN.hex and groups_fNN.hex.
--- FRAME = 0 (unrotated) or 4 (45 degrees). Passes with "tb_frame_setup: PASS".
+-- (inputs: grid.hex, normals.hex), runs one frame at angle
+-- FRAME * SPIN_STEP, and WRITES the results in the C model's formats (no
+-- checking here):
+--     OUT_DIR/verts_fNN.hex    vertex store
+--     OUT_DIR/tris_fNN.hex     triangle count + entries
+--     OUT_DIR/groups_fNN.hex   group boxes
+-- FRAME = 0 (unrotated) or 4 (45 degrees).
+-- Compare later, on any machine with the C dumps:  python3 sim/compare.py
 --------------------------------------------------------------------------
 entity tb_frame_setup is
     generic (
-        DATA  : string  := "../vhdl/render3d/tb_data/";
-        FRAME : natural := 0
+        DATA    : string  := "../vhdl/render3d/tb_data/";   -- inputs
+        OUT_DIR : string  := "out/";                        -- results
+        FRAME   : natural := 0
     );
 end entity tb_frame_setup;
 
 architecture sim of tb_frame_setup is
     function fname(base : string) return string is
     begin
-        if FRAME < 10 then return DATA & base & "_f0" & integer'image(FRAME) & ".hex";
-        else return DATA & base & "_f" & integer'image(FRAME) & ".hex"; end if;
+        if FRAME < 10 then return OUT_DIR & base & "_f0" & integer'image(FRAME) & ".hex";
+        else return OUT_DIR & base & "_f" & integer'image(FRAME) & ".hex"; end if;
     end function;
 
     signal clock : std_logic := '0';
@@ -77,14 +82,11 @@ begin
         variable l  : line;
         variable h4 : std_logic_vector(3 downto 0);
         variable h12a, h12b, h12c : std_logic_vector(11 downto 0);
-        variable h16a, h16b, h16c, h16d : std_logic_vector(15 downto 0);
+        variable h16a : std_logic_vector(15 downto 0);
         variable h24 : std_logic_vector(23 downto 0);
-        variable h28 : std_logic_vector(27 downto 0);
-        variable h32a, h32b : std_logic_vector(31 downto 0);
-        variable h20 : std_logic_vector(19 downto 0);
         variable v   : vert_t;
         variable t   : tri_t;
-        variable cnt, errors, cycles : natural := 0;
+        variable cnt, cycles : natural := 0;
     begin
         -- ---- load the shape the C model built ----
         file_open(f, DATA & "grid.hex", read_mode);
@@ -118,55 +120,44 @@ begin
         end loop;
         report "frame setup took " & integer'image(cycles) & " clocks (vblank budget 144000)";
 
-        -- ---- vertex store ----
-        file_open(f, fname("verts"), read_mode);
+        -- ---- vertex store -> verts_fNN.hex ----
+        file_open(f, fname("verts"), write_mode);
         for a in 0 to 2 ** VERT_AW - 1 loop
-            next_line(f, l);  hex(l, h4);  hex(l, h12a);  hex(l, h12b);  hex(l, h28);
             v_addr <= to_unsigned(a, VERT_AW);
             wait until rising_edge(clock);
             wait for 1 ns;
             v := unpack_vert(v_data);
-            check(v.valid = h4(0) and v.sx = signed(h12a) and v.sy = signed(h12b)
-                  and v.z = signed(h28(DEPTH_W - 1 downto 0)),
-                  "vertex[" & integer'image(a) & "]", errors);
+            put_line(f, hx(std_logic_vector'(0 => v.valid), 1) & " " & hx(std_logic_vector(v.sx), 3, true) & " "
+                      & hx(std_logic_vector(v.sy), 3, true) & " " & hx(std_logic_vector(v.z), 7, true));
         end loop;
         file_close(f);
 
-        -- ---- triangle RAM ----
-        file_open(f, fname("tris"), read_mode);
-        next_line(f, l);  hex(l, h16a);  cnt := to_integer(unsigned(h16a));
-        check(to_integer(tri_count) = cnt, "triangle count: got " & integer'image(to_integer(tri_count))
-              & ", expected " & integer'image(cnt), errors);
+        -- ---- triangle RAM -> tris_fNN.hex ----
+        cnt := to_integer(tri_count);
+        file_open(f, fname("tris"), write_mode);
+        put_line(f, hx(std_logic_vector(tri_count), 4));
         for a in 0 to cnt - 1 loop
-            next_line(f, l);
-            hex(l, h12a);  hex(l, h12b);  hex(l, h16a);  hex(l, h32a);  hex(l, h32b);  hex(l, h20);
             t_addr <= to_unsigned(a, TRI_AW);
             wait until rising_edge(clock);
             wait for 1 ns;
             t := unpack_tri(t_data);
-            check(t.ymin = unsigned(h12a(8 downto 0)) and t.ymax = unsigned(h12b(8 downto 0))
-                  and t.id = unsigned(h16a(ID_W - 1 downto 0)) and t.dzdx = signed(h32a)
-                  and t.dzdy = signed(h32b) and t.color = h20,
-                  "triangle[" & integer'image(a) & "]", errors);
+            put_line(f, hx(std_logic_vector(t.ymin), 3) & " " & hx(std_logic_vector(t.ymax), 3) & " "
+                      & hx(std_logic_vector(t.id), 4) & " " & hx(std_logic_vector(t.dzdx), 8, true) & " "
+                      & hx(std_logic_vector(t.dzdy), 8, true) & " " & hx(t.color, 5));
         end loop;
         file_close(f);
 
-        -- ---- group boxes (first only matters when count > 0) ----
-        file_open(f, fname("groups"), read_mode);
+        -- ---- group boxes -> groups_fNN.hex ----
+        file_open(f, fname("groups"), write_mode);
         for g in 0 to NGROUPS - 1 loop
-            next_line(f, l);  hex(l, h16a);  hex(l, h16b);  hex(l, h16c);  hex(l, h16d);
-            check(resize(groups(g).ymin, 16) = signed(h16a) and resize(groups(g).ymax, 16) = signed(h16b)
-                  and resize(groups(g).count, 16) = unsigned(h16d)
-                  and (groups(g).count = 0 or resize(groups(g).first, 16) = unsigned(h16c)),
-                  "group[" & integer'image(g) & "]", errors);
+            put_line(f, hx(std_logic_vector(groups(g).ymin), 4, true) & " "
+                      & hx(std_logic_vector(groups(g).ymax), 4, true) & " "
+                      & hx(std_logic_vector(groups(g).first), 4) & " "
+                      & hx(std_logic_vector(groups(g).count), 4));
         end loop;
         file_close(f);
 
-        if errors = 0 then
-            report "tb_frame_setup: PASS (frame " & integer'image(FRAME) & ")";
-        else
-            report "tb_frame_setup: FAIL, " & integer'image(errors) & " mismatches" severity error;
-        end if;
+        report "tb_frame_setup: done (frame " & integer'image(FRAME) & "), results in " & OUT_DIR;
         std.env.stop;
         wait;
     end process;

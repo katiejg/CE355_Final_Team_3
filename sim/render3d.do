@@ -7,14 +7,19 @@
 #     vsim -c -do "do render3d.do tb_frame_setup -gFRAME=4"  (frame 4)
 #     vsim -c -do "do render3d.do tb_render3d"               (whole design, long)
 #
-# -c = no GUI. Output goes to sim/out/ (commit and push it for review):
-#     out/<tb>[_<generic>].log    full transcript, compile errors included
-#     out/render3d_f00.ppm, out/render3d_f04.ppm   frames tb_render3d saw
-# Compare an image with the C model:  python3 compare_frame.py 0   (or 4)
+# -c = no GUI. The testbenches do NOT check anything; they only write their
+# results to sim/out/ (commit and push it):
+#     out/<tb>[_<generic>].log             full transcript, compile errors included
+#     out/grid.hex, out/normals.hex        tb_shape_builder
+#     out/verts_fNN.hex, tris_fNN.hex, groups_fNN.hex    tb_frame_setup
+#     out/render3d_f00.ppm, render3d_f04.ppm             tb_render3d
 #
-# The testbenches read the C model's dumps from ../vhdl/render3d/tb_data/.
-# Make them first:  cd software/hw_model && make dump
-# (that also regenerates ../vhdl/render3d/sin_table_pkg.vhd).
+# Inputs come from ../vhdl/render3d/tb_data/ (points.hex, grid.hex,
+# normals.hex -- committed). No C runs on this machine.
+#
+# Comparison happens later, on a machine with the C model:
+#     cd software/hw_model && make dump      (C results, kept local)
+#     python3 sim/compare.py
 #
 # Simulation uses plain-VHDL models of the divider and square root
 # (../vhdl/render3d/sim_models/), so no Quartus or Intel libraries are needed
