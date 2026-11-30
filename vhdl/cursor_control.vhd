@@ -6,7 +6,7 @@ use ieee.numeric_std.all;
 -- filters.vhd from Lab 5 (Image Processor) of COMP_ENG 355
 -- viewport.vhd from Lab 4 of COMP_ENG 355
 --
--- AI Usage Declaration: Claude Sonnet 5.5 was used for key press filtering and help with syntax.
+-- AI Usage Declaration: Claude Sonnet 5.5 (also ChatGPT which was kind of worse...) was used for key press filtering and general debugging.
 
 --------------------------------------------------------------------------
 -- Cursor control.
@@ -42,11 +42,11 @@ entity cursor_control is
         keys_n  : in  std_logic_vector(4 downto 0);
 
         -- ---- cursor position ----
-        cursor_x : out unsigned(9 downto 0);
-        cursor_y : out unsigned(9 downto 0);
+        cursor_x    : out unsigned(9 downto 0);
+        cursor_y    : out unsigned(9 downto 0);
+        place       : out std_logic
     );
 end entity cursor_control;
-
 
 architecture rtl of cursor_control is
     --------------------------------------------------------------------
@@ -67,7 +67,8 @@ architecture rtl of cursor_control is
 
     ---- Keys
     ------ Debouncer
-    signal key_cnt      : natural range 0 to DEBOUNCE_TICKS;
+    type cnt_array_t is array (0 to 4) of natural range 0 to DEBOUNCE_TICKS; -- one per key
+    signal key_cnt      : cnt_array_t;
     signal keys_stable  : std_logic_vector(4 downto 0);
     signal keys_prev    : std_logic_vector(4 downto 0);
     signal keys_click   : std_logic_vector(4 downto 0);
@@ -89,7 +90,7 @@ architecture rtl of cursor_control is
     signal repeat_cnt   : natural range 0 to REPEAT_TICKS;
 
     ---- Button aliases
-    alias key_place  : std_logic is keys_n(4);
+    alias key_place : std_logic is keys_n(4);
     alias key_left  : std_logic is keys_n(3);
     alias key_right : std_logic is keys_n(2);
     alias key_up    : std_logic is keys_n(1);
@@ -118,22 +119,25 @@ begin
         if (reset = '1') then
             keys_stable <= (others => '1');
             keys_prev   <= (others => '1');
-            key_cnt     <= 0;
+            key_cnt     <= (others => 0);
         elsif rising_edge(clock) then
-            keys_prev <= keys_stable';
-            if (keys_sync = keys_stable) then
-                key_cnt <= 0;
-            elsif (key_cnt = DEBOUNCE_TICKS) then
-                keys_stable <= keys_sync;
-                key_cnt     <= 0;
-            else
-                key_cnt <= key_cnt + 1;
-            end if;
+            keys_prev <= keys_stable;
+            for i in 0 to 4 loop
+                if (keys_sync(i) = keys_stable(i)) then
+                    key_cnt(i) <= 0;
+                elsif (key_cnt(i) = DEBOUNCE_TICKS) then
+                    keys_stable(i)  <= keys_sync(i);
+                    key_cnt(i)      <= 0;
+                else
+                    key_cnt(i)      <= key_cnt(i) + 1;
+                end if;
+            end loop;
         end if;
     end process debounce_process;
 
     -- Button press detection (after debounce)
     keys_click <= keys_prev and not keys_stable;
+    place <= keys_click(K_PLACE);
 
     ----------------------------------------------------------------------
     -- Cursor Control FSM.
@@ -163,7 +167,7 @@ begin
                     repeat_cnt <= 0;
                     if (keys_click(K_PLACE) = '1') then
                         -- Place a vertex
-                    elsif (keys_click(3 downto 0) /= "0000") tjen
+                    elsif (keys_click(3 downto 0) /= "0000") then
                         -- Priority encoder, vertical movement first
                         if (keys_click(K_UP) = '1') then
                             dir <= K_UP;
@@ -207,6 +211,7 @@ begin
                     hold_cnt <= 0;
                     repeat_cnt <= 0;
                     cursor_state <= WAIT_HELD;
+
                 when WAIT_HELD =>
                     if (repeating = false) then
                         limit := HOLD_DELAY_TICKS;
