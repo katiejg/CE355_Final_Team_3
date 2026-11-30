@@ -1,0 +1,12 @@
+# 5-pointed star: outer radius 170, inner radius 70, centred at (320, 240).
+# 10 points, alternating outer tip / inner notch, starting at the top tip.
+320 70
+361 183
+482 187
+387 262
+420 378
+320 310
+220 378
+253 262
+158 187
+279 183

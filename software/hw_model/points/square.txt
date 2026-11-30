@@ -1,0 +1,11 @@
+# 240 x 240 square centred at (320, 240).
+# The curve is smooth, so 4 bare corners would come out as a rounded blob.
+# Two points 10 px either side of each corner keep the corners tight.
+210 120
+430 120
+440 130
+440 350
+430 360
+210 360
+200 350
+200 130
