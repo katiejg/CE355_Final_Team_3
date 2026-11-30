@@ -60,8 +60,13 @@ int main(int argc, char **argv) {
     // ---- stroke, inflate: once per shape ----
     stroke_build(&vb, &outline);
     inflate_build(&outline, &grid);
-    printf("points %d -> outline %d -> grid %dx%d, cell %d px, %d vertices inside\n",
-           vb.count, outline.count, GRID, GRID, 1 << grid.shift, grid.n_inside);
+    fix hmax = 0;
+    for (int j = 0; j < GRID; j++)
+        for (int i = 0; i < GRID; i++)
+            if (grid.h[j][i] > hmax) hmax = grid.h[j][i];
+    printf("points %d -> outline %d -> grid %dx%d, cell %d px, %d vertices inside, "
+           "peak height %d px\n", vb.count, outline.count, GRID, GRID,
+           1 << grid.shift, grid.n_inside, hmax >> FRAC);
 
     // ---- transform, tri_setup, raster: every frame ----
     for (int f = 0; f < NFRAMES; f++) {

@@ -13,6 +13,9 @@ make view                             # run, then open the frames in Preview
 make mif                              # sin_rom.mif for the VHDL sine ROM
 ```
 
+Scope, status, run commands and open decisions are tracked in
+[`sw-hw-model-status.md`](sw-hw-model-status.md).
+
 ## Pipeline
 
 ```
