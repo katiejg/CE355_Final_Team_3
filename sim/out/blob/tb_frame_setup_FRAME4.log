@@ -1,7 +1,7 @@
 # ../vhdl
 # ../vhdl/render3d
 # Model Technology ModelSim SE-64 vcom 2020.1 Compiler 2020.01 Jan 28 2020
-# Start time: 15:32:27 on Nov 30,2026
+# Start time: 15:42:02 on Nov 30,2026
 # vcom -2008 -work work ../vhdl/pixel_pkg.vhd ../vhdl/bram.vhd ../vhdl/render3d/render_pkg.vhd ../vhdl/render3d/fixed_pkg.vhd ../vhdl/render3d/sin_table_pkg.vhd ../vhdl/render3d/sim_models/div_pipe_sim.vhd ../vhdl/render3d/sim_models/sqrt_pipe_sim.vhd ../vhdl/render3d/sin_rom.vhd ../vhdl/render3d/stroke.vhd ../vhdl/render3d/inflate_mask.vhd ../vhdl/render3d/inflate_height.vhd ../vhdl/render3d/normals_gen.vhd ../vhdl/render3d/shape_builder.vhd ../vhdl/render3d/transform.vhd ../vhdl/render3d/tri_setup.vhd ../vhdl/render3d/frame_setup.vhd ../vhdl/render3d/line_renderer.vhd ../vhdl/render3d/compositor.vhd ../vhdl/render3d/render_ctrl.vhd ../vhdl/render3d/render3d.vhd ../vhdl/render3d/tb/tb_util.vhd ../vhdl/render3d/tb/tb_shape_builder.vhd ../vhdl/render3d/tb/tb_frame_setup.vhd ../vhdl/render3d/tb/tb_render3d.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -80,10 +80,10 @@
 # -- Compiling entity tb_render3d
 # -- Compiling architecture sim of tb_render3d
 # -- Loading entity render3d
-# End time: 15:32:27 on Nov 30,2026, Elapsed time: 0:00:00
+# End time: 15:42:03 on Nov 30,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
-# vsim work.tb_frame_setup -gFRAME=4 
-# Start time: 15:32:27 on Nov 30,2026
+# vsim work.tb_frame_setup -gOUT_DIR=out/blob/ -gDATA=../vhdl/render3d/tb_data/blob/ -gFRAME=4 
+# Start time: 15:42:03 on Nov 30,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # //  ModelSim SE-64 2020.1 Jan 28 2020 Linux 4.18.0-553.182.1.el8_10.x86_64
 # //
@@ -112,14 +112,11 @@
 # Loading work.tri_setup(rtl)#1
 # Loading work.bram(behavior)#1
 # Loading work.bram(behavior)#2
-# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
-#    Time: 0 ns  Iteration: 0  Instance: /tb_frame_setup/dut/u_t_ram
-# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
-#    Time: 0 ns  Iteration: 0  Instance: /tb_frame_setup/dut/u_v_ram
+# 1
 # ** Note: frame setup took 44906 clocks (vblank budget 144000)
 #    Time: 449135 ns  Iteration: 0  Instance: /tb_frame_setup
-# ** Note: tb_frame_setup: done (frame 4), results in out/
+# ** Note: tb_frame_setup: done (frame 4), results in out/blob/
 #    Time: 480196 ns  Iteration: 0  Instance: /tb_frame_setup
 # Break in Process line__81 at ../vhdl/render3d/tb/tb_frame_setup.vhd line 161
-# End time: 15:32:29 on Nov 30,2026, Elapsed time: 0:00:02
-# Errors: 0, Warnings: 2
+# End time: 15:42:05 on Nov 30,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
