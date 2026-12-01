@@ -197,8 +197,9 @@ architecture rtl of draw_system is
     end component;
 
     signal clock        : std_logic;    -- system clock, 100 MHz
-    signal reset        : std_logic;    -- active high
+    signal reset        : std_logic;    -- active high, synchronised
     signal pll_locked   : std_logic;
+    signal reset_sync   : std_logic_vector(1 downto 0);
 
     signal cam_clk   : std_logic;
     signal cam_vs    : std_logic;
@@ -211,8 +212,26 @@ architecture rtl of draw_system is
 
 begin
 
+    --------------------------------------------------------------------
+    -- Reset synchroniser.
+    --
     -- The board reset is active low; everything internal is active high.
-    reset <= not reset_n;
+    -- Reset takes effect at once (asynchronously) when the button is
+    -- pressed, but is released on a clock edge, two clocks after the
+    -- button is let go, so every register leaves reset on the same edge.
+    -- It also stays on until the PLL has locked, so nothing runs on an
+    -- unstable 100 MHz clock.
+    --------------------------------------------------------------------
+    reset_process : process (clock, reset_n, pll_locked) is
+    begin
+        if (reset_n = '0' or pll_locked = '0') then
+            reset_sync <= (others => '1');
+        elsif rising_edge(clock) then
+            reset_sync <= reset_sync(0) & '0';
+        end if;
+    end process reset_process;
+
+    reset <= reset_sync(1);
 
     --------------------------------------------------------------------
     -- Clocks

@@ -415,6 +415,7 @@ All use the two-process style from the earlier labs (Lab 6):
 | Line renderer | `line_renderer.vhd` | S_INIT → S_IDLE → S_GROUP_CHK → S_TRI_RD → S_TRI_CHK (1 clock per skipped triangle) → (S_VERT_RD ↔ S_VERT_WAIT) ×3 → S_SPAN → S_PIX (1 clock per pixel; the depth test/write is a second pipeline stage) → back to S_TRI_RD / S_GROUP_CHK / S_IDLE | Per line: skip groups, skip triangles, fetch corners, scan the span until it leaves the triangle. A new `line_start` while busy abandons the line and sets `missed` |
 | Control | `render_ctrl.vhd` | S_EMPTY → S_BUILD → S_WAIT_VB → S_SETUP → S_LINE0 → S_WAIT_VB … | Build on request; every vertical blank run frame_setup, then start line 0; advance the angle every `FRAMES_PER_STEP` frames |
 | Square root | `sqrt_pipe.vhd` | S_IDLE → S_RUN (20 clocks, one root bit each) → S_IDLE | One square root at a time (only during a build) |
+| Cursor | `../cursor_control.vhd` | S_IDLE → S_MOVE → S_WAIT_HELD → (released: S_IDLE / held: S_MOVE after 0.4 s, then every 40 ms) | Moves the cursor 8 px per direction press, with hold-to-repeat; place is a separate 1-clock pulse. Converted to two-process (behaviour unchanged) |
 
 The compositor has no FSM: two counters (x, y) and a per-pixel choice.
 

@@ -1,6 +1,6 @@
 ## To-do
-- [ ] Run `./run_all.sh` (incl. full-system test)
-        - haven't run yet, will most likely have compile errors to come back and fix
+- [x] Run `./run_all.sh --quick` (block tests + full-system test): all match
+- [ ] Run full `./run_all.sh` (refresh `render3d_fNN` images, optional)
 - [ ] Test Quartus compile: timing + resources
 - [ ] Pin assignments in Quartus (see Board Controls below)
 - [ ] Tune spin speed / cursor / colour
