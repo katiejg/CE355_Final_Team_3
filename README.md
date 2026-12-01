@@ -12,6 +12,80 @@ Final Project for COMP_ENG 355 (Fall 2026)
 # System Architecture
 ![Initial Design Architecture](./docs/assets/diagram.svg)
 
+## VHDL Files
+Every block is one VHDL file. A block inside another is instantiated by it.
+Solid arrows carry data; dotted arrows are control or shared units.
+
+```mermaid
+flowchart LR
+    cam((camera)) --> D8M
+    keys((buttons<br/>switches)) --> CC
+    HDMI --> mon((monitor))
+
+    subgraph DS["draw_system.vhd (top level)"]
+        D8M["d8m.vhd"]
+        HDMI["hdmi.vhd"]
+
+        subgraph IP["image_processor.vhd"]
+            VS["video_store.vhd"]
+            FB["bram.vhd<br/>(frame buffer)"]
+            CC["cursor_control.vhd"]
+            PL["point_list.vhd"]
+
+            subgraph R3["render3d.vhd"]
+                RC["render_ctrl.vhd"]
+                DIV["div_pipe.vhd"]
+
+                subgraph SB["shape_builder.vhd (+ 5 bram.vhd)"]
+                    ST["stroke.vhd"]
+                    IM["inflate_mask.vhd"]
+                    IH["inflate_height.vhd"]
+                    NG["normals_gen.vhd"]
+                    SQ["sqrt_pipe.vhd"]
+                end
+
+                subgraph FS["frame_setup.vhd (+ 2 bram.vhd)"]
+                    SR["sin_rom.vhd"]
+                    TR["transform.vhd"]
+                    TS["tri_setup.vhd"]
+                end
+
+                LR["line_renderer.vhd<br/>(+ 2 bram.vhd)"]
+                CO["compositor.vhd"]
+            end
+        end
+    end
+
+    D8M -->|pixels| VS --> FB -->|camera| CO
+    CC -->|place| PL -->|points| ST
+    CC -->|cursor| CO
+    PL -->|points| CO
+    ST -->|outline| IM -->|inside mask| IH -->|heights| NG
+    IH -->|heights| TR
+    NG -->|normals| TS
+    SR -->|sin, cos| TR -->|vertices| TS
+    TR -->|vertices| LR
+    TS -->|triangles| LR -->|line buffer| CO -->|pixels| HDMI
+    HDMI -.->|pixel_req| CO
+
+    IH -.- SQ
+    NG -.- SQ
+    NG -.- DIV
+    TR -.- DIV
+    TS -.- DIV
+    RC -.->|build| SB
+    RC -.->|setup| FS
+    RC -.->|line 0| LR
+```
+
+Also used:
+- **Packages:** `pixel_pkg.vhd` (camera/HDMI pixel formats), `render_pkg.vhd`
+  (renderer sizes and types), `fixed_pkg.vhd` (fixed-point maths),
+  `sin_table_pkg.vhd` (sine table, made by the C model).
+- **Not VHDL:** `d8m.vhd` uses the D8M Verilog files in `vhdl/d8m/`, and the
+  clocks come from the PLL IP `syn/VIDEO_PLL.ip`, both instantiated in
+  `draw_system.vhd`.
+
 # Synthesis Sources
 Add these to the Quartus project:
 
