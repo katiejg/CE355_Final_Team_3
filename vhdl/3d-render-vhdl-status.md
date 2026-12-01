@@ -333,25 +333,34 @@ Out of scope for the first version; listed so they aren't lost.
 
 ## Next steps
 
-**Status (2026-11-30): all testbenches match the C model exactly** (blob
-shape), after the two-process conversion:
-- `grid`, `normals`, `verts` / `tris` / `groups` for frames 0 and 4: identical.
-- `tb_render3d` images, frames 0 and 4: every pixel identical (object and
-  camera); `missed = 0`.
-- Shape build 113,444 clocks (1.1 ms); frame setup 44,906 clocks (31% of
-  vertical blanking).
+**Status (2026-11-30): every testbench matches the C model exactly, for all
+7 shapes at 5 angles** (frames 0, 4, 8, 12, 16 = 0, 45, 90, 135, 180
+degrees): grid, normals, vertices, triangles, group boxes, and every pixel
+of the 35 displayed frames (object and camera). No line ran out of time.
+
+| Shape | Build (clocks) | Slowest setup (clocks, of 144,000) | Slowest line (clocks, of 3,200) |
+|---|---|---|---|
+| blob | 113,444 | 44,906 (31%) | 2,494 (78%) |
+| circle | 184,752 | 43,146 (30%) | 2,449 (77%) |
+| l_shape | 95,253 | 38,071 (26%) | 2,370 (74%) |
+| letter_a | 166,026 | 35,652 (25%) | 1,936 (61%) |
+| letter_s | 148,044 | 40,116 (28%) | 2,454 (77%) |
+| square | 116,522 | 41,471 (29%) | **2,546 (80%)** |
+| star | 118,946 | 31,716 (22%) | 1,795 (56%) |
+
+Build is at most 1.8 ms (once per shape). The line counts agree with the
+estimate from the C data to within 16 clocks.
 
 Fixed along the way: wrong line buffer on pixel x = 639; lines running out
 of time (Q22 speed-ups); delta-cycle range errors after the two-process
 conversion (one count of headroom on the collector counters).
 
-1. **You:** run `./run_all.sh` (all 7 shapes, frames 0/4/8/12/16) and push
-   `sim/out/`. Predicted from the C data: slowest line 2,546 clocks of
-   3,200 (square, frame 0); every shape fits.
-2. (merged into 1)
-3. Compile in Quartus: timing at 100 MHz and DSP / M20K use.
-4. Wire `render3d` into `image_processor` in place of `filters`, and decide
+1. Compile in Quartus: timing at 100 MHz (risky paths under Known risks)
+   and DSP / M20K use. Simulation can't show either.
+2. Wire `render3d` into `image_processor` in place of `filters`, and decide
    where the point list comes from (Q14).
+3. Optional: more angles (`make dump FRAMES="..."`, `-gSAVE_LAST`) or new
+   shapes (add `points/<name>.txt`, `make dump`, commit the 3 inputs).
 
 ## State machines
 
