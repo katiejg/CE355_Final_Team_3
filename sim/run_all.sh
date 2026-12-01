@@ -5,9 +5,10 @@
 #     ./run_all.sh                  all shapes, everything (~15-20 min)
 #     ./run_all.sh square star      just these shapes
 #     ./run_all.sh --quick          skip the slow tb_render3d image runs:
-#                                   tb_shape_builder + tb_frame_setup for every
-#                                   shape, then the full-system test (~3-4 min)
-#     ./run_all.sh --system         only the full-system test (~1-2 min)
+#                                   cursor test, tb_shape_builder +
+#                                   tb_frame_setup for every shape, then the
+#                                   full-system test (~3-4 min)
+#     ./run_all.sh --system         only the cursor and full-system tests (~2 min)
 #
 # Per shape: tb_shape_builder, tb_frame_setup for frames 0 4 8 12 16, and
 # tb_render3d (saves those 5 frames, about 2 minutes per shape). Then the
@@ -22,6 +23,13 @@ case "$1" in
 esac
 SHAPES="$*"
 [ -z "$SHAPES" ] && SHAPES=$(ls ../vhdl/render3d/tb_data)
+
+# cursor_control (self-checking, a few seconds)
+if [ -z "$*" ]; then
+    echo "=== cursor"
+    vsim -c -do "do render3d.do tb_cursor_control" > /dev/null || echo "  tb_cursor_control FAILED (see out/cursor/tb_cursor_control.log)"
+    grep -h "tb_cursor_control: \|FAIL:\|Fatal" out/cursor/tb_cursor_control.log | sed 's/^# \*\* [A-Za-z]*: /  /'
+fi
 
 if [ "$MODE" != system ]; then
     for s in $SHAPES; do

@@ -9,6 +9,8 @@
 #     vsim -c -do "do render3d.do tb_frame_setup square -gFRAME=8"  (frame 0..31)
 #     vsim -c -do "do render3d.do tb_render3d square"   (frames 0,4,8,12,16; long)
 #     vsim -c -do "do render3d.do tb_render3d square -gSAVE_LAST=4" (frames 0,4)
+#     vsim -c -do "do render3d.do tb_cursor_control"    (self-checking: PASS/FAIL
+#                                in out/cursor/tb_cursor_control.log)
 #     vsim -c -do "do render3d.do tb_image_processor"   (whole system: keys ->
 #                                points -> done -> render; shape blob8)
 # Or everything, every shape:  ./run_all.sh
@@ -37,6 +39,8 @@ set tb    tb_shape_builder
 set shape blob
 # the full-system test places points with the keys: needs an 8-px-grid shape
 if {$argc >= 1 && $1 eq "tb_image_processor"} { set shape blob8 }
+# the cursor test has no shape; its log goes to out/cursor/
+if {$argc >= 1 && $1 eq "tb_cursor_control"} { set shape cursor }
 set extra ""
 if {$argc >= 1} { set tb $1 }
 set rest {}
@@ -93,7 +97,8 @@ vcom -2008 -work work \
     $R/tb/tb_shape_builder.vhd \
     $R/tb/tb_frame_setup.vhd \
     $R/tb/tb_render3d.vhd \
-    $R/tb/tb_image_processor.vhd
+    $R/tb/tb_image_processor.vhd \
+    $R/tb/tb_cursor_control.vhd
 
 eval vsim -gDATA=../vhdl/render3d/tb_data/$shape/ -gOUT_DIR=$outdir/ $extra work.$tb
 # numeric_std warns whenever a combinational process sees an unset ('X') RAM

@@ -284,6 +284,7 @@ where the object should be, yellow = object where the camera should be).
 | `tb_frame_setup` (`-gFRAME=N`) | `grid.hex`, `normals.hex` | `verts_fNN.hex`, `tris_fNN.hex`, `groups_fNN.hex` | sin_rom, transform, tri_setup, divider |
 | `tb_render3d` (`-gSAVE_STEP`, `-gSAVE_LAST`) | `points.hex` | `render3d_fNN.ppm` (frames 0, 4, 8, 12, 16), slowest line + `missed` in the log | everything, with HDMI timing; camera alignment |
 | `tb_image_processor` (shape `blob8`) | `points.hex` (on the 8-px grid) | `system_f00.ppm`, `system_f04.ppm`, `missed` in the log | whole system: fake camera → video_store → bram; keys → cursor_control → point_list → done → render3d; compared with C object + camera + crosshair + point dots |
+| `tb_cursor_control` (self-checking) | — | log only: `out/cursor/tb_cursor_control.log` ends with PASS / FAIL | `cursor_control`: one move per press, debounce, hold-to-repeat timing, a second key while one is held, all 4 screen edges, place as a button and as a switch held down, switch down through reset |
 
 Frame N is rotated N x 11.25 degrees about Y (4 = 45, 8 = 90 side view,
 16 = 180 back).

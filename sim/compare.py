@@ -240,7 +240,8 @@ def log_notes():
         with open(log, errors="replace") as f:
             for line in f:
                 m = re.search(r"(shape built in .*|frame setup took .*|slowest line: .*"
-                              r"|no line ran out .*|a line ran out .*|Fatal: .*)", line)
+                              r"|no line ran out .*|a line ran out .*|Fatal: .*"
+                              r"|tb_cursor_control: .*|FAIL: .*)", line)
                 if m:
                     notes.append(f"  {os.path.basename(log)[:-4]}: {m.group(1).strip()}")
     return notes
@@ -256,8 +257,10 @@ def compare_shape(shape):
                    + glob.glob(os.path.join(OUT, "render3d_f*.ppm"))
                    + glob.glob(os.path.join(OUT, "system_f*.ppm")))
     if not names:
-        print(f"  no results in {OUT}")
-        return False
+        # self-checking testbenches (tb_cursor_control) only leave a log
+        notes = log_notes()
+        print("\n".join(notes) if notes else f"  no results in {OUT}")
+        return any("PASS" in n for n in notes) and not any("FAIL" in n for n in notes)
     ok = True
     for name in names:
         print("  ", end="")
