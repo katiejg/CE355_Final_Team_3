@@ -1,8 +1,8 @@
 # ../vhdl
 # ../vhdl/render3d
 # Model Technology ModelSim SE-64 vcom 2020.1 Compiler 2020.01 Jan 28 2020
-# Start time: 15:57:38 on Nov 30,2026
-# vcom -2008 -work work ../vhdl/pixel_pkg.vhd ../vhdl/bram.vhd ../vhdl/render3d/render_pkg.vhd ../vhdl/render3d/fixed_pkg.vhd ../vhdl/render3d/sin_table_pkg.vhd ../vhdl/render3d/sim_models/div_pipe_sim.vhd ../vhdl/render3d/sim_models/sqrt_pipe_sim.vhd ../vhdl/render3d/sin_rom.vhd ../vhdl/render3d/stroke.vhd ../vhdl/render3d/inflate_mask.vhd ../vhdl/render3d/inflate_height.vhd ../vhdl/render3d/normals_gen.vhd ../vhdl/render3d/shape_builder.vhd ../vhdl/render3d/transform.vhd ../vhdl/render3d/tri_setup.vhd ../vhdl/render3d/frame_setup.vhd ../vhdl/render3d/line_renderer.vhd ../vhdl/render3d/compositor.vhd ../vhdl/render3d/render_ctrl.vhd ../vhdl/render3d/render3d.vhd ../vhdl/render3d/tb/tb_util.vhd ../vhdl/render3d/tb/tb_shape_builder.vhd ../vhdl/render3d/tb/tb_frame_setup.vhd ../vhdl/render3d/tb/tb_render3d.vhd 
+# Start time: 16:15:08 on Dec 01,2026
+# vcom -2008 -work work ../vhdl/pixel_pkg.vhd ../vhdl/bram.vhd ../vhdl/render3d/render_pkg.vhd ../vhdl/render3d/fixed_pkg.vhd ../vhdl/render3d/sin_table_pkg.vhd ../vhdl/render3d/div_pipe.vhd ../vhdl/render3d/sqrt_pipe.vhd ../vhdl/render3d/sin_rom.vhd ../vhdl/render3d/stroke.vhd ../vhdl/render3d/inflate_mask.vhd ../vhdl/render3d/inflate_height.vhd ../vhdl/render3d/normals_gen.vhd ../vhdl/render3d/shape_builder.vhd ../vhdl/render3d/transform.vhd ../vhdl/render3d/tri_setup.vhd ../vhdl/render3d/frame_setup.vhd ../vhdl/render3d/line_renderer.vhd ../vhdl/render3d/compositor.vhd ../vhdl/render3d/render_ctrl.vhd ../vhdl/render3d/render3d.vhd ../vhdl/video_store.vhd ../vhdl/cursor_control.vhd ../vhdl/point_list.vhd ../vhdl/image_processor.vhd ../vhdl/render3d/tb/tb_util.vhd ../vhdl/render3d/tb/tb_shape_builder.vhd ../vhdl/render3d/tb/tb_frame_setup.vhd ../vhdl/render3d/tb/tb_render3d.vhd ../vhdl/render3d/tb/tb_image_processor.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
@@ -21,9 +21,9 @@
 # -- Compiling package sin_table_pkg
 # -- Loading package render_pkg
 # -- Compiling entity div_pipe
-# -- Compiling architecture sim of div_pipe
+# -- Compiling architecture rtl of div_pipe
 # -- Compiling entity sqrt_pipe
-# -- Compiling architecture sim of sqrt_pipe
+# -- Compiling architecture rtl of sqrt_pipe
 # -- Loading package fixed_pkg
 # -- Loading package sin_table_pkg
 # -- Compiling entity sin_rom
@@ -68,6 +68,14 @@
 # -- Loading entity div_pipe
 # -- Loading entity line_renderer
 # -- Loading entity compositor
+# -- Compiling entity video_store
+# -- Compiling architecture rtl of video_store
+# -- Compiling entity cursor_control
+# -- Compiling architecture rtl of cursor_control
+# -- Compiling entity point_list
+# -- Compiling architecture rtl of point_list
+# -- Compiling entity image_processor
+# -- Compiling architecture structural of image_processor
 # -- Compiling package tb_util
 # -- Compiling package body tb_util
 # -- Loading package tb_util
@@ -80,10 +88,13 @@
 # -- Compiling entity tb_render3d
 # -- Compiling architecture sim of tb_render3d
 # -- Loading entity render3d
-# End time: 15:57:39 on Nov 30,2026, Elapsed time: 0:00:01
+# -- Compiling entity tb_image_processor
+# -- Compiling architecture sim of tb_image_processor
+# -- Loading entity image_processor
+# End time: 16:15:08 on Dec 01,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vsim work.tb_frame_setup -gOUT_DIR=out/star/ -gDATA=../vhdl/render3d/tb_data/star/ -gFRAME=8 
-# Start time: 15:57:39 on Nov 30,2026
+# Start time: 16:15:08 on Dec 01,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # //  ModelSim SE-64 2020.1 Jan 28 2020 Linux 4.18.0-553.182.1.el8_10.x86_64
 # //
@@ -113,10 +124,10 @@
 # Loading work.bram(behavior)#1
 # Loading work.bram(behavior)#2
 # 1
-# ** Note: frame setup took 31346 clocks (vblank budget 144000)
-#    Time: 313535 ns  Iteration: 0  Instance: /tb_frame_setup
+# ** Note: frame setup took 31368 clocks (vblank budget 144000)
+#    Time: 313755 ns  Iteration: 0  Instance: /tb_frame_setup
 # ** Note: tb_frame_setup: done (frame 8), results in out/star/
-#    Time: 336516 ns  Iteration: 0  Instance: /tb_frame_setup
+#    Time: 336736 ns  Iteration: 0  Instance: /tb_frame_setup
 # Break in Process line__81 at ../vhdl/render3d/tb/tb_frame_setup.vhd line 161
-# End time: 15:57:41 on Nov 30,2026, Elapsed time: 0:00:02
+# End time: 16:15:10 on Dec 01,2026, Elapsed time: 0:00:02
 # Errors: 0, Warnings: 0
