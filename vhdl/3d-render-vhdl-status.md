@@ -18,7 +18,7 @@ Last updated: 2026-11-30
 | `image_processor.vhd` | `video_store` → `bram` frame buffer → `filters` → pixel out | Camera background path |
 | `video_store.vhd` | Camera pixels → RGB686 → frame buffer, every camera frame | Rewrites the whole frame buffer every frame |
 | `bram.vhd` | Simple dual-port RAM, 1-clock read latency | Reused for all new RAMs |
-| `overlay.vhd` | Still the Lab 5 filter bank (entity `filters`) | Will probably be replaced by the compositor |
+| `overlay.vhd` | Was the Lab 5 filter bank (entity `filters`) | Deleted: replaced by `render3d`'s compositor (Q24) |
 | `hdmi.vhd` | 640 × 480 @ 60 Hz; `pixel_req` once per active pixel, `frame_sync` during vertical blanking. 800 × 525 timing, `PIX_DIV = 4` | Sets the per-line and per-frame time budgets |
 | `cursor_control.vhd` | 5 keys → `cursor_x`, `cursor_y` (10 bits each), `place` pulse. Not instantiated yet | Vertex input |
 | `pixel_pkg.vhd` | RGB686 ↔ RGB888 | Reused |
@@ -235,9 +235,9 @@ System integration (Q24), in `vhdl/`:
 
 | File | Entity | What | Written | Tested |
 |---|---|---|---|---|
-| `point_list.vhd` | `point_list` | stores placed points (up to 32); debounced done button → `build` | ✅ | ⬜ `tb_image_processor` |
-| `cursor_control.vhd` | `cursor_control` | existing: 5 keys → cursor x, y and `place` | ✅ | ⬜ `tb_image_processor` |
-| `image_processor.vhd` | `image_processor` | video_store + bram + cursor_control + point_list + render3d | ✅ | ⬜ `tb_image_processor` |
+| `point_list.vhd` | `point_list` | stores placed points (up to 32); debounced done button → `build` | ✅ | ✅ `tb_image_processor` |
+| `cursor_control.vhd` | `cursor_control` | existing, now two-process: 5 keys → cursor x, y and `place` | ✅ | ✅ `tb_cursor_control` (PASS, 24 checks); ✅ `tb_image_processor` |
+| `image_processor.vhd` | `image_processor` | video_store + bram + cursor_control + point_list + render3d | ✅ | ✅ `tb_image_processor` (matches C + overlay) |
 | `draw_system.vhd` | `draw_system` | top level: PLL, D8M, image_processor, HDMI; ports `keys_n[4:0]`, `done_n`, `led_missed` | ✅ | — (Quartus) |
 
 Quartus file list, settings and pins: `docs/SYNTHESIS.md`.

@@ -8,7 +8,7 @@ use work.render_pkg.all;
 -- compositor -- chooses each displayed pixel (Q1, Q15):
 --     cursor crosshair > placed point > 3D object > camera
 --
--- Same handshake as filters in overlay.vhd: on pixel_req the current
+-- Same handshake as Lab 5's filters: on pixel_req the current
 -- addresses go to the frame buffer (camera) and the line buffer (object);
 -- their data is back one clock later and the chosen pixel is registered,
 -- well inside the 4-clock pixel period. frame_sync resets the position.

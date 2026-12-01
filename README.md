@@ -91,7 +91,7 @@ Add these to the Quartus project:
 
 | Directory | What | Use |
 |---|---|---|
-| `vhdl/` | top level (`draw_system.vhd`), camera, HDMI, cursor, point list | ✅ all except `overlay.vhd` and `draw_system_tb.vhd` |
+| `vhdl/` | top level (`draw_system.vhd`), camera, HDMI, cursor, point list | ✅ all `.vhd` files in this folder |
 | `vhdl/render3d/` | 3D renderer | ✅ all `.vhd` files in this folder |
 | `vhdl/d8m/` | D8M camera bridge (Verilog) | ✅ all `.v` files |
 | `vhdl/render3d/tb/` | testbenches | ❌ simulation only |

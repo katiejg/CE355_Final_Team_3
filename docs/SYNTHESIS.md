@@ -36,8 +36,8 @@ vhdl/point_list.vhd
 vhdl/image_processor.vhd
 vhdl/draw_system.vhd
 ```
-Do **not** add: `vhdl/render3d/tb/*` (testbenches), `vhdl/overlay.vhd`
-(old filter bank, no longer used), `vhdl/draw_system_tb.vhd`.
+Do **not** add: `vhdl/render3d/tb/*` (testbenches) or
+`vhdl/render3d/tb_data/*` (test data) -- simulation only.
 
 ## Pin Assignment
 
