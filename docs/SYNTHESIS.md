@@ -43,18 +43,21 @@ Do **not** add: `vhdl/render3d/tb/*` (testbenches), `vhdl/overlay.vhd`
 
 New or changed ports on `draw_system` (all buttons active low):
 
-| Port | Direction | Use |
-|---|---|---|
-| `keys_n[0]` | in | cursor down |
-| `keys_n[1]` | in | cursor up |
-| `keys_n[2]` | in | cursor right |
-| `keys_n[3]` | in | cursor left |
-| `keys_n[4]` | in | place a point at the cursor |
-| `done_n` | in | build the 3D shape (3 or more points) |
-| `reset_n` | in | reset: clears the points |
-| `led_missed` | out | on = a line ran out of drawing time (debug) |
+| Port | Direction | Board | Pin | Use |
+|---|---|---|---|---|
+| `keys_n[0]` | in | KEY0 | PIN_BW59 | cursor down |
+| `keys_n[1]` | in | KEY1 | PIN_CA59 | cursor up |
+| `keys_n[2]` | in | KEY2 | PIN_CF71 | cursor right |
+| `keys_n[3]` | in | KEY3 | PIN_CH71 | cursor left |
+| `keys_n[4]` | in | SW0 | PIN_BM62 | place a point (flip down, then up) |
+| `done_n` | in | SW1 | PIN_BP62 | build the 3D shape (flip down, then up) |
+| `reset_n` | in | reset button | PIN_BM78 | reset: clears the points |
+| `led_missed` | out | LED0 | PIN_CC71 | on = a line ran out of drawing time |
 
-Plus the existing clock, D8M, HDMI and I2C ports. Board pin numbers: TBD.
+All 1.2-V (I/O bank 2A). Pins and the KEY/SW arrangement follow Lab 4
+(`keys_n[4:0]`, `reset_n`), Lab 2 (`sw`, `led`) and Lab 6 (`leds`).
+Plus the existing clock, D8M, HDMI and I2C ports: same pins as Lab 5's
+`syn/image_processor.qsf`.
 
 ## What to check after the first compile
 
