@@ -1,7 +1,9 @@
 # Synthesis
 - Top-level entity: **draw_system.vhd**
 - Device: **A5ED013BB32AE4SCS** (Agilex 5) — needs **Quartus Prime Pro**
-- Timing constraints: **syn/draw.sdc**
+- Timing constraints: **syn/draw.sdc** — copied from Lab 5
+  (`syn/image_processor.sdc`), adapted for the new ports
+- PLL: **syn/VIDEO_PLL.ip** — copied unchanged from Lab 5 (`syn/VIDEO_PLL.ip`)
 - VHDL version: **VHDL-2008** (Assignments → Settings → Compiler Settings →
   VHDL Input → VHDL 2008). The render3d code uses `process (all)`.
 - No vendor IP besides `VIDEO_PLL`: the 3D renderer's divider and square

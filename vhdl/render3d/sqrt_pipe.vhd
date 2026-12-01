@@ -88,7 +88,7 @@ begin
             when S_RUN =>
                 -- bring down the top 2 bits of what is left of the radicand
                 rm    := rem_r(SQRT_OUT_W - 1 downto 0) & x(SQRT_IN_W - 1 downto SQRT_IN_W - 2);
-                trial := "0" & root_r & "1";
+                trial := root_r & "01";                     -- (root << 2) | 1
                 if (rm >= trial) then
                     rem_c  <= rm - trial;
                     root_c <= root_r(SQRT_OUT_W - 2 downto 0) & '1';

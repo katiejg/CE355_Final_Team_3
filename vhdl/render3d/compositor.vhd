@@ -83,7 +83,14 @@ begin
                     line_start <= '1';
                     line_y     <= y + 1;
                 end if;
-                cam_cnt <= cam_cnt + 1;
+                -- Wrap after the last pixel (like Lab 5's filters), so the
+                -- frame buffer is never read past its end while waiting
+                -- for frame_sync.
+                if cam_cnt = SCREEN_W * SCREEN_H - 1 then
+                    cam_cnt <= (others => '0');
+                else
+                    cam_cnt <= cam_cnt + 1;
+                end if;
                 if x = SCREEN_W - 1 then
                     x <= (others => '0');
                     y <= y + 1;
