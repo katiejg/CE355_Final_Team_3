@@ -1,7 +1,7 @@
 # ../vhdl
 # ../vhdl/render3d
 # Model Technology ModelSim SE-64 vcom 2020.1 Compiler 2020.01 Jan 28 2020
-# Start time: 16:17:04 on Dec 01,2026
+# Start time: 17:13:33 on Dec 01,2026
 # vcom -2008 -work work ../vhdl/pixel_pkg.vhd ../vhdl/bram.vhd ../vhdl/render3d/render_pkg.vhd ../vhdl/render3d/fixed_pkg.vhd ../vhdl/render3d/sin_table_pkg.vhd ../vhdl/render3d/div_pipe.vhd ../vhdl/render3d/sqrt_pipe.vhd ../vhdl/render3d/sin_rom.vhd ../vhdl/render3d/stroke.vhd ../vhdl/render3d/inflate_mask.vhd ../vhdl/render3d/inflate_height.vhd ../vhdl/render3d/normals_gen.vhd ../vhdl/render3d/shape_builder.vhd ../vhdl/render3d/transform.vhd ../vhdl/render3d/tri_setup.vhd ../vhdl/render3d/frame_setup.vhd ../vhdl/render3d/line_renderer.vhd ../vhdl/render3d/compositor.vhd ../vhdl/render3d/render_ctrl.vhd ../vhdl/render3d/render3d.vhd ../vhdl/video_store.vhd ../vhdl/cursor_control.vhd ../vhdl/point_list.vhd ../vhdl/image_processor.vhd ../vhdl/render3d/tb/tb_util.vhd ../vhdl/render3d/tb/tb_shape_builder.vhd ../vhdl/render3d/tb/tb_frame_setup.vhd ../vhdl/render3d/tb/tb_render3d.vhd ../vhdl/render3d/tb/tb_image_processor.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -91,10 +91,10 @@
 # -- Compiling entity tb_image_processor
 # -- Compiling architecture sim of tb_image_processor
 # -- Loading entity image_processor
-# End time: 16:17:04 on Dec 01,2026, Elapsed time: 0:00:00
+# End time: 17:13:33 on Dec 01,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vsim work.tb_image_processor -gOUT_DIR=out/blob8/ -gDATA=../vhdl/render3d/tb_data/blob8/ 
-# Start time: 16:17:04 on Dec 01,2026
+# Start time: 17:13:33 on Dec 01,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Warning: ../vhdl/render3d/normals_gen.vhd(161): (vopt-1439) Non-local subprogram "obj" called from process "fsm_process" at
 #             ../vhdl/render3d/normals_gen.vhd(145)
@@ -211,12 +211,14 @@
 #    Time: 12288380 ns  Iteration: 0  Instance: /tb_image_processor
 # ** Note: placed 7 points with the keys
 #    Time: 12407175 ns  Iteration: 0  Instance: /tb_image_processor
-# ** Fatal: (vsim-3421) Value 307200 is out of range 0 to 307199.
-#    Time: 15353635 ns  Iteration: 1  Process: /tb_image_processor/dut/u_bram/line__61 File: ../vhdl/bram.vhd Line: 61
-# Fatal error in Block u_bram at ../vhdl/bram.vhd line 61
-# 
-# HDL call sequence:
-# Stopped at ../vhdl/bram.vhd 61 Block u_bram
-# 
-# End time: 16:17:11 on Dec 01,2026, Elapsed time: 0:00:07
-# Errors: 1, Warnings: 24
+# ** Note: saved out/blob8/system_f00.ppm
+#    Time: 32153645 ns  Iteration: 0  Instance: /tb_image_processor
+# ** Note: saved out/blob8/system_f04.ppm
+#    Time: 99353645 ns  Iteration: 0  Instance: /tb_image_processor
+# ** Note: no line ran out of time (missed = 0)
+#    Time: 99353645 ns  Iteration: 0  Instance: /tb_image_processor
+# ** Note: tb_image_processor: done, results in out/blob8/
+#    Time: 99353645 ns  Iteration: 0  Instance: /tb_image_processor
+# Break in Process user at ../vhdl/render3d/tb/tb_image_processor.vhd line 201
+# End time: 17:14:29 on Dec 01,2026, Elapsed time: 0:00:56
+# Errors: 0, Warnings: 24
