@@ -47,7 +47,9 @@ entity compositor is
 end entity compositor;
 
 architecture rtl of compositor is
-    constant CROSS_ARM : integer := 5;                       -- crosshair half-length, px
+    -- Crosshair size from Katie's overlay design: arms 10 px, 3 px thick
+    constant CROSS_ARM  : integer := 10;                     -- half-length, px
+    constant CROSS_HALF : integer := 1;                      -- half-thickness, px
     signal x, x_d   : unsigned(9 downto 0);
     signal y, y_d   : unsigned(8 downto 0);
     signal cam_cnt  : unsigned(18 downto 0);
@@ -109,8 +111,8 @@ begin
                 end loop;
 
                 if overlay_en = '1' and
-                   ((resize(y_d, 10) = cursor_y and near(x_d, cursor_x, CROSS_ARM)) or
-                    (x_d = cursor_x and near(resize(y_d, 10), cursor_y, CROSS_ARM))) then
+                   ((near(resize(y_d, 10), cursor_y, CROSS_HALF) and near(x_d, cursor_x, CROSS_ARM)) or
+                    (near(x_d, cursor_x, CROSS_HALF) and near(resize(y_d, 10), cursor_y, CROSS_ARM))) then
                     c888 := CURSOR_COLOR;
                 elsif overlay_en = '1' and on_point then
                     c888 := POINT_COLOR;

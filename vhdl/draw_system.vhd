@@ -7,24 +7,19 @@ use ieee.numeric_std.all;
 --------------------------------------------------------------------------
 -- Lab N top level.  PROVIDED -- pure wiring.
 --
---           +----------------------------------+
---   D8M ==> | video_store ==> bram ==> filters | ==> HDMI
---           +--------- image processor --------+
+--           +-----------------------------------+
+--   D8M ==> | video_store ==> bram ==> render3d | ==> HDMI
+--   keys ==>| cursor_control ==> point_list ==^ |
+--           +--------- image processor ---------+
 --
 -- The camera writes the frame buffer on its own pixel clock; the display
 -- reads it on the video clock.  Nothing here needs changing.
 --------------------------------------------------------------------------
 entity draw_system is
     generic (
-        -- How many filters IN TOTAL, the passthrough included, so the
-        -- list runs 0 to N_FILTERS - 1 and filter 0 is the passthrough.
-        -- 8 builds every branch of the generate inside filters.vhd.
-        --
-        -- Not capped by the buttons any more: two keys step through the
-        -- list however long it is.  The ceiling is the number of
-        -- branches written in filters.vhd, and the two HEX digits,
-        -- which run out at filter 255.
-        N_FILTERS : natural := 8
+        -- How many displayed frames per spin step of the 3D object.
+        -- 4: one full turn (32 steps) in about 2 seconds at 60 frames/s.
+        FRAMES_PER_STEP : positive := 4
     );
     port (
         -- ---- clocks and reset ----
@@ -32,7 +27,10 @@ entity draw_system is
         reset_n        : in    std_logic;   -- KEY, active low
 
         -- ---- user interface ----
-        keys_n         : in    std_logic_vector(1 downto 0);  -- ACTIVE LOW: 0 next, 1 prev
+        -- ACTIVE LOW: (0) down, (1) up, (2) right, (3) left, (4) place point
+        keys_n         : in    std_logic_vector(4 downto 0);
+        done_n         : in    std_logic;   -- ACTIVE LOW: build the 3D shape
+        led_missed     : out   std_logic;   -- on: a line ran out of drawing time
         --hex0           : out   std_logic_vector(6 downto 0);   -- filter number,
         --hex1           : out   std_logic_vector(6 downto 0);   -- two digits
 
@@ -143,11 +141,13 @@ architecture rtl of draw_system is
 
     component image_processor is
         generic (
-            IMG_W           : natural := 640;
-            IMG_H           : natural := 480;
-            ADDR_W          : natural := 19;
-            N_FILTERS       : natural := 8;
-            DEBOUNCE_TICKS  : natural := 2**20
+            IMG_W            : natural := 640;
+            IMG_H            : natural := 480;
+            ADDR_W           : natural := 19;
+            DEBOUNCE_TICKS   : natural := 2**20;
+            HOLD_DELAY_TICKS : natural := 40_000_000;
+            REPEAT_TICKS     : natural := 4_000_000;
+            FRAMES_PER_STEP  : positive := 4
         );
         port (
             clock       : in  std_logic;
@@ -156,13 +156,13 @@ architecture rtl of draw_system is
             cam_vs      : in  std_logic;
             cam_de      : in  std_logic;
             cam_pixel   : in  std_logic_vector(23 downto 0);
-            keys_n      : in  std_logic_vector(1 downto 0);
-            --hex0        : out std_logic_vector(6 downto 0);
-            --hex1        : out std_logic_vector(6 downto 0);
+            keys_n      : in  std_logic_vector(4 downto 0);
+            done_n      : in  std_logic;
             frame_sync  : in  std_logic;
             pixel_req   : in  std_logic;
             pixel       : out std_logic_vector(23 downto 0);
-            pixel_valid : out std_logic
+            pixel_valid : out std_logic;
+            missed      : out std_logic
         );
     end component;
 
@@ -284,17 +284,19 @@ begin
         );
 
     --------------------------------------------------------------------
-    -- ==> video_store ==> bram ==> filters ==>
+    -- ==> video_store ==> bram ==> render3d ==>   (+ cursor, point list)
     --------------------------------------------------------------------
     u_image_processor : image_processor
         generic map (
-            IMG_W       => IMG_W,
-            IMG_H       => IMG_H,
-            ADDR_W      => ADDR_W,
-            N_FILTERS   => N_FILTERS,
-
+            IMG_W            => IMG_W,
+            IMG_H            => IMG_H,
+            ADDR_W           => ADDR_W,
             -- 10.5 ms of unbroken hold before a key press counts.
-            DEBOUNCE_TICKS => 2**20
+            DEBOUNCE_TICKS   => 2**20,
+            -- hold a direction key 0.4 s, then it repeats every 40 ms
+            HOLD_DELAY_TICKS => 40_000_000,
+            REPEAT_TICKS     => 4_000_000,
+            FRAMES_PER_STEP  => FRAMES_PER_STEP
         )
         port map (
             clock       => clock,
@@ -306,13 +308,13 @@ begin
             cam_pixel   => cam_pixel,
 
             keys_n      => keys_n,
-            --hex0        => hex0,
-            --hex1        => hex1,
+            done_n      => done_n,
 
             frame_sync  => frame_sync,
             pixel_req   => pixel_req,
             pixel       => pixel,
-            pixel_valid => open
+            pixel_valid => open,
+            missed      => led_missed
         );
 
     --------------------------------------------------------------------

@@ -14,6 +14,9 @@ Text files (same format as the C dumps, see software/hw_model/dump.h):
 Images:
     render3d_fNN.ppm                  from tb_render3d; the expected picture
                                       is obj_fNN.hex + the test camera pattern
+    system_fNN.ppm                    from tb_image_processor (whole system):
+                                      the same, plus the overlay -- cursor
+                                      crosshair on the last point, point dots
 For each image it also writes out/expected_fNN.ppm and out/diff_fNN.ppm
 (VHDL frame dimmed; red = wrong where the object should be, yellow =
 object drawn where the camera should be).
@@ -142,8 +145,40 @@ def write_ppm(path, px):
         f.write(bytes(px))
 
 
+# Overlay drawn by the compositor (keep in step with compositor.vhd /
+# render_pkg.vhd): priority cursor > point > object > camera.
+CROSS_ARM, CROSS_HALF = 10, 1
+CURSOR_RGB = (0xFF, 0xFF, 0xFF)
+POINT_RGB = (0xFF, 0x30, 0x30)
+
+
+def overlay_map():
+    """pixel -> overlay colour, from this shape's points.hex: a 3x3 dot per
+    point and the crosshair on the last one (where the cursor was left)."""
+    with open(os.path.join(DATA, "points.hex")) as f:
+        lines = f.read().split()
+    n = int(lines[0], 16)
+    pts = [(int(lines[1 + 2 * k], 16), int(lines[2 + 2 * k], 16)) for k in range(n)]
+    ov = {}
+    for px, py in pts:
+        for y in range(py - 1, py + 2):
+            for x in range(px - 1, px + 2):
+                if 0 <= x < W and 0 <= y < H:
+                    ov[y * W + x] = POINT_RGB
+    cx, cy = pts[-1]
+    for y in range(cy - CROSS_ARM, cy + CROSS_ARM + 1):
+        for x in range(cx - CROSS_ARM, cx + CROSS_ARM + 1):
+            if not (0 <= x < W and 0 <= y < H):
+                continue
+            if (abs(y - cy) <= CROSS_HALF) or (abs(x - cx) <= CROSS_HALF):
+                ov[y * W + x] = CURSOR_RGB
+    return ov
+
+
 def compare_image(name):
-    nn = name[-2:]                                       # render3d_fNN
+    nn = name[-2:]                                       # render3d_fNN / system_fNN
+    ov = overlay_map() if name.startswith("system_f") else {}
+    tag = "system_" if ov else ""
     obj_path = os.path.join(DATA, f"obj_f{nn}.hex")
     if not os.path.exists(obj_path):
         print(f"{name}: no C result {obj_path} (run make dump)")
@@ -160,6 +195,8 @@ def compare_image(name):
     for p in range(W * H):
         covered = obj[p][0] == "1"
         exp = unpack686(int(obj[p][1], 16)) if covered else unpack686(p)
+        if p in ov:
+            exp = ov[p]
         g = tuple(got[3 * p:3 * p + 3])
         expected[3 * p:3 * p + 3] = bytes(exp)
         if g == exp:
@@ -178,8 +215,8 @@ def compare_image(name):
             examples.append(f"  ({x}, {y}) {'object' if covered else 'camera'}: "
                             f"C {exp}  VHDL {g}")
 
-    write_ppm(os.path.join(OUT, f"expected_f{nn}.ppm"), expected)
-    write_ppm(os.path.join(OUT, f"diff_f{nn}.ppm"), diff)
+    write_ppm(os.path.join(OUT, f"expected_{tag}f{nn}.ppm"), expected)
+    write_ppm(os.path.join(OUT, f"diff_{tag}f{nn}.ppm"), diff)
     bad = bad_obj + bad_cam
     n_obj = sum(1 for o in obj if o[0] == "1")
     if not bad:
@@ -190,7 +227,7 @@ def compare_image(name):
     print(f"  where the camera should be: {bad_cam} wrong (object or junk drawn there)")
     print(f"  mismatch box: x {x0}..{x1}, y {y0}..{y1}")
     print("\n".join(examples))
-    print(f"  see out/diff_f{nn}.ppm (red/yellow = wrong) and out/expected_f{nn}.ppm")
+    print(f"  see diff_{tag}f{nn}.ppm (red/yellow = wrong) and expected_{tag}f{nn}.ppm")
     return False
 
 
@@ -216,14 +253,15 @@ def compare_shape(shape):
     print(f"=== {shape}")
     names = sorted(os.path.splitext(os.path.basename(p))[0]
                    for p in glob.glob(os.path.join(OUT, "*.hex"))
-                   + glob.glob(os.path.join(OUT, "render3d_f*.ppm")))
+                   + glob.glob(os.path.join(OUT, "render3d_f*.ppm"))
+                   + glob.glob(os.path.join(OUT, "system_f*.ppm")))
     if not names:
         print(f"  no results in {OUT}")
         return False
     ok = True
     for name in names:
         print("  ", end="")
-        if name.startswith("render3d_f"):
+        if name.startswith(("render3d_f", "system_f")):
             ok &= compare_image(name)
         else:
             ok &= compare_text(name)

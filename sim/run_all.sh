@@ -21,4 +21,10 @@ for s in $SHAPES; do
     vsim -c -do "do render3d.do tb_render3d $s" > /dev/null || echo "  tb_render3d FAILED (see out/$s/tb_render3d.log)"
     grep -h "slowest line\|missed\|Fatal" out/$s/tb_render3d.log | sed 's/^# \*\* [A-Za-z]*: /  /'
 done
+# whole system (keys -> point list -> render3d), shape blob8
+if [ -z "$*" ] || echo " $* " | grep -q " blob8 "; then
+    echo "=== system (blob8)"
+    vsim -c -do "do render3d.do tb_image_processor blob8" > /dev/null || echo "  tb_image_processor FAILED (see out/blob8/tb_image_processor.log)"
+    grep -h "missed\|Fatal\|placed" out/blob8/tb_image_processor.log | sed 's/^# \*\* [A-Za-z]*: /  /'
+fi
 echo "done -- commit and push sim/out/"

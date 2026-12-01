@@ -9,6 +9,8 @@
 #     vsim -c -do "do render3d.do tb_frame_setup square -gFRAME=8"  (frame 0..31)
 #     vsim -c -do "do render3d.do tb_render3d square"   (frames 0,4,8,12,16; long)
 #     vsim -c -do "do render3d.do tb_render3d square -gSAVE_LAST=4" (frames 0,4)
+#     vsim -c -do "do render3d.do tb_image_processor"   (whole system: keys ->
+#                                points -> done -> render; shape blob8)
 # Or everything, every shape:  ./run_all.sh
 #
 # -c = no GUI. The testbenches do NOT check anything; they only write their
@@ -17,6 +19,7 @@
 #     grid.hex, normals.hex                 tb_shape_builder
 #     verts_fNN.hex, tris_fNN.hex, groups_fNN.hex    tb_frame_setup
 #     render3d_fNN.ppm                      tb_render3d (+ slowest line in its log)
+#     system_fNN.ppm                        tb_image_processor
 #
 # Inputs come from ../vhdl/render3d/tb_data/<shape>/ (points.hex, grid.hex,
 # normals.hex -- committed). No C runs on this machine.
@@ -25,14 +28,15 @@
 #     cd software/hw_model && make dump      (C results, kept local)
 #     python3 sim/compare.py
 #
-# Simulation uses plain-VHDL models of the divider and square root
-# (../vhdl/render3d/sim_models/), so no Quartus or Intel libraries are needed
-# and plain ModelSim works. Quartus synthesis uses the real IP wrappers
-# (div_pipe.vhd -> lpm_divide, sqrt_pipe.vhd -> altsqrt) instead.
+# The divider and square root are plain VHDL (no vendor IP, decision Q23),
+# so ModelSim simulates exactly the code Quartus synthesizes, and no
+# Quartus or Intel libraries are needed here.
 
 # Arguments arrive as $1, $2, $3: testbench, then shape and/or -g generics
 set tb    tb_shape_builder
 set shape blob
+# the full-system test places points with the keys: needs an 8-px-grid shape
+if {$argc >= 1 && $1 eq "tb_image_processor"} { set shape blob8 }
 set extra ""
 if {$argc >= 1} { set tb $1 }
 set rest {}
@@ -66,8 +70,8 @@ vcom -2008 -work work \
     $R/render_pkg.vhd \
     $R/fixed_pkg.vhd \
     $R/sin_table_pkg.vhd \
-    $R/sim_models/div_pipe_sim.vhd \
-    $R/sim_models/sqrt_pipe_sim.vhd \
+    $R/div_pipe.vhd \
+    $R/sqrt_pipe.vhd \
     $R/sin_rom.vhd \
     $R/stroke.vhd \
     $R/inflate_mask.vhd \
@@ -81,10 +85,15 @@ vcom -2008 -work work \
     $R/compositor.vhd \
     $R/render_ctrl.vhd \
     $R/render3d.vhd \
+    $V/video_store.vhd \
+    $V/cursor_control.vhd \
+    $V/point_list.vhd \
+    $V/image_processor.vhd \
     $R/tb/tb_util.vhd \
     $R/tb/tb_shape_builder.vhd \
     $R/tb/tb_frame_setup.vhd \
-    $R/tb/tb_render3d.vhd
+    $R/tb/tb_render3d.vhd \
+    $R/tb/tb_image_processor.vhd
 
 eval vsim -gDATA=../vhdl/render3d/tb_data/$shape/ -gOUT_DIR=$outdir/ $extra work.$tb
 # numeric_std warns whenever a combinational process sees an unset ('X') RAM

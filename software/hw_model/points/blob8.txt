@@ -1,0 +1,11 @@
+# Katie's blob with every point snapped to the 8-px grid, so the cursor
+# (starts at 320 240, moves 8 px per key press) can reach each point exactly.
+# Used by the full-system testbench tb_image_processor, which "presses" the
+# keys to place these points.
+168 240
+232 104
+352 72
+472 168
+456 312
+320 392
+200 344

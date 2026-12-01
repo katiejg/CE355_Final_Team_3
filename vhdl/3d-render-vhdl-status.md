@@ -52,8 +52,8 @@ Answers to the questions below go here as they're settled.
 | Q5 | Geometry number format | **Q16.16, 32-bit**, same as C. Narrow later only if DSPs run out. | 2026-11-30 |
 | Q6 | Depth (z) width | **27-bit** (vertex store, line z-buffer). Measured depth range 13.7M–53.4M in Q16.16 (209–815 px): 26 bits unsigned, 27 signed. | 2026-11-30 |
 | Q7 | Depth slope width | **32-bit Q16.16.** C model switched back to 32-bit slopes; all 11 test shapes are bit-identical to the original model (slopes never saturate; measured max 26 bits). | 2026-11-30 |
-| Q8 | Divider | **Quartus `lpm_divide`**, pipelined, signed, `LPM_REMAINDERPOSITIVE=FALSE` (truncate toward zero, like C). Free in every Quartus edition; sim needs `-L lpm`. | 2026-11-30 |
-| Q9 | Square root | **Quartus `altsqrt`**, pipelined (1 result per clock), floor result like C `isqrt64`. Assumed **40-bit radicand** so one unit can serve both `inflate` (40 bits measured) and `tri_setup` (35). | 2026-11-30 |
+| Q8 | Divider | ~~Quartus `lpm_divide`~~ → see Q23. Was: **Quartus `lpm_divide`**, pipelined, signed, `LPM_REMAINDERPOSITIVE=FALSE` (truncate toward zero, like C). Free in every Quartus edition; sim needs `-L lpm`. | 2026-11-30 |
+| Q9 | Square root | ~~Quartus `altsqrt`~~ → see Q23. Was: **Quartus `altsqrt`**, pipelined (1 result per clock), floor result like C `isqrt64`. Assumed **40-bit radicand** so one unit can serve both `inflate` (40 bits measured) and `tri_setup` (35). | 2026-11-30 |
 | Q10 | Divider width | **40-bit signed numerator ÷ 32-bit signed denominator** (measured 36 ÷ 28, plus 4 bits margin). | 2026-11-30 |
 | Q11 | Number of dividers | **One, shared.** `transform` runs first, then `tri_setup`; a mux switches the divider between them. ~14,000 divides per frame worst case. | 2026-11-30 |
 | Q12 | Width checks in C | **Yes.** The C model stops with a message if a value doesn't fit its chosen VHDL width (`CHECK_SBITS` / `CHECK_UBITS` in `fixed.h`). | 2026-11-30 |
@@ -67,6 +67,8 @@ Answers to the questions below go here as they're settled.
 | Q20 | Testing against C | **Per-block C dumps.** A `--dump` option in the C model writes each stage's output as hex; each block's testbench checks against its stage, then a top test checks `frame.hex`. | 2026-11-30 |
 | Q21 | Per-frame setup speed | **Normals once per shape + overlapped divides.** Unit normals (Q2.10) are computed when the shape is built; per frame `tri_setup` only rotates them (no square root, no shade divide). Slope divides overlap across triangles. C model changed to match: shading differs from before by at most 1–2 levels of 255 on ~15% of triangles. Vertex store drops the Q4 positions (~100 → ~52 bits). | 2026-11-30 |
 | Q22 | Line renderer speed | **1-clock pixels + stop at the triangle's right edge + 1-clock triangle checks.** First full run missed the 3,200-clock line deadline (blob, frame 4: worst line 3,856 clocks, 113 lines late). Counted from that run's data: these bring the worst line to 2,387 (frame 4) / 2,246 (frame 0). Same pixels as the C model; only fewer clocks. | 2026-11-30 |
+| Q23 | Divider and square root | **Plain VHDL, no vendor IP** (replaces Q8/Q9's `lpm_divide` / `altsqrt`). The device is an Agilex 5 (Quartus Prime Pro), where directly instantiating those IP blocks may not work. `div_pipe`: pipelined restoring divider, 1 quotient bit per stage, latency 42. `sqrt_pipe`: digit-by-digit, one input at a time, 20 clocks. Same results (checked in Python against C over 300,000 random cases); ModelSim now simulates exactly the code Quartus synthesizes. | 2026-11-30 |
+| Q24 | System integration | `render3d` replaces `filters` in `image_processor`. 5 keys (`cursor_control`: down, up, right, left, place) + a **done** button (build, 3+ points) + reset (only way to clear). New `point_list` stores up to 32 placed points. Camera filters dropped. Crosshair size from Katie's overlay (arms 10 px, 3 px thick). `led_missed` debug output. | 2026-11-30 |
 
 ### What Round 1 implies
 
@@ -189,9 +191,11 @@ therefore only checked by Quartus (see Known risks).
 
 ## Module status
 
-All code is in `vhdl/render3d/` (tests in `vhdl/render3d/tb/`). **Nothing has
-been compiled or simulated yet:** there's no VHDL simulator on the Mac it was
-written on. The first Questa run will likely turn up compile errors to fix.
+Renderer code is in `vhdl/render3d/` (tests in `vhdl/render3d/tb/`); the
+system-level files are in `vhdl/`. Everything up to `render3d` has passed
+its testbenches in ModelSim (all 7 shapes x 5 angles, bit-exact with the C
+model). The plain-VHDL divider and square root (Q23) and the system
+integration (Q24) are new and not yet simulated.
 
 ```
  point list + build ─▶ shape_builder ─▶ frame_setup ─▶ line_renderer ─▶ compositor ─▶ hdmi
@@ -202,32 +206,41 @@ written on. The first Questa run will likely turn up compile errors to fix.
                        normals_gen                                         camera         │
  d8m ─▶ video_store ─▶ bram (frame buffer, camera only) ───────────────────────┘            │
  render_ctrl: EMPTY → BUILD → (per frame) WAIT_VB → SETUP → LINE0 ───────────────────────────┘
- shared: div_pipe (lpm_divide), sqrt_pipe (altsqrt), sin_rom; render_pkg, fixed_pkg
+ shared: div_pipe, sqrt_pipe (plain VHDL), sin_rom; render_pkg, fixed_pkg
+ keys ─▶ cursor_control ─▶ point_list ─▶ (point list + build)    done_n ─▶ point_list
 ```
 
 | File | Entity / package | Lines | Owns (RAMs) | Runs | C reference | Written | Tested |
 |---|---|---|---|---|---|---|---|
-| `render_pkg.vhd` | package | 169 | — | — | `config.h`, `dump.h` | ✅ | ⬜ |
-| `fixed_pkg.vhd` | package | 56 | — | — | `fixed.h` | ✅ | ⬜ |
-| `sin_table_pkg.vhd` | package (generated by `make dump`) | 266 | — | — | `sin_rom.c` | ✅ | ⬜ |
-| `div_pipe.vhd` | `div_pipe` | 79 | — | Shared | C `/` | ✅ | ⬜ |
-| `sqrt_pipe.vhd` | `sqrt_pipe` | 61 | — | Shape build | `isqrt64` | ✅ | ⬜ |
-| `sin_rom.vhd` | `sin_rom` | 32 | ROM | Every frame | `sin_rom.c` | ✅ | ⬜ |
-| `stroke.vhd` | `stroke` | 150 | — | Once per shape | `stroke.c` | ✅ | ⬜ |
-| `inflate_mask.vhd` | `inflate_mask` | 216 | — | Once per shape | `inflate.c` (first half) | ✅ | ⬜ |
-| `inflate_height.vhd` | `inflate_height` | 185 | — | Once per shape | `inflate.c` (second half) | ✅ | ⬜ |
-| `normals_gen.vhd` | `normals_gen` | 231 | — | Once per shape | `normals.c` | ✅ | ⬜ |
-| `shape_builder.vhd` | `shape_builder` | 178 | points, outline, distance, grid, normals | Once per shape | — | ✅ | ⬜ `tb_shape_builder` |
-| `transform.vhd` | `transform` | 207 | — | Every frame | `transform.c` | ✅ | ⬜ |
-| `tri_setup.vhd` | `tri_setup` | 354 | group boxes | Every frame | `tri_setup.c` | ✅ | ⬜ |
-| `frame_setup.vhd` | `frame_setup` | 153 | vertex store, triangle RAM | Every frame | — | ✅ | ⬜ `tb_frame_setup` |
-| `line_renderer.vhd` | `line_renderer` | 271 | 2 line buffers | Every line | `raster.c` | ✅ | ⬜ |
-| `compositor.vhd` | `compositor` | 127 | — | Every pixel | — (new) | ✅ | ⬜ |
-| `render_ctrl.vhd` | `render_ctrl` | 114 | — | Always | `main.c` | ✅ | ⬜ |
-| `render3d.vhd` | `render3d` | 134 | point copy for overlay | Top | `main.c` | ✅ | ⬜ `tb_render3d` |
+| `render_pkg.vhd` | package | 169 | — | — | `config.h`, `dump.h` | ✅ | ✅ |
+| `fixed_pkg.vhd` | package | 56 | — | — | `fixed.h` | ✅ | ✅ |
+| `sin_table_pkg.vhd` | package (generated by `make dump`) | 266 | — | — | `sin_rom.c` | ✅ | ✅ |
+| `div_pipe.vhd` | `div_pipe` | 115 | — | Shared | C `/` | ✅ (rewritten, Q23) | ⬜ |
+| `sqrt_pipe.vhd` | `sqrt_pipe` | 120 | — | Shape build | `isqrt64` | ✅ (rewritten, Q23) | ⬜ |
+| `sin_rom.vhd` | `sin_rom` | 32 | ROM | Every frame | `sin_rom.c` | ✅ | ✅ |
+| `stroke.vhd` | `stroke` | 150 | — | Once per shape | `stroke.c` | ✅ | ✅ |
+| `inflate_mask.vhd` | `inflate_mask` | 216 | — | Once per shape | `inflate.c` (first half) | ✅ | ✅ |
+| `inflate_height.vhd` | `inflate_height` | 185 | — | Once per shape | `inflate.c` (second half) | ✅ | ✅ |
+| `normals_gen.vhd` | `normals_gen` | 231 | — | Once per shape | `normals.c` | ✅ | ✅ |
+| `shape_builder.vhd` | `shape_builder` | 178 | points, outline, distance, grid, normals | Once per shape | — | ✅ | ✅ `tb_shape_builder` |
+| `transform.vhd` | `transform` | 207 | — | Every frame | `transform.c` | ✅ | ✅ |
+| `tri_setup.vhd` | `tri_setup` | 354 | group boxes | Every frame | `tri_setup.c` | ✅ | ✅ |
+| `frame_setup.vhd` | `frame_setup` | 153 | vertex store, triangle RAM | Every frame | — | ✅ | ✅ `tb_frame_setup` |
+| `line_renderer.vhd` | `line_renderer` | 271 | 2 line buffers | Every line | `raster.c` | ✅ | ✅ |
+| `compositor.vhd` | `compositor` | 127 | — | Every pixel | — (new) | ✅ | ✅ |
+| `render_ctrl.vhd` | `render_ctrl` | 114 | — | Always | `main.c` | ✅ | ✅ |
+| `render3d.vhd` | `render3d` | 134 | point copy for overlay | Top | `main.c` | ✅ | ✅ `tb_render3d` |
 
-**Not done yet:** wiring `render3d` into `image_processor` / `draw_system`
-(replacing `filters`), and the source of the point list (Q14, out of scope).
+System integration (Q24), in `vhdl/`:
+
+| File | Entity | What | Written | Tested |
+|---|---|---|---|---|
+| `point_list.vhd` | `point_list` | stores placed points (up to 32); debounced done button → `build` | ✅ | ⬜ `tb_image_processor` |
+| `cursor_control.vhd` | `cursor_control` | existing: 5 keys → cursor x, y and `place` | ✅ | ⬜ `tb_image_processor` |
+| `image_processor.vhd` | `image_processor` | video_store + bram + cursor_control + point_list + render3d | ✅ | ⬜ `tb_image_processor` |
+| `draw_system.vhd` | `draw_system` | top level: PLL, D8M, image_processor, HDMI; ports `keys_n[4:0]`, `done_n`, `led_missed` | ✅ | — (Quartus) |
+
+Quartus file list, settings and pins: `docs/SYNTHESIS.md`.
 
 ### How to test
 
@@ -270,6 +283,7 @@ where the object should be, yellow = object where the camera should be).
 | `tb_shape_builder` | `points.hex` | `grid.hex`, `normals.hex` | stroke, inflate_mask, inflate_height, normals_gen, sqrt, divider |
 | `tb_frame_setup` (`-gFRAME=N`) | `grid.hex`, `normals.hex` | `verts_fNN.hex`, `tris_fNN.hex`, `groups_fNN.hex` | sin_rom, transform, tri_setup, divider |
 | `tb_render3d` (`-gSAVE_STEP`, `-gSAVE_LAST`) | `points.hex` | `render3d_fNN.ppm` (frames 0, 4, 8, 12, 16), slowest line + `missed` in the log | everything, with HDMI timing; camera alignment |
+| `tb_image_processor` (shape `blob8`) | `points.hex` (on the 8-px grid) | `system_f00.ppm`, `system_f04.ppm`, `missed` in the log | whole system: fake camera → video_store → bram; keys → cursor_control → point_list → done → render3d; compared with C object + camera + crosshair + point dots |
 
 Frame N is rotated N x 11.25 degrees about Y (4 = 45, 8 = 90 side view,
 16 = 180 back).
@@ -306,10 +320,7 @@ Frame N is rotated N x 11.25 degrees about Y (4 = 45, 8 = 90 side view,
 | Compile errors | Everything | Expected: none of it has been compiled. Fix and rerun |
 | 100 MHz timing | `normals_gen` CROSS/NORM (48-bit multiplies), `tri_setup` SHADE1, `line_renderer` SPAN, `inflate_mask` EDGES | Split the state into two |
 | DSP block count | Multiplies are not shared between states (~100 DSPs possible) | Share multipliers, or narrow Q16.16 (Q5) |
-| `lpm_divide` / `altsqrt` latency at 100 MHz | `DIV_LATENCY` = 20, `SQRT_LATENCY` = 10 in `render_pkg` | Raise them; nothing else depends on the exact value |
 | Busy lines miss the 3,200-clock deadline | `line_renderer` (biggest shapes) | Happened in the first run; fixed by Q22 for the blob (worst 2,387). Bigger shapes (square, letters) not yet measured. Check `missed` in the `tb_render3d` log |
-| `altsqrt` generic names | `sqrt_pipe` | Match the component in `altera_mf_components` |
-| Sim models differ from the real IP | `div_pipe` / `sqrt_pipe` are simulated with `sim_models/`, never with `lpm_divide` / `altsqrt` | If the board disagrees with simulation, check the IP's latency (`LPM_PIPELINE` = clocks to result?) and rounding in Quartus's RTL/IP docs or a Quartus-machine sim |
 
 ## Future work
 
@@ -332,6 +343,19 @@ Out of scope for the first version; listed so they aren't lost.
 | 5 | Questa script | ✅ New `sim/render3d.do` (the existing `sim/sim.do` is untouched) |
 
 ## Next steps
+
+**Integration (Q23, Q24), not yet simulated:** plain-VHDL divider and square
+root; `point_list`; `image_processor` and `draw_system` wired to `render3d`;
+`tb_image_processor`; `syn/draw.sdc` (was empty); file list and pins in
+`docs/SYNTHESIS.md`.
+
+1. **You:** `./run_all.sh` on the ModelSim machine (now also runs
+   `tb_image_processor` on blob8), push `sim/out/`. Every block test should
+   still match exactly (only the divider latency changed: setup clocks go
+   up slightly); the system test should match its expected picture.
+2. Quartus Pro: create the project from `docs/SYNTHESIS.md`, compile,
+   check timing (100 MHz) and resources.
+3. Pin assignments for `keys_n[4:0]`, `done_n`, `reset_n`, `led_missed`.
 
 **Status (2026-11-30): every testbench matches the C model exactly, for all
 7 shapes at 5 angles** (frames 0, 4, 8, 12, 16 = 0, 45, 90, 135, 180
@@ -390,6 +414,7 @@ All use the two-process style from the earlier labs (Lab 6):
 | Triangle front end | `tri_setup.vhd` | S_IDLE → per cell: (S_CELL_ADDR ↔ S_CELL_WAIT) ×4 → per half: (S_VERT_RD ↔ S_VERT_WAIT) ×4 → S_CALC_AREA → S_ORIENT → S_CLIP → S_SHADE1 → S_SHADE2 → S_ISSUE_X → S_ISSUE_Y → S_NEXT_HALF → S_NEXT_CELL → S_WAIT_DONE | Sets up each visible triangle and issues its 2 slope divides. A separate **collector** writes the entry and grows its group box when the dzdy result returns |
 | Line renderer | `line_renderer.vhd` | S_INIT → S_IDLE → S_GROUP_CHK → S_TRI_RD → S_TRI_CHK (1 clock per skipped triangle) → (S_VERT_RD ↔ S_VERT_WAIT) ×3 → S_SPAN → S_PIX (1 clock per pixel; the depth test/write is a second pipeline stage) → back to S_TRI_RD / S_GROUP_CHK / S_IDLE | Per line: skip groups, skip triangles, fetch corners, scan the span until it leaves the triangle. A new `line_start` while busy abandons the line and sets `missed` |
 | Control | `render_ctrl.vhd` | S_EMPTY → S_BUILD → S_WAIT_VB → S_SETUP → S_LINE0 → S_WAIT_VB … | Build on request; every vertical blank run frame_setup, then start line 0; advance the angle every `FRAMES_PER_STEP` frames |
+| Square root | `sqrt_pipe.vhd` | S_IDLE → S_RUN (20 clocks, one root bit each) → S_IDLE | One square root at a time (only during a build) |
 
 The compositor has no FSM: two counters (x, y) and a per-pixel choice.
 

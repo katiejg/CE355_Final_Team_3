@@ -45,10 +45,9 @@ package render_pkg is
     constant DIV_NUMER_W : natural := 40;
     constant DIV_DENOM_W : natural := 32;
     constant DIV_TAG_W   : natural := 52;              -- widest user: tri_setup
-    constant DIV_LATENCY : natural := 20;              -- lpm_divide pipeline stages
+    constant DIV_LATENCY : natural := DIV_NUMER_W + 2; -- 42: div_pipe (1 bit per stage)
     constant SQRT_IN_W   : natural := 40;
     constant SQRT_OUT_W  : natural := 20;
-    constant SQRT_LATENCY: natural := 10;              -- altsqrt pipeline stages
     constant COORD_W     : natural := 12;              -- screen x / y, signed
     constant DEPTH_W     : natural := 27;              -- z, Q16.16, signed
     constant SLOPE_W     : natural := 32;              -- dzdx / dzdy, Q16.16
