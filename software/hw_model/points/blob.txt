@@ -1,0 +1,9 @@
+# Katie's 7-point blob from gp3d.c, in screen px (x y), one point per line.
+# Up to 32 points; the outline closes back to the first point.
+170 240
+230 105
+350 75
+470 165
+455 315
+320 390
+200 345

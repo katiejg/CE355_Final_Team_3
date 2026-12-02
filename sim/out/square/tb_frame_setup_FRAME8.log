@@ -1,0 +1,133 @@
+# ../vhdl
+# ../vhdl/render3d
+# Model Technology ModelSim SE-64 vcom 2020.1 Compiler 2020.01 Jan 28 2020
+# Start time: 17:12:52 on Dec 01,2026
+# vcom -2008 -work work ../vhdl/pixel_pkg.vhd ../vhdl/bram.vhd ../vhdl/render3d/render_pkg.vhd ../vhdl/render3d/fixed_pkg.vhd ../vhdl/render3d/sin_table_pkg.vhd ../vhdl/render3d/div_pipe.vhd ../vhdl/render3d/sqrt_pipe.vhd ../vhdl/render3d/sin_rom.vhd ../vhdl/render3d/stroke.vhd ../vhdl/render3d/inflate_mask.vhd ../vhdl/render3d/inflate_height.vhd ../vhdl/render3d/normals_gen.vhd ../vhdl/render3d/shape_builder.vhd ../vhdl/render3d/transform.vhd ../vhdl/render3d/tri_setup.vhd ../vhdl/render3d/frame_setup.vhd ../vhdl/render3d/line_renderer.vhd ../vhdl/render3d/compositor.vhd ../vhdl/render3d/render_ctrl.vhd ../vhdl/render3d/render3d.vhd ../vhdl/video_store.vhd ../vhdl/cursor_control.vhd ../vhdl/point_list.vhd ../vhdl/image_processor.vhd ../vhdl/render3d/tb/tb_util.vhd ../vhdl/render3d/tb/tb_shape_builder.vhd ../vhdl/render3d/tb/tb_frame_setup.vhd ../vhdl/render3d/tb/tb_render3d.vhd ../vhdl/render3d/tb/tb_image_processor.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling package pixel_pkg
+# -- Compiling package body pixel_pkg
+# -- Loading package pixel_pkg
+# -- Compiling entity bram
+# -- Compiling architecture behavior of bram
+# -- Compiling package render_pkg
+# -- Compiling package body render_pkg
+# -- Loading package render_pkg
+# -- Compiling package fixed_pkg
+# -- Compiling package body fixed_pkg
+# -- Loading package fixed_pkg
+# -- Compiling package sin_table_pkg
+# -- Loading package render_pkg
+# -- Compiling entity div_pipe
+# -- Compiling architecture rtl of div_pipe
+# -- Compiling entity sqrt_pipe
+# -- Compiling architecture rtl of sqrt_pipe
+# -- Loading package fixed_pkg
+# -- Loading package sin_table_pkg
+# -- Compiling entity sin_rom
+# -- Compiling architecture rtl of sin_rom
+# -- Compiling entity stroke
+# -- Compiling architecture rtl of stroke
+# -- Compiling entity inflate_mask
+# -- Compiling architecture rtl of inflate_mask
+# -- Compiling entity inflate_height
+# -- Compiling architecture rtl of inflate_height
+# -- Compiling entity normals_gen
+# -- Compiling architecture rtl of normals_gen
+# -- Compiling entity shape_builder
+# -- Compiling architecture rtl of shape_builder
+# -- Loading entity stroke
+# -- Loading entity inflate_mask
+# -- Loading entity inflate_height
+# -- Loading entity normals_gen
+# -- Loading entity sqrt_pipe
+# -- Loading entity bram
+# -- Compiling entity transform
+# -- Compiling architecture rtl of transform
+# -- Compiling entity tri_setup
+# -- Compiling architecture rtl of tri_setup
+# -- Compiling entity frame_setup
+# -- Compiling architecture rtl of frame_setup
+# -- Loading entity sin_rom
+# -- Loading entity transform
+# -- Loading entity tri_setup
+# -- Compiling entity line_renderer
+# -- Compiling architecture rtl of line_renderer
+# -- Loading package pixel_pkg
+# -- Compiling entity compositor
+# -- Compiling architecture rtl of compositor
+# -- Compiling entity render_ctrl
+# -- Compiling architecture rtl of render_ctrl
+# -- Compiling entity render3d
+# -- Compiling architecture rtl of render3d
+# -- Loading entity render_ctrl
+# -- Loading entity shape_builder
+# -- Loading entity frame_setup
+# -- Loading entity div_pipe
+# -- Loading entity line_renderer
+# -- Loading entity compositor
+# -- Compiling entity video_store
+# -- Compiling architecture rtl of video_store
+# -- Compiling entity cursor_control
+# -- Compiling architecture rtl of cursor_control
+# -- Compiling entity point_list
+# -- Compiling architecture rtl of point_list
+# -- Compiling entity image_processor
+# -- Compiling architecture structural of image_processor
+# -- Compiling package tb_util
+# -- Compiling package body tb_util
+# -- Loading package tb_util
+# -- Loading package tb_util
+# -- Compiling entity tb_shape_builder
+# -- Compiling architecture sim of tb_shape_builder
+# -- Loading package ENV
+# -- Compiling entity tb_frame_setup
+# -- Compiling architecture sim of tb_frame_setup
+# -- Compiling entity tb_render3d
+# -- Compiling architecture sim of tb_render3d
+# -- Loading entity render3d
+# -- Compiling entity tb_image_processor
+# -- Compiling architecture sim of tb_image_processor
+# -- Loading entity image_processor
+# End time: 17:12:53 on Dec 01,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim work.tb_frame_setup -gOUT_DIR=out/square/ -gDATA=../vhdl/render3d/tb_data/square/ -gFRAME=8 
+# Start time: 17:12:53 on Dec 01,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.1 Jan 28 2020 Linux 4.18.0-553.182.1.el8_10.x86_64
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.render_pkg(body)
+# Loading work.tb_util(body)
+# Loading work.fixed_pkg(body)
+# Loading std.env(body)
+# Loading work.tb_frame_setup(sim)#1
+# Loading work.sin_table_pkg
+# Loading work.frame_setup(rtl)#1
+# Loading work.tri_setup(rtl)#1
+# Loading work.bram(behavior)#1
+# Loading work.bram(behavior)#2
+# 1
+# ** Note: frame setup took 41443 clocks (vblank budget 144000)
+#    Time: 414505 ns  Iteration: 0  Instance: /tb_frame_setup
+# ** Note: tb_frame_setup: done (frame 8), results in out/square/
+#    Time: 443596 ns  Iteration: 0  Instance: /tb_frame_setup
+# Break in Process line__81 at ../vhdl/render3d/tb/tb_frame_setup.vhd line 161
+# End time: 17:12:55 on Dec 01,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0

@@ -12,7 +12,7 @@ AXIS  ?= y
 
 all: $(TARGET)
 
-$(TARGET): main.c
+$(TARGET): main-3d.c
 	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
 
 run: $(TARGET)

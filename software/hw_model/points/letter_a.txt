@@ -1,0 +1,23 @@
+# Letter A, 300 px wide x 320 px tall, centred at (320, 240). 14 points.
+# One outline can't enclose a hole, so the path runs round the outside,
+# goes up a zero-width slit in the crossbar at x = 320, round the triangular
+# hole, and back down the slit. The inside test counts crossings, so the two
+# coincident slit edges cancel out and the hole stays open.
+# outside: apex, right leg, crossbar (right half)
+290 80
+350 80
+470 400
+400 400
+375 320
+320 320
+# slit up into the hole, round it, back down
+320 260
+355 260
+320 165
+285 260
+320 260
+320 320
+# crossbar (left half), left leg
+265 320
+240 400
+170 400

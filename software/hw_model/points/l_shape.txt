@@ -1,0 +1,8 @@
+# An L shape: concave (it has an inward corner), to check that inflate and
+# the inside test handle outlines that aren't convex.
+200 100
+300 100
+300 280
+440 280
+440 380
+200 380
