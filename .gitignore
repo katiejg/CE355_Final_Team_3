@@ -13,7 +13,6 @@
 /syn/dni/
 /syn/qdb/
 /syn/.qsys_edit
-/syn/output_files
 /syn/tmp-clearbox
 
 # software model build outputs (regenerate with `make run` in /software/)

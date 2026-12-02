@@ -1,0 +1,19 @@
+Fitter Status : Failed - Tue Dec  1 18:56:45 2026
+Quartus Prime Version : 26.1.1 Build 130 08/06/2026 SC Pro Edition
+Revision Name : draw_system
+Top-level Entity Name : draw_system
+Family : Agilex 5
+Device : A5ED013BB32AE4SCS
+Timing Models : Final
+Power Models : Final
+Device Status : Final
+Total dedicated logic registers : 217189
+Total pins : 61 / 414 ( 15 % )
+Total block memory bits : 6,683,596 / 7,331,840 ( 91 % )
+Total RAM Blocks : 331 / 358 ( 92 % )
+Total DSP Blocks : 90 / 376 ( 24 % )
+Total GTS Transceiver Channels : 0 / 4 ( 0 % )
+Total HSSI Ethernet Channels : 0 / 1 ( 0 % )
+Total HSSI PCIEs : 0 / 1 ( 0 % )
+Total HSSI HPS : 0 / 1 ( 0 % )
+Total PLLs : 1 / 11 ( 9 % )
