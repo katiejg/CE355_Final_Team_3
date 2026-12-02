@@ -3,42 +3,42 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Setup 'u_video_pll|video_pll_outclk1'
-Slack : 0.026
-TNS   : 0.000
+Slack : -0.814
+TNS   : -30.657
 Corner: Slow fix4 0C Model
 
 Type  : Setup 'u_video_pll|video_pll_refclk'
-Slack : 17.012
-TNS   : 0.000
-Corner: Slow fix4 0C Model
-
-Type  : Setup 'cam_clk'
-Slack : 30.211
+Slack : 17.530
 TNS   : 0.000
 Corner: Slow fix4a 0C Model
 
+Type  : Setup 'cam_clk'
+Slack : 29.994
+TNS   : 0.000
+Corner: Slow fix4 0C Model
+
 Type  : Hold 'cam_clk'
-Slack : 0.003
+Slack : 0.000
 TNS   : 0.000
 Corner: Slow fix4 0C Model
 
 Type  : Hold 'u_video_pll|video_pll_outclk1'
-Slack : 0.007
+Slack : 0.006
 TNS   : 0.000
 Corner: Fast fix4 0C Model
 
 Type  : Hold 'u_video_pll|video_pll_refclk'
-Slack : 0.088
+Slack : 0.107
 TNS   : 0.000
 Corner: Fast fix4 0C Model
 
 Type  : Recovery 'u_video_pll|video_pll_outclk1'
-Slack : 7.046
+Slack : 7.045
 TNS   : 0.000
 Corner: Slow fix4a 0C Model
 
 Type  : Removal 'u_video_pll|video_pll_outclk1'
-Slack : 0.030
+Slack : 0.037
 TNS   : 0.000
 Corner: Fast fix4 0C Model
 
@@ -58,7 +58,7 @@ TNS   : 0.000
 Corner: Slow fix4a 0C Model
 
 Type  : Minimum Pulse Width 'cam_clk'
-Slack : 17.940
+Slack : 17.995
 TNS   : 0.000
 Corner: Slow fix4 100C Model
 
@@ -68,18 +68,18 @@ TNS   : 0.000
 Corner: Slow fix4 0C Model
 
 Type  : Slow fix4 100C Model Max Skew 'set_max_skew'
-Slack : 8.991
+Slack : 9.010
 
 Type  : Slow fix4 0C Model Max Skew 'set_max_skew'
-Slack : 8.831
+Slack : 8.838
 
 Type  : Slow fix4a 0C Model Max Skew 'set_max_skew'
-Slack : 8.831
+Slack : 8.838
 
 Type  : Fast fix4 0C Model Max Skew 'set_max_skew'
-Slack : 9.337
+Slack : 9.361
 
 Type  : Net Delay 'set_net_delay'
-Slack : 9.153
+Slack : 9.125
 
 ------------------------------------------------------------

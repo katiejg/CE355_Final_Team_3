@@ -1,5 +1,5 @@
 Flow report for draw_system
-Tue Dec  1 20:35:24 2026
+Wed Dec  2 12:35:58 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -19,7 +19,7 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 +------------------------------------------------------------------------------+
 ; Flow Summary                                                                 ;
 +---------------------------------+--------------------------------------------+
-; Flow Status                     ; Successful - Tue Dec  1 20:35:24 2026      ;
+; Flow Status                     ; Successful - Wed Dec  2 12:35:58 2026      ;
 ; Quartus Prime Version           ; 26.1.1 Build 130 08/06/2026 SC Pro Edition ;
 ; Revision Name                   ; draw_system                                ;
 ; Top-level Entity Name           ; draw_system                                ;
@@ -28,8 +28,8 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 ; Timing Models                   ; Final                                      ;
 ; Power Models                    ; Final                                      ;
 ; Device Status                   ; Final                                      ;
-; Logic utilization (in ALMs)     ; 25,080 / 46,800 ( 54 % )                   ;
-; Total dedicated logic registers ; 32921                                      ;
+; Logic utilization (in ALMs)     ; 24,785 / 46,800 ( 53 % )                   ;
+; Total dedicated logic registers ; 31833                                      ;
 ; Total pins                      ; 61 / 414 ( 15 % )                          ;
 ; Total block memory bits         ; 6,869,548 / 7,331,840 ( 94 % )             ;
 ; Total RAM Blocks                ; 347 / 358 ( 97 % )                         ;
@@ -47,7 +47,7 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/01/2026 20:19:25 ;
+; Start date & time ; 12/02/2026 12:19:34 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; draw_system         ;
 +-------------------+---------------------+
@@ -58,7 +58,7 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 +----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
 ; Assignment Name            ; Value                                                                                                ; Default Value ; Entity Name ; Section Id ;
 +----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
-; COMPILER_SIGNATURE_ID      ; 130392951061833.179617796517200                                                                      ; --            ; --          ; --         ;
+; COMPILER_SIGNATURE_ID      ; 130392951061833.179623557503320                                                                      ; --            ; --          ; --         ;
 ; MAX_CORE_JUNCTION_TEMP     ; 100                                                                                                  ; --            ; --          ; --         ;
 ; MIN_CORE_JUNCTION_TEMP     ; 0                                                                                                    ; --            ; --          ; --         ;
 ; MISC_FILE                  ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/VIDEO_PLL/VIDEO_PLL.cmp      ; --            ; --          ; --         ;
@@ -76,11 +76,11 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 +-----------------+--------------+---------------------+
 ; Module Name     ; Elapsed Time ; Peak Virtual Memory ;
 +-----------------+--------------+---------------------+
-; Synthesis       ; 00:01:58     ; 1440 MB             ;
-; Fitter          ; 00:12:43     ; 5967 MB             ;
-; Timing Analyzer ; 00:00:37     ; 1864 MB             ;
-; Assembler       ; 00:00:28     ; 2995 MB             ;
-; Total           ; 00:15:46     ; --                  ;
+; Synthesis       ; 00:01:36     ; 1460 MB             ;
+; Fitter          ; 00:13:49     ; 5969 MB             ;
+; Timing Analyzer ; 00:00:25     ; 1849 MB             ;
+; Assembler       ; 00:00:25     ; 2991 MB             ;
+; Total           ; 00:16:15     ; --                  ;
 +-----------------+--------------+---------------------+
 
 

@@ -1,5 +1,5 @@
 Fitter Route Stage Report for draw_system
-Tue Dec  1 20:32:01 2026
+Wed Dec  2 12:33:23 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -46,16 +46,16 @@ on the Quartus Prime software download page.
 +-----------------------+----------------------+--------+
 ; Net                   ; Number of Wires Used ; Fanout ;
 +-----------------------+----------------------+--------+
-; mipi_pixel_d[1]~input ; 3346                 ; 2051   ;
-; mipi_pixel_d[2]~input ; 3340                 ; 2051   ;
-; mipi_pixel_d[0]~input ; 3283                 ; 2051   ;
-; mipi_pixel_d[3]~input ; 3191                 ; 2051   ;
-; mipi_pixel_d[9]~input ; 3159                 ; 2053   ;
-; mipi_pixel_d[6]~input ; 3109                 ; 2053   ;
-; mipi_pixel_d[5]~input ; 3062                 ; 2053   ;
-; mipi_pixel_d[8]~input ; 3057                 ; 2053   ;
-; mipi_pixel_d[7]~input ; 3025                 ; 2053   ;
-; mipi_pixel_d[4]~input ; 2945                 ; 2053   ;
+; mipi_pixel_d[7]~input ; 3294                 ; 2053   ;
+; mipi_pixel_d[0]~input ; 3266                 ; 2051   ;
+; mipi_pixel_d[3]~input ; 3186                 ; 2051   ;
+; mipi_pixel_d[6]~input ; 3166                 ; 2053   ;
+; mipi_pixel_d[1]~input ; 3150                 ; 2051   ;
+; mipi_pixel_d[2]~input ; 3132                 ; 2051   ;
+; mipi_pixel_d[5]~input ; 3081                 ; 2053   ;
+; mipi_pixel_d[4]~input ; 3058                 ; 2053   ;
+; mipi_pixel_d[9]~input ; 2949                 ; 2053   ;
+; mipi_pixel_d[8]~input ; 2758                 ; 2053   ;
 +-----------------------+----------------------+--------+
 
 
@@ -64,11 +64,13 @@ on the Quartus Prime software download page.
 +-----------------+----------+---------------------+--------------------+----------------+-----------------------------------+-------------------------------------+
 ; Name            ; Pin Type ; Input Delay Chain 0 ; Output Delay Chain ; OE Delay Chain ; IO_12_LANE Input Data Delay Chain ; IO_12_LANE Input Strobe Delay Chain ;
 +-----------------+----------+---------------------+--------------------+----------------+-----------------------------------+-------------------------------------+
+; hdmi_tx_clk     ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
+; hdmi_tx_hs      ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
+; hdmi_tx_vs      ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
+; hdmi_tx_de      ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; led_missed      ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; mipi_refclk     ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; mipi_reset_n    ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
-; hdmi_i2c_scl    ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
-; hdmi_tx_clk     ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; hdmi_tx_d[0]    ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; hdmi_tx_d[1]    ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; hdmi_tx_d[2]    ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
@@ -93,9 +95,7 @@ on the Quartus Prime software download page.
 ; hdmi_tx_d[21]   ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; hdmi_tx_d[22]   ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; hdmi_tx_d[23]   ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
-; hdmi_tx_hs      ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
-; hdmi_tx_vs      ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
-; hdmi_tx_de      ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
+; hdmi_i2c_scl    ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; mipi_cs_n       ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; camera_pwdn_n   ; Output   ; --                  ; 0                  ; --             ; --                                ; --                                  ;
 ; hdmi_i2c_sda    ; Bidir    ; --                  ; 0                  ; 0              ; --                                ; --                                  ;
@@ -133,15 +133,15 @@ on the Quartus Prime software download page.
 +--------------------------------------+----------------------------+
 ; Routing Resource Type                ; Usage                      ;
 +--------------------------------------+----------------------------+
-; Block Input Mux Wrapbacks            ; 206 / 43,616 ( < 1 % )     ;
-; Block Input Muxes                    ; 165,905 / 500,456 ( 33 % ) ;
-; Block interconnects                  ; 140,227 / 526,400 ( 27 % ) ;
-; C1 interconnects                     ; 86,780 / 234,240 ( 37 % )  ;
-; C4 interconnects                     ; 41,886 / 229,360 ( 18 % )  ;
-; C8 interconnects                     ; 1,710 / 22,936 ( 7 % )     ;
+; Block Input Mux Wrapbacks            ; 201 / 43,616 ( < 1 % )     ;
+; Block Input Muxes                    ; 164,288 / 500,456 ( 33 % ) ;
+; Block interconnects                  ; 138,690 / 526,400 ( 26 % ) ;
+; C1 interconnects                     ; 85,204 / 234,240 ( 36 % )  ;
+; C4 interconnects                     ; 41,314 / 229,360 ( 18 % )  ;
+; C8 interconnects                     ; 1,845 / 22,936 ( 8 % )     ;
 ; DCM_muxes                            ; 3 / 216 ( 1 % )            ;
 ; DELAY_CHAINs                         ; 0 / 1,262 ( 0 % )          ;
-; Direct links                         ; 9,400 / 526,400 ( 2 % )    ;
+; Direct links                         ; 8,918 / 526,400 ( 2 % )    ;
 ; HIO Buffers                          ; 16 / 10,528 ( < 1 % )      ;
 ; IO75XDDRFMXCKTREE_CLKDRV_BIG_VCO_REs ; 0 / 8 ( 0 % )              ;
 ; IO75XDDRFMXCKTREE_CLKDRV_GM0_REs     ; 0 / 8 ( 0 % )              ;
@@ -154,16 +154,16 @@ on the Quartus Prime software download page.
 ; IOFBRADAPT_P2C_BUF_INPUTs            ; 0 / 142 ( 0 % )            ;
 ; IOFBRADAPT_P2C_BUF_OUTPUTs           ; 0 / 142 ( 0 % )            ;
 ; Programmable Invert Buffers          ; 0 / 208 ( 0 % )            ;
-; Programmable Invert Inputs           ; 4,339 / 57,078 ( 8 % )     ;
-; Programmable Inverts                 ; 4,339 / 57,078 ( 8 % )     ;
-; R0 interconnects                     ; 106,153 / 401,380 ( 26 % ) ;
-; R1 interconnects                     ; 67,166 / 229,360 ( 29 % )  ;
-; R12 interconnects                    ; 2,665 / 34,404 ( 8 % )     ;
-; R2 interconnects                     ; 30,781 / 115,620 ( 27 % )  ;
-; R4 interconnects                     ; 20,487 / 117,500 ( 17 % )  ;
-; R6 interconnects                     ; 21,913 / 118,440 ( 19 % )  ;
+; Programmable Invert Inputs           ; 4,176 / 57,078 ( 7 % )     ;
+; Programmable Inverts                 ; 4,176 / 57,078 ( 7 % )     ;
+; R0 interconnects                     ; 103,126 / 401,380 ( 26 % ) ;
+; R1 interconnects                     ; 65,940 / 229,360 ( 29 % )  ;
+; R12 interconnects                    ; 2,340 / 34,404 ( 7 % )     ;
+; R2 interconnects                     ; 29,359 / 115,620 ( 25 % )  ;
+; R4 interconnects                     ; 19,057 / 117,500 ( 16 % )  ;
+; R6 interconnects                     ; 19,631 / 118,440 ( 17 % )  ;
 ; Redundancy Muxes                     ; 57 / 20,728 ( < 1 % )      ;
-; Row Clock Tap-Offs                   ; 4,283 / 34,404 ( 12 % )    ;
+; Row Clock Tap-Offs                   ; 4,119 / 34,404 ( 12 % )    ;
 ; Switchbox_clock_muxes                ; 18 / 1,920 ( < 1 % )       ;
 ; VIO Buffers                          ; 8 / 8,320 ( < 1 % )        ;
 ; Vertical_seam_tap_muxes              ; 17 / 576 ( 3 % )           ;
@@ -177,8 +177,8 @@ Info (20030): Parallel compilation is enabled and will use 16 of the 16 processo
 Info: *******************************************************************
 Info: Running Quartus Prime Fitter
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Tue Dec  1 20:21:23 2026
-    Info: System process ID: 27044
+    Info: Processing started: Wed Dec  2 12:21:12 2026
+    Info: System process ID: 3260
 Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 Info: qfit2_default_script.tcl version: #1
 Info: Project  = draw_system
@@ -186,20 +186,20 @@ Info: Revision = draw_system
 Info (22300): Design uses Placement Effort Multiplier = 0.8.
 Info (170193): Fitter routing operations beginning
 Info (170089): 5e+03 ns of routing delay (approximately 3.2% of available device routing delay) has been added to meet hold timing. For more information, refer to the Estimated Delay Added for Hold Timing section in the Fitter report.
-Info (20215): Router estimated peak short interconnect demand : 73% of down directional wire in region X48_Y24 to X59_Y31
-    Info (20265): Estimated peak short right directional wire demand : 38% in region X60_Y8 to X71_Y15
-    Info (20265): Estimated peak short left directional wire demand : 38% in region X72_Y8 to X83_Y15
-    Info (20265): Estimated peak short up directional wire demand : 67% in region X72_Y16 to X83_Y23
-    Info (20265): Estimated peak short down directional wire demand : 73% in region X48_Y24 to X59_Y31
-Info (20215): Router estimated peak long high speed interconnect demand : 100% of up directional wire in region X12_Y16 to X23_Y23
-    Info (20265): Estimated peak long high speed right directional wire demand : 99% in region X12_Y16 to X23_Y23
-    Info (20265): Estimated peak long high speed left directional wire demand : 95% in region X84_Y16 to X95_Y23
-    Info (20265): Estimated peak long high speed up directional wire demand : 100% in region X12_Y16 to X23_Y23
-    Info (20265): Estimated peak long high speed down directional wire demand : 92% in region X96_Y48 to X107_Y54
+Info (20215): Router estimated peak short interconnect demand : 71% of down directional wire in region X72_Y24 to X83_Y31
+    Info (20265): Estimated peak short right directional wire demand : 37% in region X48_Y8 to X59_Y15
+    Info (20265): Estimated peak short left directional wire demand : 26% in region X48_Y8 to X59_Y15
+    Info (20265): Estimated peak short up directional wire demand : 63% in region X72_Y8 to X83_Y15
+    Info (20265): Estimated peak short down directional wire demand : 71% in region X72_Y24 to X83_Y31
+Info (20215): Router estimated peak long high speed interconnect demand : 100% of down directional wire in region X84_Y24 to X95_Y31
+    Info (20265): Estimated peak long high speed right directional wire demand : 93% in region X60_Y0 to X71_Y7
+    Info (20265): Estimated peak long high speed left directional wire demand : 95% in region X72_Y32 to X83_Y39
+    Info (20265): Estimated peak long high speed up directional wire demand : 84% in region X108_Y0 to X119_Y7
+    Info (20265): Estimated peak long high speed down directional wire demand : 100% in region X84_Y24 to X95_Y31
     Info (20315): Note that the router may use short wires to implement long connections at higher delay
 Info (170239): Router is attempting to preserve 0.01 percent of routes from an earlier compilation, a user specified Routing Constraints File, or internal routing requirements.
-Info (11888): Total time spent on timing analysis during Routing is 17.75 seconds.
-Info (16607): Fitter routing operations ending: elapsed time is 00:03:23
+Info (11888): Total time spent on timing analysis during Routing is 16.40 seconds.
+Info (16607): Fitter routing operations ending: elapsed time is 00:05:44
 
 
 +------------------------------------------------------------+
@@ -207,119 +207,119 @@ Info (16607): Fitter routing operations ending: elapsed time is 00:03:23
 +-----------------+----------------------+-------------------+
 ; Source Clock(s) ; Destination Clock(s) ; Delay Added in ns ;
 +-----------------+----------------------+-------------------+
-; I/O             ; cam_clk              ; 5046.8            ;
-; cam_clk,I/O     ; cam_clk              ; 366.1             ;
+; I/O             ; cam_clk              ; 5080.0            ;
+; cam_clk,I/O     ; cam_clk              ; 361.8             ;
 +-----------------+----------------------+-------------------+
 Note: For more information on problematic transfers, consider running the Fitter again with the Optimize hold timing option (Settings Menu) turned off.
 This will disable optimization of problematic paths and expose them for further analysis using the Timing Analyzer.
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------+
-; Estimated Delay Added for Hold Timing Details                                                                                                 ;
-+-------------------------------------------------------------+-------------------------------------------------------------+-------------------+
-; Source Register                                             ; Destination Register                                        ; Delay Added in ns ;
-+-------------------------------------------------------------+-------------------------------------------------------------+-------------------+
-; mipi_pixel_d[0]                                             ; u_d8m|prev_line~7640                                        ; 0.453             ;
-; mipi_pixel_d[6]                                             ; u_d8m|rgb_r[4]                                              ; 0.392             ;
-; u_image_processor|u_render3d|u_frame|u_tris|grp[59].ymax[4] ; u_image_processor|u_render3d|u_frame|u_tris|grp[59].ymax[4] ; 0.361             ;
-; u_image_processor|u_render3d|u_frame|u_tris|grp[59].ymax[2] ; u_image_processor|u_render3d|u_frame|u_tris|grp[59].ymax[2] ; 0.349             ;
-; u_image_processor|u_render3d|u_frame|u_tris|grp[59].ymax[0] ; u_image_processor|u_render3d|u_frame|u_tris|grp[59].ymax[0] ; 0.341             ;
-; mipi_pixel_d[9]                                             ; u_d8m|rgb_g[7]                                              ; 0.295             ;
-; u_image_processor|u_render3d|u_lines|c[0].sx[7]             ; u_image_processor|u_render3d|u_lines|c[0].sx[7]             ; 0.270             ;
-; u_image_processor|u_render3d|u_lines|c[1].sx[4]             ; u_image_processor|u_render3d|u_lines|c[1].sx[4]             ; 0.268             ;
-; u_image_processor|u_render3d|u_lines|c[1].sx[7]             ; u_image_processor|u_render3d|u_lines|c[1].sx[7]             ; 0.267             ;
-; u_image_processor|u_render3d|u_lines|c[0].sx[10]            ; u_image_processor|u_render3d|u_lines|c[0].sx[10]            ; 0.261             ;
-; u_image_processor|u_render3d|u_lines|c[0].sx[9]             ; u_image_processor|u_render3d|u_lines|c[0].sx[9]             ; 0.260             ;
-; u_d8m|prev_line~2660                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2650                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2990                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~8110                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2640                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2670                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2970                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~7780                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~7770                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3870                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1610                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3260                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2960                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~7790                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~4250                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~8090                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2910                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~5470                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~40                                          ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~5480                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3350                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~8100                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~5140                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2690                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2890                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3460                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~350                                         ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2420                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~4290                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~6490                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1310                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~8030                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~20                                          ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~30                                          ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~7690                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1390                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1370                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~8080                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~7760                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~8000                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~6410                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~7700                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1380                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3940                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2580                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2570                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~9090                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~330                                         ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2980                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~9690                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2590                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1220                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3910                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1140                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~900                                         ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3270                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~6430                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~5520                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2400                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3930                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~4270                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2330                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2410                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2360                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~5450                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3860                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3700                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~6500                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3510                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~9750                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2710                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~7680                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1820                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2010                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~9100                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~9300                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~3970                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~10100                                       ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2430                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~5150                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~8970                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~0                                           ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~9710                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~2880                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~10                                          ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~1300                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~4380                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~4190                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-; u_d8m|prev_line~9310                                        ; u_d8m|up[0]                                                 ; 0.259             ;
-+-------------------------------------------------------------+-------------------------------------------------------------+-------------------+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Estimated Delay Added for Hold Timing Details                                                                                 ;
++-----------------------------------------------------+-----------------------------------------------------+-------------------+
+; Source Register                                     ; Destination Register                                ; Delay Added in ns ;
++-----------------------------------------------------+-----------------------------------------------------+-------------------+
+; mipi_pixel_d[6]                                     ; u_d8m|prev_line~9006                                ; 0.715             ;
+; u_video_pll|video_pll|tennm_ph2_iopll~pll_ctrl_reg  ; reset_sync[0]                                       ; 0.600             ;
+; mipi_pixel_d[0]                                     ; u_d8m|prev_line~1150                                ; 0.560             ;
+; mipi_pixel_d[4]                                     ; u_d8m|prev_line~1994                                ; 0.393             ;
+; u_image_processor|u_render3d|u_shape|u_normals|j[4] ; u_image_processor|u_render3d|u_shape|u_normals|j[4] ; 0.325             ;
+; u_d8m|prev_line~6029                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~389                                 ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5509                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20159                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~3309                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20109                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20059                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~14979                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20039                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~69                                  ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~3809                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20099                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~9989                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5269                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~14939                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5189                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~9719                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~9979                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~3819                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20079                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20139                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20119                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~7319                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~8759                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~14999                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6189                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~12369                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5869                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~4599                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6039                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~8939                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~9319                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~15039                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~9969                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~1209                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~1379                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6979                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5139                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~1229                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~15019                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~14929                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20019                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~20029                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~99                                  ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~7179                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~3829                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~19339                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~899                                 ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~8279                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~14919                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~1279                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5239                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5399                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~7199                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~279                                 ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~8819                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~7829                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5409                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~8599                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~909                                 ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~749                                 ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5129                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6379                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~2109                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6469                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~10309                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~11049                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~3669                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~19929                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~18009                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6009                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~18649                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~2019                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~1069                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5749                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~889                                 ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~729                                 ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6519                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~8499                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~18809                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~19969                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~1349                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~1259                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~3839                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~5449                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6349                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~2439                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~14539                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~829                                 ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~6169                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~10159                               ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~1939                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~8119                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~8669                                ; u_d8m|up[9]                                         ; 0.324             ;
+; u_d8m|prev_line~2499                                ; u_d8m|up[9]                                         ; 0.324             ;
++-----------------------------------------------------+-----------------------------------------------------+-------------------+
 Note: This table only shows the top 100 path(s) that have the largest delay added for hold.
 
 
@@ -334,199 +334,199 @@ This report is unavailable in plain text report export.
 +-----------------+-----------+-----------------------------------+-------------+
 ; Wire            ; Direction ; Grid [(Xmin, Ymin), (Xmax, Ymax)] ; Peak Demand ;
 +-----------------+-----------+-----------------------------------+-------------+
-; short           ; right     ; [(60, 8), (71, 15)]               ; 38.542 %    ;
-; short           ; left      ; [(72, 8), (83, 15)]               ; 38.661 %    ;
-; short           ; up        ; [(72, 16), (83, 23)]              ; 67.639 %    ;
-; short           ; down      ; [(48, 24), (59, 31)]              ; 73.333 %    ;
-; long high speed ; right     ; [(12, 16), (23, 23)]              ; 99.653 %    ;
-; long high speed ; left      ; [(84, 16), (95, 23)]              ; 95.177 %    ;
-; long high speed ; up        ; [(12, 16), (23, 23)]              ; 100.000 %   ;
-; long high speed ; down      ; [(96, 48), (107, 54)]             ; 92.553 %    ;
+; short           ; right     ; [(48, 8), (59, 15)]               ; 37.500 %    ;
+; short           ; left      ; [(48, 8), (59, 15)]               ; 26.518 %    ;
+; short           ; up        ; [(72, 8), (83, 15)]               ; 63.194 %    ;
+; short           ; down      ; [(72, 24), (83, 31)]              ; 71.528 %    ;
+; long high speed ; right     ; [(60, 0), (71, 7)]                ; 93.333 %    ;
+; long high speed ; left      ; [(72, 32), (83, 39)]              ; 95.833 %    ;
+; long high speed ; up        ; [(108, 0), (119, 7)]              ; 84.444 %    ;
+; long high speed ; down      ; [(84, 24), (95, 31)]              ; 100.000 %   ;
 +-----------------+-----------+-----------------------------------+-------------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Peak Wire Demand Details                                                                                                                                                             ;
-+-----------------+-----------+-----------------------------------+-------------+------------------------------------------------------------------------------------------------------+
-; Wire            ; Direction ; Grid [(Xmin, Ymin), (Xmax, Ymax)] ; Peak Demand ; Net Names                                                                                            ;
-+-----------------+-----------+-----------------------------------+-------------+------------------------------------------------------------------------------------------------------+
-; short           ; right     ; [(60, 8), (71, 15)]               ; 38.542 %    ;    High Routing Fan-Out                                                                              ;
-;     --          ;           ;                                   ;             ; mipi_pixel_vs~input                                                                                  ;
-;     --          ;           ;                                   ;             ; mipi_pixel_hs~input                                                                                  ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|col[8]~_Duplicate_11                                                                           ;
-;     --          ;           ;                                   ;             ; u_d8m|col[5]~_Duplicate                                                                              ;
-;     --          ;           ;                                   ;             ; u_d8m|col[6]                                                                                         ;
-;     --          ;           ;                                   ;             ; u_d8m|col[2]~_Duplicate_19                                                                           ;
-;     --          ;           ;                                   ;             ; u_d8m|col[7]~_Duplicate                                                                              ;
-; short           ; right     ; [(60, 8), (71, 15)]               ; 38.542 %    ;    Long Distance                                                                                     ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_hs~input                                                                                  ;
-;     --          ;           ;                                   ;             ; mipi_pixel_vs~input                                                                                  ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22611                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22607                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22601xsyn                                                                            ;
-;     --          ;           ;                                   ;             ; u_d8m|col[1]~_Duplicate_6                                                                            ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22613                                                                                ;
-; short           ; left      ; [(72, 8), (83, 15)]               ; 38.661 %    ;    High Routing Fan-Out                                                                              ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|col[9]~_Duplicate_10                                                                           ;
-;     --          ;           ;                                   ;             ; u_d8m|col[0]~_Duplicate_2                                                                            ;
-;     --          ;           ;                                   ;             ; u_d8m|col[5]~_Duplicate_4                                                                            ;
-; short           ; left      ; [(72, 8), (83, 15)]               ; 38.661 %    ;    Long Distance                                                                                     ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22615                                                                                ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1327~82xsyn                                                     ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1327~83xsyn                                                     ;
-; short           ; up        ; [(72, 16), (83, 23)]              ; 67.639 %    ;    High Routing Fan-Out                                                                              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]              ;
-;     --          ;           ;                                   ;             ; u_d8m|col[6]                                                                                         ;
-;     --          ;           ;                                   ;             ; u_d8m|col[2]~_Duplicate_19                                                                           ;
-;     --          ;           ;                                   ;             ; u_d8m|col[7]~_Duplicate                                                                              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[2]              ;
-;     --          ;           ;                                   ;             ; u_d8m|col[9]~_Duplicate_10                                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[0]              ;
-;     --          ;           ;                                   ;             ; u_d8m|col[7]~_Duplicate_14                                                                           ;
-;     --          ;           ;                                   ;             ; u_d8m|col[0]~_Duplicate_2                                                                            ;
-;     --          ;           ;                                   ;             ; u_d8m|col[5]~_Duplicate_4                                                                            ;
-; short           ; up        ; [(72, 16), (83, 23)]              ; 67.639 %    ;    Long Distance                                                                                     ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[0]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]              ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22601xsyn                                                                            ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[2]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3]              ;
-;     --          ;           ;                                   ;             ; u_d8m|col[1]~_Duplicate_6                                                                            ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22603                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|col[6]                                                                                         ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23705                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22609                                                                                ;
-; short           ; down      ; [(48, 24), (59, 31)]              ; 73.333 %    ;    High Routing Fan-Out                                                                              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[0]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[1]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[2]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[3]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[4]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[5]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[6]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[7]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[8]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[9]                                                           ;
-; short           ; down      ; [(48, 24), (59, 31)]              ; 73.333 %    ;    Long Distance                                                                                     ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_hs~input                                                                                  ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[8]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[2]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[2]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[0]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[0]                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[5]                                                           ;
-; long high speed ; right     ; [(12, 16), (23, 23)]              ; 99.653 %    ;    High Routing Fan-Out                                                                              ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23416xsyn                                                                            ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23187                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23442                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23420                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22635                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23290                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22789                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23485                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23417                                                                                ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~22771                                                                                ;
-; long high speed ; right     ; [(12, 16), (23, 23)]              ; 99.653 %    ;    Long Distance                                                                                     ;
-;     --          ;           ;                                   ;             ; u_d8m|prev_line~23416xsyn                                                                            ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2420~PORTBDATAOUT0 ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2422~PORTBDATAOUT0 ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2426~PORTBDATAOUT0 ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2367~PORTBDATAOUT0 ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2428~PORTBDATAOUT0 ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a44~PORTBDATAOUT0   ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a1521~PORTBDATAOUT0 ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a2301~PORTBDATAOUT0 ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ram_block2a1527~PORTBDATAOUT0 ;
-; long high speed ; left      ; [(84, 16), (95, 23)]              ; 95.177 %    ;    High Routing Fan-Out                                                                              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[2]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[5]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|half~RTM_67                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_160                                             ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80                                              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]                                                     ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|Select_27~0                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|state.s_prev_addr                                        ;
-; long high speed ; left      ; [(84, 16), (95, 23)]              ; 95.177 %    ;    Long Distance                                                                                     ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[5]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[2]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i127~1                                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_160                                             ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80                                              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|half~RTM_67                                           ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|add_1~46                                                         ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|add_1~26                                                         ;
-; long high speed ; up        ; [(12, 16), (23, 23)]              ; 100.000 %   ;    High Routing Fan-Out                                                                              ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[0]                                                       ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[1]                                                       ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[2]                                                       ;
-; long high speed ; up        ; [(12, 16), (23, 23)]              ; 100.000 %   ;    Long Distance                                                                                     ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                ;
-;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[5]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[0]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[1]              ;
-; long high speed ; down      ; [(96, 48), (107, 54)]             ; 92.553 %    ;    High Routing Fan-Out                                                                              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[9]~_Duplicate_20                                         ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[0]~_Duplicate_2                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[1]~_Duplicate_4                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[2]~_Duplicate_6                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[3]~_Duplicate_8                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[4]~_Duplicate_10                                         ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[5]~_Duplicate_12                                         ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[6]~_Duplicate_14                                         ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[7]~_Duplicate_16                                         ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[8]~_Duplicate_18                                         ;
-; long high speed ; down      ; [(96, 48), (107, 54)]             ; 92.553 %    ;    Long Distance                                                                                     ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[15]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[10]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[17]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[16]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[18]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[11]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[14]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[19]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[12]                                                          ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_data[13]                                                          ;
-+-----------------+-----------+-----------------------------------+-------------+------------------------------------------------------------------------------------------------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Peak Wire Demand Details                                                                                                                                                                  ;
++-----------------+-----------+-----------------------------------+-------------+-----------------------------------------------------------------------------------------------------------+
+; Wire            ; Direction ; Grid [(Xmin, Ymin), (Xmax, Ymax)] ; Peak Demand ; Net Names                                                                                                 ;
++-----------------+-----------+-----------------------------------+-------------+-----------------------------------------------------------------------------------------------------------+
+; short           ; right     ; [(48, 8), (59, 15)]               ; 37.500 %    ;    High Routing Fan-Out                                                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[3]                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[6]                                                                ;
+;     --          ;           ;                                   ;             ; mipi_pixel_vs~input                                                                                       ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                     ;
+; short           ; right     ; [(48, 8), (59, 15)]               ; 37.500 %    ;    Long Distance                                                                                          ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                     ;
+; short           ; left      ; [(48, 8), (59, 15)]               ; 26.518 %    ;    High Routing Fan-Out                                                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[0]                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[5]                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[7]                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[9]                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[1]~_Duplicate_3                                               ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[4]~_Duplicate_9                                               ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[5]~_Duplicate_11                                              ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[6]~_Duplicate_13                                              ;
+;     --          ;           ;                                   ;             ; u_d8m|col[5]~_Duplicate_6                                                                                 ;
+;     --          ;           ;                                   ;             ; u_d8m|col[0]~_Duplicate_1                                                                                 ;
+; short           ; left      ; [(48, 8), (59, 15)]               ; 26.518 %    ;    Long Distance                                                                                          ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[7]                                                                ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~23490                                                                                     ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[0]                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[5]                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_video_store|wr_addr[9]                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[1]~_Duplicate_3                                               ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[4]~_Duplicate_9                                               ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[5]~_Duplicate_11                                              ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|cam_cnt[6]~_Duplicate_13                                              ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~22622xsyn                                                                                 ;
+; short           ; up        ; [(72, 8), (83, 15)]               ; 63.194 %    ;    High Routing Fan-Out                                                                                   ;
+;     --          ;           ;                                   ;             ; mipi_pixel_hs~input                                                                                       ;
+;     --          ;           ;                                   ;             ; u_d8m|col[3]~_Duplicate_11                                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]                   ;
+;     --          ;           ;                                   ;             ; u_d8m|col[4]~_Duplicate_3                                                                                 ;
+;     --          ;           ;                                   ;             ; u_d8m|col[9]~_Duplicate_17                                                                                ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3]                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[5]                   ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~23712                                                                                     ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~22888                                                                                     ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~23455                                                                                     ;
+; short           ; up        ; [(72, 8), (83, 15)]               ; 63.194 %    ;    Long Distance                                                                                          ;
+;     --          ;           ;                                   ;             ; mipi_pixel_hs~input                                                                                       ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[5]                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3]                   ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~23435                                                                                     ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~23440                                                                                     ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~22644                                                                                     ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~22912                                                                                     ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~23495                                                                                     ;
+;     --          ;           ;                                   ;             ; u_d8m|prev_line~23455                                                                                     ;
+; short           ; down      ; [(72, 24), (83, 31)]              ; 71.528 %    ;    High Routing Fan-Out                                                                                   ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                     ;
+; short           ; down      ; [(72, 24), (83, 31)]              ; 71.528 %    ;    Long Distance                                                                                          ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                     ;
+; long high speed ; right     ; [(60, 0), (71, 7)]                ; 93.333 %    ;    High Routing Fan-Out                                                                                   ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                     ;
+; long high speed ; right     ; [(60, 0), (71, 7)]                ; 93.333 %    ;    Long Distance                                                                                          ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                     ;
+; long high speed ; left      ; [(72, 32), (83, 39)]              ; 95.833 %    ;    High Routing Fan-Out                                                                                   ;
+;     --          ;           ;                                   ;             ; mipi_pixel_vs~input                                                                                       ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                     ;
+; long high speed ; left      ; [(72, 32), (83, 39)]              ; 95.833 %    ;    Long Distance                                                                                          ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[1]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[8]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[7]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[6]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[5]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[4]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[2]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[3]~input                                                                                     ;
+;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                     ;
+; long high speed ; up        ; [(108, 0), (119, 7)]              ; 84.444 %    ;    High Routing Fan-Out                                                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|state.s_pix                                                          ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_wr_addr[0][0]~3                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_wr_addr[0][0]~6                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_wr_addr[0][0]~8                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_rd_addr[0][0]~0                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_rd_addr[0][1]~1                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_rd_addr[0][3]~3                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_rd_addr[0][6]~6                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_rd_addr[0][8]~8                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|lb_we[1]~1                                                           ;
+; long high speed ; up        ; [(108, 0), (119, 7)]              ; 84.444 %    ;    Long Distance                                                                                          ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[31] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[32] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[29] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[42] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[0].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[42] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[40] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[0].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[40] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[39] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[38] ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|q_b[37] ;
+; long high speed ; down      ; [(84, 24), (95, 31)]              ; 100.000 %   ;    High Routing Fan-Out                                                                                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_149                                                  ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|add_23~76                                                  ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|Select_102~0                                                  ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~DATAOUTA48_1                                        ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|state.s_idle                                                  ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|Select_4~0                                                 ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_frame|u_tris|grp_c[16].first[0]~0                                          ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_1~201                                                 ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_1~206                                                 ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_1~211                                                 ;
+; long high speed ; down      ; [(84, 24), (95, 31)]              ; 100.000 %   ;    Long Distance                                                                                          ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|mux4|rtl~761xsyn                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|mux4|rtl~18                        ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_149                                                  ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|mux4|rtl~21                        ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|add_23~76                                                  ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|mux4|rtl~263xsyn                   ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|mux4|rtl~95                        ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_1~111                                                 ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_1~176                                                 ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_1~181                                                 ;
++-----------------+-----------+-----------------------------------+-------------+-----------------------------------------------------------------------------------------------------------+
 
 
 +----------------------------------------------------------------------------------------------------------------+
@@ -534,56 +534,56 @@ This report is unavailable in plain text report export.
 +-----------------------------------------------------------------------------------------+----------------------+
 ; Net Name                                                                                ; Total Grid Crossings ;
 +-----------------------------------------------------------------------------------------+----------------------+
-; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[0] ; 46                   ;
-; u_image_processor|u_video_store|wr_addr[8]                                              ; 46                   ;
-; u_image_processor|u_video_store|wr_addr[7]                                              ; 45                   ;
-; u_image_processor|u_video_store|wr_addr[6]                                              ; 45                   ;
-; u_image_processor|u_video_store|wr_addr[5]                                              ; 45                   ;
-; u_image_processor|u_video_store|wr_addr[2]                                              ; 45                   ;
-; u_image_processor|u_video_store|wr_addr[0]                                              ; 45                   ;
-; u_image_processor|u_video_store|wr_addr[10]                                             ; 44                   ;
-; u_image_processor|u_video_store|wr_addr[9]                                              ; 44                   ;
-; u_image_processor|u_video_store|wr_addr[4]                                              ; 44                   ;
-; u_image_processor|u_video_store|wr_addr[3]                                              ; 44                   ;
-; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4] ; 43                   ;
-; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[1] ; 43                   ;
-; mipi_pixel_d[7]~input                                                                   ; 42                   ;
-; u_image_processor|u_video_store|wr_addr[1]                                              ; 42                   ;
-; mipi_pixel_d[1]~input                                                                   ; 41                   ;
-; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[2] ; 40                   ;
-; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[5] ; 40                   ;
-; mipi_pixel_d[5]~input                                                                   ; 40                   ;
-; mipi_pixel_d[8]~input                                                                   ; 40                   ;
-; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3] ; 39                   ;
-; mipi_pixel_d[0]~input                                                                   ; 39                   ;
-; mipi_pixel_d[4]~input                                                                   ; 39                   ;
-; mipi_pixel_d[2]~input                                                                   ; 38                   ;
-; mipi_pixel_d[3]~input                                                                   ; 38                   ;
-; mipi_pixel_d[6]~input                                                                   ; 38                   ;
-; mipi_pixel_d[9]~input                                                                   ; 38                   ;
-; mipi_pixel_hs~input                                                                     ; 37                   ;
-; mipi_pixel_vs~input                                                                     ; 36                   ;
-; u_image_processor|u_video_store|wr_data[8]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[7]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[6]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[3]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[2]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[1]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[0]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[5]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[4]                                              ; 29                   ;
-; u_image_processor|u_video_store|wr_data[9]                                              ; 28                   ;
-; u_image_processor|u_video_store|wr_data[17]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[16]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[15]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[14]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[19]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[18]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[13]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[12]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[11]                                             ; 27                   ;
-; u_image_processor|u_video_store|wr_data[10]                                             ; 27                   ;
-; u_image_processor|u_render3d|u_comp|cam_cnt[4]                                          ; 23                   ;
+; u_image_processor|u_video_store|wr_addr[2]                                              ; 55                   ;
+; u_image_processor|u_video_store|wr_addr[4]                                              ; 54                   ;
+; u_image_processor|u_video_store|wr_addr[3]                                              ; 53                   ;
+; u_image_processor|u_video_store|wr_addr[8]                                              ; 52                   ;
+; u_image_processor|u_video_store|wr_addr[10]                                             ; 51                   ;
+; u_image_processor|u_video_store|wr_addr[6]                                              ; 50                   ;
+; u_image_processor|u_video_store|wr_addr[9]                                              ; 48                   ;
+; u_image_processor|u_video_store|wr_addr[1]                                              ; 48                   ;
+; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[0] ; 47                   ;
+; u_image_processor|u_video_store|wr_addr[7]                                              ; 47                   ;
+; u_image_processor|u_video_store|wr_addr[5]                                              ; 47                   ;
+; u_image_processor|u_video_store|wr_addr[0]                                              ; 47                   ;
+; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[2] ; 46                   ;
+; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4] ; 45                   ;
+; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3] ; 45                   ;
+; mipi_pixel_d[7]~input                                                                   ; 45                   ;
+; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[1] ; 44                   ;
+; u_image_processor|u_video_store|wr_data[17]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[16]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[15]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[14]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[19]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[18]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[13]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[12]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[11]                                             ; 44                   ;
+; u_image_processor|u_video_store|wr_data[10]                                             ; 44                   ;
+; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[5] ; 43                   ;
+; mipi_pixel_d[0]~input                                                                   ; 43                   ;
+; mipi_pixel_d[1]~input                                                                   ; 43                   ;
+; mipi_pixel_d[5]~input                                                                   ; 43                   ;
+; mipi_pixel_d[9]~input                                                                   ; 42                   ;
+; mipi_pixel_d[8]~input                                                                   ; 42                   ;
+; mipi_pixel_d[2]~input                                                                   ; 41                   ;
+; mipi_pixel_d[6]~input                                                                   ; 41                   ;
+; mipi_pixel_d[4]~input                                                                   ; 41                   ;
+; mipi_pixel_d[3]~input                                                                   ; 40                   ;
+; u_image_processor|u_render3d|u_comp|cam_cnt[6]~_Duplicate_13                            ; 34                   ;
+; u_image_processor|u_render3d|u_comp|cam_cnt[5]~_Duplicate_11                            ; 34                   ;
+; u_image_processor|u_render3d|u_comp|cam_cnt[4]~_Duplicate_9                             ; 34                   ;
+; u_image_processor|u_render3d|u_comp|cam_cnt[3]~_Duplicate_7                             ; 34                   ;
+; u_image_processor|u_render3d|u_comp|cam_cnt[2]~_Duplicate_5                             ; 34                   ;
+; u_image_processor|u_render3d|u_comp|cam_cnt[1]~_Duplicate_3                             ; 34                   ;
+; u_image_processor|u_render3d|u_comp|cam_cnt[0]~_Duplicate_1                             ; 34                   ;
+; u_image_processor|u_video_store|wr_data[7]                                              ; 31                   ;
+; u_image_processor|u_video_store|wr_data[3]                                              ; 31                   ;
+; u_image_processor|u_video_store|wr_data[2]                                              ; 31                   ;
+; u_image_processor|u_video_store|wr_data[0]                                              ; 31                   ;
+; u_image_processor|u_video_store|wr_data[5]                                              ; 31                   ;
+; u_image_processor|u_video_store|wr_data[4]                                              ; 31                   ;
 +-----------------------------------------------------------------------------------------+----------------------+
 
 

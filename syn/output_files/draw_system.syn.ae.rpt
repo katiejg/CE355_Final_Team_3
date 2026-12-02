@@ -1,5 +1,5 @@
 Synthesis Analysis & Elaboration Stage Report for draw_system
-Tue Dec  1 20:20:02 2026
+Wed Dec  2 12:19:57 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -639,8 +639,8 @@ Table limited at 10 items. To change the number of top root causes reported, set
 Info: *******************************************************************
 Info: Running Quartus Prime Synthesis
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Tue Dec  1 20:19:22 2026
-    Info: System process ID: 17200
+    Info: Processing started: Wed Dec  2 12:19:33 2026
+    Info: System process ID: 3320
 Info: Command: quartus_syn --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 Info: qis_default_flow_script.tcl version: #1
 Info: Initializing Synthesis...
@@ -728,13 +728,13 @@ Info (19337): VHDL info at div_pipe.vhd(28): executing entity "div_pipe" with ar
 Info (19337): VHDL info at line_renderer.vhd(42): executing entity "line_renderer" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/line_renderer.vhd Line: 42
 Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=640,bram_data_width=48)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
 Info (19337): VHDL info at compositor.vhd(20): executing entity "compositor" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/compositor.vhd Line: 20
-Info (19337): VHDL info at hdmi.vhd(74): executing entity "hdmi" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/hdmi.vhd Line: 74
+Info (19337): VHDL info at hdmi.vhd(73): executing entity "hdmi" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/hdmi.vhd Line: 73
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/R_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/17200/lpm_constant_mcp61.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/3320/lpm_constant_mcp61.tdf Line: 30
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/G_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/17200/lpm_constant_6tk92.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/3320/lpm_constant_6tk92.tdf Line: 30
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/B_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/17200/lpm_constant_jm461.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/3320/lpm_constant_jm461.tdf Line: 30
 Info: Found 40 design entities
 Info: There are 56 partitions after elaboration.
 Info: Running rule checking for Agilex5 protocol IPs...
