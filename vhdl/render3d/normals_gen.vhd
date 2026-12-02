@@ -14,7 +14,8 @@ use work.render_pkg.all;
 --
 -- FSM (two-process):  per cell: S_C_ADDR <-> S_C_WAIT (4 corners)
 --       -> drawn?  no: S_ZERO0 -> S_ZERO1 (write half 0 and 1 as 0)
---                  yes, per half: S_CROSS -> S_NORM -> S_SQ_ISSUE -> S_SQ_WAIT
+--                  yes, per half: S_CROSS -> S_CROSS2 -> S_NORM -> S_NORM2
+--                       -> S_SQ_ISSUE -> S_SQ_WAIT
 --                       -> S_DIV_ISSUE (3 clocks) -> S_DIV_WAIT (3 results)
 --                       -> S_WRITE
 --       -> S_NEXT_CELL -> ... -> S_FINISH
@@ -52,7 +53,7 @@ entity normals_gen is
 end entity normals_gen;
 
 architecture rtl of normals_gen is
-    type state_t is (S_IDLE, S_C_ADDR, S_C_WAIT, S_ZERO0, S_ZERO1, S_CROSS, S_NORM,
+    type state_t is (S_IDLE, S_C_ADDR, S_C_WAIT, S_ZERO0, S_ZERO1, S_CROSS, S_CROSS2, S_NORM, S_NORM2,
                      S_SQ_ISSUE, S_SQ_WAIT, S_DIV_ISSUE, S_DIV_WAIT, S_WRITE,
                      S_NEXT_CELL, S_FINISH);
     signal state, state_c : state_t;
@@ -66,7 +67,21 @@ architecture rtl of normals_gen is
     signal h, h_c           : h4_t;
 
     type v3_t is array (0 to 2) of signed(47 downto 0);
+    -- Edge vectors u = b - a, w = c - a (S_CROSS -> S_CROSS2).  Corners are
+    -- grid neighbours, so each component is at most one cell (<= 128 px,
+    -- 2^11 in Q4) or one height step (< 2^12 in Q4): 27 bits is plenty and
+    -- keeps every product on a single 27x27 DSP block.  Bit-exact with the
+    -- 48-bit version (the values are the same, only the width shrinks).
+    constant EDGE_W : natural := 27;
+    type e3_t is array (0 to 2) of signed(EDGE_W - 1 downto 0);
+    signal u, u_c, w, w_c   : e3_t;
     signal n, n_c           : v3_t;                                  -- cross product
+    -- Squares of n (S_NORM -> S_NORM2), low SQRT_IN_W bits each: the sum
+    -- is only kept to SQRT_IN_W bits, so the low bits of each square are
+    -- all it needs (same result as summing the full squares).  Each |n_k|
+    -- < 2^25 (u, w < 2^12), so the squares use 27-bit operands.
+    type sq3_t is array (0 to 2) of unsigned(SQRT_IN_W - 1 downto 0);
+    signal sqp, sqp_c       : sq3_t;
     signal nn, nn_c         : unsigned(SQRT_IN_W - 1 downto 0);
     signal len, len_c       : unsigned(SQRT_OUT_W - 1 downto 0);
     signal dk, dk_c         : integer range 0 to 3;                  -- divides issued / collected
@@ -102,7 +117,10 @@ begin
             half        <= 0;
             all_in      <= '0';
             h           <= (others => (others => '0'));
+            u           <= (others => (others => '0'));
+            w           <= (others => (others => '0'));
             n           <= (others => (others => '0'));
+            sqp         <= (others => (others => '0'));
             nn          <= (others => '0');
             len         <= (others => '0');
             dk          <= 0;
@@ -124,7 +142,10 @@ begin
             half        <= half_c;
             all_in      <= all_in_c;
             h           <= h_c;
+            u           <= u_c;
+            w           <= w_c;
             n           <= n_c;
+            sqp         <= sqp_c;
             nn          <= nn_c;
             len         <= len_c;
             dk          <= dk_c;
@@ -144,7 +165,7 @@ begin
 
     fsm_process : process (start, x0, y0, cx, cy, shift, g_data, sq_done,
                            sq_root, div_done, div_q, state, j, i, ck, half,
-                           all_in, h, n, nn, len, dk, comp, sq_rad_r,
+                           all_in, h, u, w, n, sqp, nn, len, dk, comp, sq_rad_r,
                            div_numer_r, div_denom_r, div_tag_r, n_addr_r,
                            n_data_r)
         -- corner indices (into h and the column/row offsets) for this half
@@ -152,9 +173,8 @@ begin
         variable ax, ay, az     : signed(47 downto 0);
         variable bx, by, bz     : signed(47 downto 0);
         variable qx, qy, qz     : signed(47 downto 0);
-        variable u0, u1, u2     : signed(47 downto 0);
-        variable w0, w1, w2     : signed(47 downto 0);
-        variable sq             : signed(95 downto 0);
+        variable nk             : signed(EDGE_W - 1 downto 0);
+        variable sq             : signed(2 * EDGE_W - 1 downto 0);
 
         -- Object-space corner c in Q4: x = (x0 + (i << s) - cx) << 4,
         -- y = (cy - (y0 + (j << s))) << 4, z = -(h >> 12)
@@ -178,7 +198,10 @@ begin
         half_c      <= half;
         all_in_c    <= all_in;
         h_c         <= h;
+        u_c         <= u;
+        w_c         <= w;
         n_c         <= n;
+        sqp_c       <= sqp;
         nn_c        <= nn;
         len_c       <= len;
         dk_c        <= dk;
@@ -230,23 +253,41 @@ begin
                 n_data_c <= (others => '0');
                 state_c  <= S_NEXT_CELL;
 
-            -- Same corner order as tri_corners() with flip = 0
+            -- Same corner order as tri_corners() with flip = 0.
+            -- Split over two clocks for 100 MHz timing: S_CROSS forms the
+            -- edge vectors, S_CROSS2 the cross product (6 multiplies).
             when S_CROSS =>
                 if (half = 0) then ca := 0; cb := 1; cc := 2;
                 else               ca := 1; cb := 3; cc := 2; end if;
                 obj(ca, h, ax, ay, az);
                 obj(cb, h, bx, by, bz);
                 obj(cc, h, qx, qy, qz);
-                u0 := bx - ax;  u1 := by - ay;  u2 := bz - az;
-                w0 := qx - ax;  w1 := qy - ay;  w2 := qz - az;
-                n_c(0)  <= resize(u1 * w2 - u2 * w1, 48);
-                n_c(1)  <= resize(u2 * w0 - u0 * w2, 48);
-                n_c(2)  <= resize(u0 * w1 - u1 * w0, 48);
+                u_c(0)  <= resize(bx - ax, EDGE_W);
+                u_c(1)  <= resize(by - ay, EDGE_W);
+                u_c(2)  <= resize(bz - az, EDGE_W);
+                w_c(0)  <= resize(qx - ax, EDGE_W);
+                w_c(1)  <= resize(qy - ay, EDGE_W);
+                w_c(2)  <= resize(qz - az, EDGE_W);
+                state_c <= S_CROSS2;
+
+            when S_CROSS2 =>
+                n_c(0)  <= resize(u(1) * w(2), 48) - resize(u(2) * w(1), 48);
+                n_c(1)  <= resize(u(2) * w(0), 48) - resize(u(0) * w(2), 48);
+                n_c(2)  <= resize(u(0) * w(1), 48) - resize(u(1) * w(0), 48);
                 state_c <= S_NORM;
 
+            -- n . n, split over two clocks for 100 MHz timing:
+            -- S_NORM squares each component, S_NORM2 adds them.
             when S_NORM =>
-                sq := n(0) * n(0) + n(1) * n(1) + n(2) * n(2);
-                nn_c    <= unsigned(sq(SQRT_IN_W - 1 downto 0));
+                for k in 0 to 2 loop
+                    nk := resize(n(k), EDGE_W);
+                    sq := nk * nk;
+                    sqp_c(k) <= unsigned(sq(SQRT_IN_W - 1 downto 0));
+                end loop;
+                state_c <= S_NORM2;
+
+            when S_NORM2 =>
+                nn_c    <= sqp(0) + sqp(1) + sqp(2);
                 state_c <= S_SQ_ISSUE;
 
             when S_SQ_ISSUE =>
