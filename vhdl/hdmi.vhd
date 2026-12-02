@@ -3,7 +3,7 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 -- CREDIT: From Lab 5 (Image Processor) of COMP_ENG 355
--- Used by `video_store`
+-- Changed for Draw in 3D: sync outputs delayed one pixel (see transmit).
 
 --------------------------------------------------------------------------
 -- HDMI output: video timing, transmit pins, and ADV7513 setup.  PROVIDED.
@@ -39,12 +39,11 @@ use ieee.numeric_std.all;
 -- 640 x 480 pixels while this raster counts 800 x 525 -- the two cannot
 -- drift.
 --
--- There is no latency to account for.  pixel_req advances the source at
--- the START of a pixel period, and the source has the rest of that period
--- (3 to 5 system clocks) to produce the pixel.  It is already waiting when
--- the TX register latches it at the END of the period, alongside the sync
--- signals for that same pixel.  Add pipeline stages and nothing here
--- changes, as long as they still fit inside one pixel period.
+-- Latency: the source answers pixel_req within one pixel period (3 to 5
+-- system clocks).  pixel_req and the TX latch share an edge, so the
+-- answer goes out at the END of the NEXT period; the sync signals are
+-- delayed one period to match (see transmit).  Add pipeline stages and
+-- nothing here changes, as long as they still fit inside one pixel period.
 --
 -- A source that CANNOT answer within one pixel period has to arrange to be
 -- ahead rather than behind -- see Lab 4's mandel_engine_bank, which keeps its
@@ -135,6 +134,10 @@ architecture rtl of hdmi is
     signal de_now  : std_logic;
     signal hs_now  : std_logic;
     signal vs_now  : std_logic;
+    -- the above, one pixel period later (see the transmit process)
+    signal hs_d    : std_logic;
+    signal vs_d    : std_logic;
+    signal de_d    : std_logic;
 
     ----------------------------------------------------------------------
     -- Transmitter setup
@@ -286,23 +289,39 @@ begin
     ----------------------------------------------------------------------
     -- Transmit side
     --
-    -- One register, clocked at pixel rate.  The pixel and the sync
-    -- signals describing it are sampled on the same enable.
+    -- Clocked at pixel rate.
+    --
+    -- Changed for Draw in 3D: the sync signals are delayed ONE pixel
+    -- period (hs_d, vs_d, de_d) before they go out with the pixel.
+    -- pixel_req fires on the same edge that latches the TX register, and
+    -- the compositor answers it one clock later, so the pixel latched at
+    -- the end of period k is the one requested at the end of period k-1.
+    -- Without the delay every pixel went out one place to the right and
+    -- the first pixel of each line was stale (in Lab 5 the same thing
+    -- was fixed in filters by reading one address ahead; doing that here
+    -- would cut ~640 clocks off the line renderer's per-line budget).
+    -- The whole picture now just leaves one pixel period later.
     ----------------------------------------------------------------------
     transmit : process (clock, reset) is
     begin
         if ( reset = '1' ) then
+            hs_d       <= '1';
+            vs_d       <= '1';
+            de_d       <= '0';
             hdmi_tx_d  <= (others => '0');
             hdmi_tx_hs <= '1';
             hdmi_tx_vs <= '1';
             hdmi_tx_de <= '0';
         elsif rising_edge(clock) then
             if ( pix_ce = '1' ) then
-                hdmi_tx_hs <= hs_now;
-                hdmi_tx_vs <= vs_now;
-                hdmi_tx_de <= de_now;
+                hs_d       <= hs_now;
+                vs_d       <= vs_now;
+                de_d       <= de_now;
+                hdmi_tx_hs <= hs_d;
+                hdmi_tx_vs <= vs_d;
+                hdmi_tx_de <= de_d;
 
-                if ( de_now = '1' ) then
+                if ( de_d = '1' ) then
                     hdmi_tx_d <= pixel;
                 else
                     hdmi_tx_d <= (others => '0');
