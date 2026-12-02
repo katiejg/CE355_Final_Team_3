@@ -1,0 +1,208 @@
+Fitter Retime Stage Report for draw_system
+Tue Dec  1 20:33:00 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Hyper-Retimer Settings
+  3. Reset Sequence Requirement
+  4. Retiming Limit Summary
+  5. Critical Chain Summary for Clock Domain u_video_pll|video_pll_outclk1
+  6. Clock Domain u_video_pll|video_pll_refclk (Meets timing requirements: No further analysis performed.)
+  7. Clock Domain cam_clk (Meets timing requirements: No further analysis performed.)
+  8. Retime Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------+
+; Hyper-Retimer Settings                           ;
++------------------------+---------+---------------+
+; Option                 ; Setting ; Default Value ;
++------------------------+---------+---------------+
+; Enable Auto-Pipelining ; On      ; On            ;
++------------------------+---------+---------------+
+
+
++------------------------------------------------------------------------------+
+; Reset Sequence Requirement                                                   ;
++------------------------------------------------+-----------------------------+
+; Clock Name                                     ; Number of additional cycles ;
++------------------------------------------------+-----------------------------+
+; u_video_pll|video_pll_refclk                   ; 2                           ;
+; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; 0                           ;
+; u_video_pll|video_pll_n_cnt_clk                ; 0                           ;
+; u_video_pll|video_pll_m_cnt_clk                ; 0                           ;
+; u_video_pll|video_pll_outclk0                  ; 0                           ;
+; u_video_pll|video_pll_outclk1                  ; 2                           ;
+; cam_clk                                        ; 0                           ;
++------------------------------------------------+-----------------------------+
+Note: Due to retiming optimizations, a clock domain may require a longer reset sequence to ensure correct functionality.  The table above indicates the minimum number of additional reset sequence cycles needed for each clock domain.
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Retiming Limit Summary                                                                                                                                                                                                                     ;
++--------------------------------------------+-----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
+; Clock Transfer                             ; Limiting Reason                                           ; Recommendation                                                                                                                    ;
++--------------------------------------------+-----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
+; Clock Domain u_video_pll|video_pll_outclk1 ; Insufficient Registers                                    ; See the Fast Forward Timing Closure Recommendations report for step-by-step suggestions for RTL changes and estimated performance ;
+; Clock Domain u_video_pll|video_pll_refclk  ; Meets timing requirements: No further analysis performed. ; None                                                                                                                              ;
+; Clock Domain cam_clk                       ; Meets timing requirements: No further analysis performed. ; None                                                                                                                              ;
++--------------------------------------------+-----------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
+
+
+Critical Chain Summary for Clock Domain u_video_pll|video_pll_outclk1
+===============================================================================
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Recommendations for Critical Chain                                                                                                                                                                 ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Recommendation                                                                                                                                                                                     ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; The critical chain is limited by: Insufficient Registers                                                                                                                                           ;
+;                                                                                                                                                                                                    ;
+; Reduce the delay of 'Long Paths' in the chain                                                                                                                                                      ;
+;   or insert more pipeline stages for 'Long Paths' in the chain                                                                                                                                     ;
+;   or remove retiming restrictions                                                                                                                                                                  ;
+;    Refer to <i>Insufficient Registers</i> in the <a href='https://docs.altera.com/r/docs/683353/current/'>Altera Hyperflex Architecture High-Performance Design Handbook</a> for more information. ;
+;                                                                                                                                                                                                    ;
+; Retiming Restriction: Not fully registered DSP                                                                                                                                                     ;
+;   u_image_processor|u_render3d|u_shape|u_normals|mult_8~mac_3                                                                                                                                      ;
+;     Insert more pipeline stages at the inputs and outputs of the DSP block(s) to allow better register packing.                                                                                    ;
+;     Review Fitter Report: Fixed Point DSP Register Packing Details                                                                                                                                 ;
+;    Refer to <i>Hyper-Pipelining</i> in the <a href='https://docs.altera.com/r/docs/683353/current/'>Altera Hyperflex Architecture High-Performance Design Handbook</a> for more information.       ;
+;                                                                                                                                                                                                    ;
+; Retiming Restrictions at Register #1:                                                                                                                                                              ;
+;  u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE                                                                                                                                  ;
+;   Node uses an asynchronous clear port                                                                                                                                                             ;
+;                                                                                                                                                                                                    ;
+; Retiming Restrictions at Register #2:                                                                                                                                                              ;
+;  u_image_processor|u_render3d|u_shape|u_normals|mult_8~mac_3                                                                                                                                       ;
+;   Node uses an asynchronous clear port                                                                                                                                                             ;
+;   Node is in a block that cannot be retimed.                                                                                                                                                       ;
+;   Manually adjust your RTL design to add additional registers or re-position registers along the path to balance slack.                                                                            ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Critical Chain Details                                                                                                                                                     ;
++----------------------+-------------------------+-------------+-------------------------------------------------------------------------------------------------------------+
+; Path Info            ; Register                ; Register ID ; Element                                                                                                     ;
++----------------------+-------------------------+-------------+-------------------------------------------------------------------------------------------------------------+
+; Retiming Restriction ; ALM Register            ; #1          ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE                                            ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE|q                                          ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE~_LAB_RE_X85_Y25_N0_I125                    ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE~_R0_X85_Y25_N0_I63                         ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE~_R1_X86_Y25_N0_I6                          ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE~_LOCAL_INTERCONNECT_X86_Y25_N0_I93         ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE~_BLOCK_INPUT_MUX_PASSTHROUGH_X86_Y25_N0_I0 ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE~_MP_MAC_RE_X86_Y25_N0_I335                 ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_2|ay[0]                                           ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_2|chainout[38]                                    ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_2~_MP_MAC_RE_X86_Y25_N0_I237                      ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_2~_MP_MAC_RE_X86_Y24_N0_I71                       ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3|chainin[38]                                     ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3|resulta[48]                                     ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_MP_MAC_RE_X86_Y24_N0_I108                      ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R6_X82_Y24_N0_I6                               ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R6_X76_Y24_N0_I6                               ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R6_X70_Y24_N0_I6                               ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R6_X64_Y24_N0_I6                               ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R6_X58_Y24_N0_I7                               ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R6_X52_Y24_N0_I3                               ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R0_X51_Y24_N0_I11                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R0_X51_Y24_N0_I29                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_R2_X50_Y24_N0_I18                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_LOCAL_INTERCONNECT_X49_Y24_N0_I78              ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_BLOCK_INPUT_MUX_PASSTHROUGH_X49_Y24_N0_I62     ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3~_LAB_RE_X49_Y24_N0_I62                          ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~326|datad                                             ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~306|cout                                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~306~_LAB_RE_X49_Y24_N0_I154                           ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~306~_LAB_RE_X49_Y23_N0_I153                           ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~301|cin                                               ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~296|cout                                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~291|cin                                               ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~286|cout                                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~281|cin                                               ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~276|cout                                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~271|cin                                               ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~266|cout                                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~261|cin                                               ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~256|sumout                                            ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~256~_LAB_RE_X49_Y23_N0_I107                           ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~256~_R1_X49_Y23_N0_I18                                ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~256~_R1_X48_Y23_N0_I18                                ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~256~_R4_X44_Y23_N0_I4                                 ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~256~_LOCAL_INTERCONNECT_X43_Y23_N0_I38                ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~256~_BLOCK_INPUT_MUX_PASSTHROUGH_X43_Y23_N0_I71       ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_4~256~_LAB_RE_X43_Y23_N0_I65                            ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~522|datad                                             ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~492|cout                                              ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~492~_LAB_RE_X43_Y23_N0_I154                           ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~492~_LAB_RE_X43_Y22_N0_I153                           ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~482|cin                                               ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296|sumout                                            ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~cw_ml_mlab/laboutt[2]                             ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_LAB_RE_X43_Y22_N0_I91                            ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_C1_X43_Y21_N0_I1                                 ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_R0_X43_Y21_N0_I2                                 ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_R1_X43_Y21_N0_I30                                ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_R1_X42_Y21_N0_I30                                ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_R6_X36_Y21_N0_I17                                ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_LOCAL_INTERCONNECT_X35_Y21_N0_I148               ;
+; Long Path (Critical) ; Bypassed Hyper-Register ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_BLOCK_INPUT_MUX_PASSTHROUGH_X35_Y21_N0_I135      ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~_MP_MAC_RE_X35_Y21_N0_I402                        ;
+; Long Path (Critical) ;                         ;             ; u_image_processor|u_render3d|u_shape|u_normals|mult_8~mac_3|ay[22]                                          ;
+; Retiming Restriction ; REG (DSP)               ; #2          ; u_image_processor|u_render3d|u_shape|u_normals|n[2][40]                                                     ;
++----------------------+-------------------------+-------------+-------------------------------------------------------------------------------------------------------------+
+
+
+
+Clock Domain u_video_pll|video_pll_refclk (Meets timing requirements: No further analysis performed.)
+===============================================================================
+
+
+Clock Domain cam_clk (Meets timing requirements: No further analysis performed.)
+===============================================================================
+
+
++-----------------+
+; Retime Messages ;
++-----------------+
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info: *******************************************************************
+Info: Running Quartus Prime Fitter
+    Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+    Info: Processing started: Tue Dec  1 20:21:23 2026
+    Info: System process ID: 27044
+Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+Info: qfit2_default_script.tcl version: #1
+Info: Project  = draw_system
+Info: Revision = draw_system
+Info (17966): Starting Hyper-Retimer operations.
+Info (18914): The Hyper-Retimer was unable to optimize the design due to retiming restrictions. Run Fast Forward Timing Closure Recommendations to see step-by-step suggestions for design changes and show the estimated performance improvement from making these changes.
+Info (17968): Completed Hyper-Retimer operations.
+Info (18821): Fitter Hyper-Retimer operations ending: elapsed time is 00:00:16
+
+

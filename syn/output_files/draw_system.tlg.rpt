@@ -1,0 +1,277 @@
+Logic Generation Report
+Tue Dec  1 20:19:21 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Flow Summary
+  2. Flow Settings
+  3. Flow Non-Default Global Settings
+  4. Flow Elapsed Time
+  5. Flow OS Summary
+  6. Flow Log
+  7. Legal Notice
+  8. Settings
+  9. Generation Stages
+ 10. Logic Generation Tool Settings
+ 11. Logic Generation Tool Detected IP Report
+ 12. Logic Generation Tool Dual Simplex User Assignment Report
+ 13. Logic Generation Tool Dual Simplex IP Configuration Report
+ 14. Logic Generation Tool Dual Simplex IP Report
+ 15. Logic Generation Tool Dynamic Reconfiguration User Assignment Report
+ 16. Logic Generation Tool Dynamic Reconfiguration IP Configuration Report
+ 17. Logic Generation Tool Dynamic Reconfiguration IP Report
+ 18. Flow Messages
+ 19. Flow Suppressed Messages
+
+
+
++------------------------------------------------------------------------------+
+; Flow Summary                                                                 ;
++---------------------------------+--------------------------------------------+
+; Flow Status                     ; Successful - Tue Dec  1 20:19:19 2026      ;
+; Quartus Prime Version           ; 26.1.1 Build 130 08/06/2026 SC Pro Edition ;
+; Revision Name                   ; draw_system                                ;
+; Top-level Entity Name           ; draw_system                                ;
+; Family                          ; Agilex 5                                   ;
+; Device                          ; A5ED013BB32AE4SCS                          ;
+; Timing Models                   ; Final                                      ;
+; Power Models                    ; Final                                      ;
+; Device Status                   ; Final                                      ;
+; Logic utilization (in ALMs)     ; 25,080 / 46,800 ( 54 % )                   ;
+; Total dedicated logic registers ; 32921                                      ;
+; Total pins                      ; 61 / 414 ( 15 % )                          ;
+; Total block memory bits         ; 6,869,548 / 7,331,840 ( 94 % )             ;
+; Total RAM Blocks                ; 347 / 358 ( 97 % )                         ;
+; Total DSP Blocks                ; 90 / 376 ( 24 % )                          ;
+; Total GTS Transceiver Channels  ; 0 / 4 ( 0 % )                              ;
+; Total HSSI Ethernet Channels    ; 0 / 1 ( 0 % )                              ;
+; Total HSSI PCIEs                ; 0 / 1 ( 0 % )                              ;
+; Total HSSI HPS                  ; 0 / 1 ( 0 % )                              ;
+; Total PLLs                      ; 1 / 11 ( 9 % )                             ;
++---------------------------------+--------------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 12/01/2026 19:49:28 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; draw_system         ;
++-------------------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                                                                             ;
++----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
+; Assignment Name            ; Value                                                                                                ; Default Value ; Entity Name ; Section Id ;
++----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
+; COMPILER_SIGNATURE_ID      ; 130392951061833.179617616814188                                                                      ; --            ; --          ; --         ;
+; MAX_CORE_JUNCTION_TEMP     ; 100                                                                                                  ; --            ; --          ; --         ;
+; MIN_CORE_JUNCTION_TEMP     ; 0                                                                                                    ; --            ; --          ; --         ;
+; MISC_FILE                  ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/VIDEO_PLL/VIDEO_PLL.cmp      ; --            ; --          ; --         ;
+; MISC_FILE                  ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/VIDEO_PLL.ip                 ; --            ; --          ; --         ;
+; POWER_APPLY_THERMAL_MARGIN ; ADDITIONAL                                                                                           ; Off           ; --          ; --         ;
+; POWER_THERMAL_SOLVER_MODE  ; FIND_MAX_TJ                                                                                          ; --            ; --          ; --         ;
+; PROJECT_OUTPUT_DIRECTORY   ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/output_files                 ; --            ; --          ; --         ;
+; SOPCINFO_FILE              ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/VIDEO_PLL/VIDEO_PLL.sopcinfo ; --            ; --          ; --         ;
++----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
+
+
++------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                  ;
++-----------------------------------------------+--------------+---------------------+
+; Module Name                                   ; Elapsed Time ; Peak Virtual Memory ;
++-----------------------------------------------+--------------+---------------------+
+; Synthesis                                     ; 00:01:56     ; 1446 MB             ;
+; Fitter (Plan, Place, Route, Retime, Finalize) ; 00:12:54     ; 6088 MB             ;
+; Timing Analyzer                               ; 00:00:25     ; 1831 MB             ;
+; Assembler                                     ; 00:00:13     ; 1160 MB             ;
+; Logic Generation Tool                         ; 00:00:02     ; 466 MB              ;
+; Logic Generation Tool                         ; 00:00:02     ; 466 MB              ;
+; Total                                         ; 00:15:32     ; --                  ;
++-----------------------------------------------+--------------+---------------------+
+
+
++-------------------------------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                                             ;
++-----------------------------------------------+------------------+------------+------------+----------------+
+; Module Name                                   ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
++-----------------------------------------------+------------------+------------+------------+----------------+
+; Synthesis                                     ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Fitter (Plan, Place, Route, Retime, Finalize) ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Timing Analyzer                               ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Assembler                                     ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Logic Generation Tool                         ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Logic Generation Tool                         ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
++-----------------------------------------------+------------------+------------+------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_syn --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system --plan --place --route --retime --finalize
+quartus_sta draw_system -c draw_system --mode=finalize
+quartus_asm --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+quartus_tlg --tool=hssi_support_logic --read_settings_files=on --write_settings_files=off --skip_quick_elaboration draw_system -c draw_system
+quartus_tlg --tool=hssi_support_logic --read_settings_files=on --write_settings_files=off --skip_quick_elaboration draw_system -c draw_system
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------+
+; Settings                                      ;
++------------------------+----------------------+
+; Option                 ; Setting              ;
++------------------------+----------------------+
+; IP Regeneration Policy ; Never Regenerate IPs ;
+; Generation Skipped     ; Yes                  ;
++------------------------+----------------------+
+
+
++------------------------------------+
+; Generation Stages                  ;
++-----------------+------------------+
+; Stage           ; Elapsed Time (s) ;
++-----------------+------------------+
+; Qsys Validation ; 0                ;
+; Qsys Generation ; 0                ;
++-----------------+------------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Logic Generation Tool Settings                                                                       ;
++------------------------------------------------------------------+-------------------+---------------+
+; Option                                                           ; Setting           ; Default Value ;
++------------------------------------------------------------------+-------------------+---------------+
+; Device                                                           ; A5ED013BB32AE4SCS ;               ;
+; Maximum number of parallel out-of-context synthesis jobs         ; Auto              ; Auto          ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                ; On            ;
+; Enable compact report table                                      ; Off               ; Off           ;
+; Design Assistant include IP blocks                               ; Off               ; Off           ;
+; High fanout net threshold for RAM inference                      ; 15                ; 15            ;
+; Design Assistant limit on reported violations per rule           ; 5000              ; 5000          ;
++------------------------------------------------------------------+-------------------+---------------+
+
+
++--------------------------------+
+; Logic Generation Tool Messages ;
++--------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Logic Generation Tool
+    Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+    Info: Processing started: Tue Dec  1 20:19:17 2026
+    Info: System process ID: 24004
+Info: Command: quartus_tlg --tool=hssi_support_logic --read_settings_files=on --write_settings_files=off --skip_quick_elaboration draw_system -c draw_system
+Info: Loading c:/altera_pro/26.1.1/quartus/common/tcl/internal/qtlg_dr_tool_script.tcl
+Info: Loading c:/altera_pro/26.1.1/quartus/common/tcl/internal/qtlg_ds_tool_script.tcl
+Info: Loading c:/altera_pro/26.1.1/quartus/common/tcl/internal/qtlg_hssi_ip_tool_script.tcl
+Info: Launching tool main function hssi_support_logictool_main
+Info: Quartus Prime Logic Generation Tool was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 466 megabytes
+    Info: Processing ended: Tue Dec  1 20:19:21 2026
+    Info: Elapsed time: 00:00:04
+    Info: System process ID: 24004
+
+
++---------------------------------------------------------------------------------+
+; Logic Generation Tool Detected IP Report                                        ;
++----+--------------------+--------------+---------+----------+-------------------+
+; IP ; Number of Channels ; IP Direction ; IP Type ; FEC Used ; Tool(s) Supported ;
++----+--------------------+--------------+---------+----------+-------------------+
+
+
++-----------------------------------------------------------+
+; Logic Generation Tool Dual Simplex User Assignment Report ;
++--------------+-------+------------------+-----------------+
+; QSF Settings ; Value ; Applied Instance ; Applied Group   ;
++--------------+-------+------------------+-----------------+
+
+
++-------------------------------------------------------------------------------+
+; Logic Generation Tool Dual Simplex IP Configuration Report                    ;
++----------+-------------+------------------+-------------------+---------------+
+; DS Group ; Assigned IP ; User IP instance ; Relative Location ; Loopback Mode ;
++----------+-------------+------------------+-------------------+---------------+
+
+
++----------------------------------------------------------------------------+
+; Logic Generation Tool Dual Simplex IP Report                               ;
++-----------------+------------+--------------+---------+----------+---------+
+; Dual Simplex IP ; IP Channel ; IP Direction ; IP Type ; FEC Used ; IP File ;
++-----------------+------------+--------------+---------+----------+---------+
+
+
++----------------------------------------------------------------------+
+; Logic Generation Tool Dynamic Reconfiguration User Assignment Report ;
++--------------+-------+------------------+----------------------------+
+; QSF Settings ; Value ; Applied Instance ; Applied Group              ;
++--------------+-------+------------------+----------------------------+
+
+
++-----------------------------------------------------------------------+
+; Logic Generation Tool Dynamic Reconfiguration IP Configuration Report ;
++----------+-------------+------------------+---------------------------+
+; DR Group ; Assigned IP ; User IP instance ; Relative Location         ;
++----------+-------------+------------------+---------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Logic Generation Tool Dynamic Reconfiguration IP Report                                                               ;
++---------+--------------------+--------------+-----------+-----------+-----------------+----------+--------------------+
+; IP Name ; Number of channels ; Combinations ; MIF Depth ; MIF Width ; Generation Mode ; MIF File ; Instantiation File ;
++---------+--------------------+--------------+-----------+-----------+-----------------+----------+--------------------+
+
+
++---------------+
+; Flow Messages ;
++---------------+
+Can't read Quartus Prime message file C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/qdb/_compiler/draw_system/_flat/26.1.1/legacy/1/Flow Messages are not contained in a QMSG file..
+Make sure the file exists and is up to date, and you have permission to read and write the file.
+Info: *******************************************************************
+Info: Running Quartus Prime Logic Generation Tool
+    Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+    Info: Processing started: Tue Dec  1 20:19:17 2026
+    Info: System process ID: 24004
+Info: Command: quartus_tlg --tool=hssi_support_logic --read_settings_files=on --write_settings_files=off --skip_quick_elaboration draw_system -c draw_system
+Info: Loading c:/altera_pro/26.1.1/quartus/common/tcl/internal/qtlg_dr_tool_script.tcl
+Info: Loading c:/altera_pro/26.1.1/quartus/common/tcl/internal/qtlg_ds_tool_script.tcl
+Info: Loading c:/altera_pro/26.1.1/quartus/common/tcl/internal/qtlg_hssi_ip_tool_script.tcl
+Info: Launching tool main function hssi_support_logictool_main
+Info: Quartus Prime Logic Generation Tool was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 466 megabytes
+    Info: Processing ended: Tue Dec  1 20:19:21 2026
+    Info: Elapsed time: 00:00:04
+    Info: System process ID: 24004
+
+
++--------------------------+
+; Flow Suppressed Messages ;
++--------------------------+
+Please use Quartus Prime to view the suppressed messages.
+
+

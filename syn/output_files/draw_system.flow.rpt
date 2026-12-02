@@ -1,0 +1,128 @@
+Flow report for draw_system
+Tue Dec  1 20:35:24 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Flow Summary
+  2. Flow Settings
+  3. Flow Non-Default Global Settings
+  4. Flow Elapsed Time
+  5. Flow OS Summary
+  6. Flow Log
+  7. Legal Notice
+
+
+
++------------------------------------------------------------------------------+
+; Flow Summary                                                                 ;
++---------------------------------+--------------------------------------------+
+; Flow Status                     ; Successful - Tue Dec  1 20:35:24 2026      ;
+; Quartus Prime Version           ; 26.1.1 Build 130 08/06/2026 SC Pro Edition ;
+; Revision Name                   ; draw_system                                ;
+; Top-level Entity Name           ; draw_system                                ;
+; Family                          ; Agilex 5                                   ;
+; Device                          ; A5ED013BB32AE4SCS                          ;
+; Timing Models                   ; Final                                      ;
+; Power Models                    ; Final                                      ;
+; Device Status                   ; Final                                      ;
+; Logic utilization (in ALMs)     ; 25,080 / 46,800 ( 54 % )                   ;
+; Total dedicated logic registers ; 32921                                      ;
+; Total pins                      ; 61 / 414 ( 15 % )                          ;
+; Total block memory bits         ; 6,869,548 / 7,331,840 ( 94 % )             ;
+; Total RAM Blocks                ; 347 / 358 ( 97 % )                         ;
+; Total DSP Blocks                ; 90 / 376 ( 24 % )                          ;
+; Total GTS Transceiver Channels  ; 0 / 4 ( 0 % )                              ;
+; Total HSSI Ethernet Channels    ; 0 / 1 ( 0 % )                              ;
+; Total HSSI PCIEs                ; 0 / 1 ( 0 % )                              ;
+; Total HSSI HPS                  ; 0 / 1 ( 0 % )                              ;
+; Total PLLs                      ; 1 / 11 ( 9 % )                             ;
++---------------------------------+--------------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 12/01/2026 20:19:25 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; draw_system         ;
++-------------------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                                                                             ;
++----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
+; Assignment Name            ; Value                                                                                                ; Default Value ; Entity Name ; Section Id ;
++----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
+; COMPILER_SIGNATURE_ID      ; 130392951061833.179617796517200                                                                      ; --            ; --          ; --         ;
+; MAX_CORE_JUNCTION_TEMP     ; 100                                                                                                  ; --            ; --          ; --         ;
+; MIN_CORE_JUNCTION_TEMP     ; 0                                                                                                    ; --            ; --          ; --         ;
+; MISC_FILE                  ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/VIDEO_PLL/VIDEO_PLL.cmp      ; --            ; --          ; --         ;
+; MISC_FILE                  ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/VIDEO_PLL.ip                 ; --            ; --          ; --         ;
+; POWER_APPLY_THERMAL_MARGIN ; ADDITIONAL                                                                                           ; Off           ; --          ; --         ;
+; POWER_THERMAL_SOLVER_MODE  ; FIND_MAX_TJ                                                                                          ; --            ; --          ; --         ;
+; PROJECT_OUTPUT_DIRECTORY   ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/output_files                 ; --            ; --          ; --         ;
+; SOPCINFO_FILE              ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/VIDEO_PLL/VIDEO_PLL.sopcinfo ; --            ; --          ; --         ;
+; VHDL_INPUT_VERSION         ; VHDL_2008                                                                                            ; VHDL_1993     ; --          ; --         ;
++----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
+
+
++------------------------------------------------------+
+; Flow Elapsed Time                                    ;
++-----------------+--------------+---------------------+
+; Module Name     ; Elapsed Time ; Peak Virtual Memory ;
++-----------------+--------------+---------------------+
+; Synthesis       ; 00:01:58     ; 1440 MB             ;
+; Fitter          ; 00:12:43     ; 5967 MB             ;
+; Timing Analyzer ; 00:00:37     ; 1864 MB             ;
+; Assembler       ; 00:00:28     ; 2995 MB             ;
+; Total           ; 00:15:46     ; --                  ;
++-----------------+--------------+---------------------+
+
+
++-------------------------------------------------------------------------------+
+; Flow OS Summary                                                               ;
++-----------------+------------------+------------+------------+----------------+
+; Module Name     ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
++-----------------+------------------+------------+------------+----------------+
+; Synthesis       ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Fitter          ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Timing Analyzer ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Assembler       ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
++-----------------+------------------+------------+------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_syn --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+quartus_sta draw_system -c draw_system --mode=finalize
+quartus_asm --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+

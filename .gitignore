@@ -7,8 +7,13 @@
 /software/graphics_editor/*.png
 
 # SYNTHESIS
-# Synthesis VHDL files - already in /vhdl/
 /syn/*.vhd
+/syn/d8m/
+/syn/render3d/
+/syn/dni/
+/syn/qdb/
+/syn/.qsys_edit
+/syn/tmp-clearbox
 
 # software model build outputs (regenerate with `make run` in /software/)
 /software/model
