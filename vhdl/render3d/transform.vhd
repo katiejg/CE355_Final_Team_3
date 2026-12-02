@@ -25,6 +25,11 @@ use work.fixed_pkg.all;
 --                 -> S_ROT1 -> S_ROT2 -> S_MOVE -> (behind near plane: S_SKIP)
 --                 -> S_ISSUE_X -> S_ISSUE_Y -> S_NEXT_V -> next vertex, or
 --                 S_WAIT_DONE (until the collector has written all 2048)
+--
+-- Movement (switch SW6, from render_ctrl, constant for the whole frame):
+--   bob     -- added to every vertex's screen y (pixels, + = down)
+--   breathe -- added to the camera distance (pixels, - = closer = bigger)
+-- Both are 0 when movement is off, which gives exactly transform.c.
 --------------------------------------------------------------------------
 entity transform is
     port (
@@ -51,7 +56,10 @@ entity transform is
         v_we        : out std_logic;
         v_addr      : out unsigned(VERT_AW - 1 downto 0);
         v_data      : out std_logic_vector(VERT_DW - 1 downto 0);
-        done        : out std_logic
+        done        : out std_logic;
+        -- movement offsets for this frame (0 = still)
+        bob         : in  signed(BOB_W - 1 downto 0)     := (others => '0');
+        breathe     : in  signed(BREATHE_W - 1 downto 0) := (others => '0')
     );
 end entity transform;
 
@@ -132,7 +140,7 @@ begin
     -- ---- front end ----
     fsm_process : process (start, ca, sa, cb, sb, x0, y0, cx, cy, shift, g_data,
                            state, v, x, y, z, x1, y1, z1, z2, div_numer_r,
-                           div_denom_r, div_tag_r, written)
+                           div_denom_r, div_tag_r, written, breathe)
         variable gi, gj : signed(15 downto 0);
     begin
         -- defaults: hold every register, no pulses
@@ -186,8 +194,8 @@ begin
             when S_MOVE =>                                      -- translate
                 x1_c <= x1 + to_fix(resize(cx, 16) - SCREEN_W / 2);
                 y1_c <= y1 + to_fix(SCREEN_H / 2 - resize(cy, 16));
-                z2_c <= z2 + to_fix(CAM_DIST);
-                if (z2 + to_fix(CAM_DIST) < to_fix(NEAR_Z_PX)) then
+                z2_c <= z2 + to_fix(CAM_DIST) + to_fix(breathe);
+                if (z2 + to_fix(CAM_DIST) + to_fix(breathe) < to_fix(NEAR_Z_PX)) then
                     state_c <= S_SKIP;
                 else
                     state_c <= S_ISSUE_X;
@@ -234,7 +242,7 @@ begin
 
     -- ---- collector ----
     collect_process : process (start, div_done, div_q, div_tag_out, state,
-                               written, qx, v_addr_r, v_data_r)
+                               written, qx, v_addr_r, v_data_r, bob)
         variable vt : vert_t;
     begin
         -- defaults: hold every register, no pulses
@@ -254,7 +262,8 @@ begin
                 if (div_tag_out(1) = '1') then
                     vt.valid := '1';
                     vt.sx    := to_signed(SCREEN_W / 2, COORD_W) + qx(COORD_W - 1 downto 0);
-                    vt.sy    := to_signed(SCREEN_H / 2, COORD_W) - div_q(COORD_W - 1 downto 0);
+                    vt.sy    := to_signed(SCREEN_H / 2, COORD_W) - div_q(COORD_W - 1 downto 0)
+                                + resize(bob, COORD_W);
                     vt.z     := signed(div_tag_out(13 + DEPTH_W - 1 downto 13));
                 else
                     vt := VERT_NONE;

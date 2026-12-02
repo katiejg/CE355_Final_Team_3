@@ -44,6 +44,10 @@ use ieee.numeric_std.all;
 --     keys_n(4) place a point at the cursor
 --     done_n    build the 3D shape from the points (3 or more)
 --     reset     clears everything
+--     feat_sw_n play features (switches; down = on):
+--       (1:0) SW3,SW2 colour   00 green 01 blue 10 red 11 purple  (on build)
+--       (3:2) SW5,SW4 puffy    00 normal 01 flat 10 puffy 11 extra flat
+--       (4)   SW6     move (bob + breathe), live
 --
 -- The display side is not a clock domain at all: hdmi divides the system
 -- clock down to the pixel rate and hands over pixel_req.  The camera side
@@ -82,7 +86,10 @@ entity image_processor is
         pixel_valid : out std_logic;                        -- pixel is this one
 
         -- ---- debug ----
-        missed      : out std_logic                         -- a line ran out of time
+        missed      : out std_logic;                        -- a line ran out of time
+
+        -- ---- play features (last, so older port maps still work) ----
+        feat_sw_n   : in  std_logic_vector(4 downto 0) := (others => '1')  -- ACTIVE LOW: SW6..SW2
     );
 end entity image_processor;
 
@@ -196,7 +203,10 @@ architecture structural of image_processor is
             cam_rd_data : in  std_logic_vector(19 downto 0);
             pixel       : out std_logic_vector(23 downto 0);
             pixel_valid : out std_logic;
-            missed      : out std_logic
+            missed      : out std_logic;
+            color_sel   : in  unsigned(1 downto 0);
+            puff_sel    : in  unsigned(1 downto 0);
+            move_en     : in  std_logic
         );
     end component;
 
@@ -221,7 +231,30 @@ architecture structural of image_processor is
     signal pt_count   : unsigned(5 downto 0);
     signal build      : std_logic;
 
+    -- feature switches: 2-flop synchroniser, then active high
+    signal feat_meta, feat_sync : std_logic_vector(4 downto 0);
+    signal feat_on    : std_logic_vector(4 downto 0);
+    signal color_sel  : unsigned(1 downto 0);
+    signal puff_sel   : unsigned(1 downto 0);
+
 begin
+
+    -- Feature switches are slow levels: synchronise, invert (down = on).
+    -- Colour and puffiness are only read when done is pressed, movement is
+    -- read once per frame, so no debounce is needed.
+    feat_process : process (clock, reset)
+    begin
+        if (reset = '1') then
+            feat_meta <= (others => '1');
+            feat_sync <= (others => '1');
+        elsif (rising_edge(clock)) then
+            feat_meta <= feat_sw_n;
+            feat_sync <= feat_meta;
+        end if;
+    end process feat_process;
+    feat_on   <= not feat_sync;
+    color_sel <= unsigned(feat_on(1 downto 0));
+    puff_sel  <= unsigned(feat_on(3 downto 2));
 
     u_video_store : video_store
         generic map ( ADDR_W => ADDR_W )
@@ -297,6 +330,9 @@ begin
                    cam_rd_data => rd_data,
                    pixel => pixel,
                    pixel_valid => pixel_valid,
-                   missed => missed );
+                   missed => missed,
+                   color_sel => color_sel,
+                   puff_sel => puff_sel,
+                   move_en => feat_on(4) );
 
 end architecture structural;

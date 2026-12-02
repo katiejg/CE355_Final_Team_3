@@ -93,7 +93,7 @@ set_clock_groups -asynchronous -group [get_clocks {cam_clk}]
 # Set False Path
 #**************************************************************
 # Pushbuttons: asynchronous, human-speed inputs.
-set_false_path -from [get_ports {reset_n keys_n[*] done_n}]
+set_false_path -from [get_ports {reset_n keys_n[*] done_n feat_sw_n[*]}]
 
 # Debug LED (a line ran out of drawing time): nothing reads it back or
 # cares when in the cycle it lands.

@@ -44,7 +44,9 @@ entity shape_builder is
         div_tag     : out std_logic_vector(DIV_TAG_W - 1 downto 0);
         div_done    : in  std_logic;
         div_q       : in  signed(DIV_NUMER_W - 1 downto 0);
-        div_tag_out : in  std_logic_vector(DIV_TAG_W - 1 downto 0)
+        div_tag_out : in  std_logic_vector(DIV_TAG_W - 1 downto 0);
+        -- puffiness for this build (render3d holds it from the done press)
+        puff_k      : in  unsigned(3 downto 0) := to_unsigned(INFLATE_K, 4)
     );
 end entity shape_builder;
 
@@ -174,7 +176,7 @@ begin
     u_height : entity work.inflate_height
         port map (clock, reset, go_height, shift_s, d_rd_addr, unsigned(d_rd_slv),
                   dh_we, dh_wr_addr, dh_wr_data, sqh_valid, sqh_rad, sq_done, sq_root,
-                  g_we, g_wr_addr, g_wr_data, dn_height);
+                  g_we, g_wr_addr, g_wr_data, dn_height, puff_k);
 
     u_normals : entity work.normals_gen
         port map (clock, reset, go_normals, x0_s, y0_s, cx_s, cy_s, shift_s,

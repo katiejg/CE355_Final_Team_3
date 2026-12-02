@@ -23,6 +23,17 @@ package render_pkg is
     constant MAX_OUTLINE      : natural := MAX_POINTS * CURVE_STEPS;   -- 256
     constant GRID             : natural := 32;                         -- vertices per side
     constant INFLATE_K        : natural := 6;
+    -- Puffiness: K picked by switches SW4-SW5 when a shape is built
+    -- (00 normal, 01 flat, 10 puffy, 11 extra flat).  Capped at 8: K = 10
+    -- left only ~50 of 3,200 clocks spare on the slowest line.
+    type k_array_t is array (0 to 3) of natural range 0 to 15;
+    constant PUFF_K           : k_array_t := (INFLATE_K, 3, 8, 2);
+
+    -- ---- movement (switch SW6): bob +-BOB_PX and breathe (camera
+    -- distance +-48 px, about +-10% size), triangle wave over 128 frames
+    constant MOVE_PHASE_W : natural := 7;               -- 128 frames, ~2.1 s
+    constant BOB_W        : natural := 6;               -- signed px, -10 .. 9
+    constant BREATHE_W    : natural := 8;               -- signed px, -48 .. 46
 
     -- ---- view ----
     constant FOCAL_LOG2 : natural := 9;                 -- FOCAL = 512, a shift
@@ -36,7 +47,14 @@ package render_pkg is
     constant NGROUPS  : natural := 2 * (GRID - 1);      -- 62
 
     -- ---- colours (RGB888) ----
-    constant OBJ_COLOR    : std_logic_vector(23 downto 0) := x"E0A040";
+    -- Object colour: picked from PALETTE by switches SW2-SW3 when a shape is
+    -- built (00 green, 01 blue, 10 red, 11 purple).  C: config.h PALETTE.
+    type rgb_array_t is array (0 to 3) of std_logic_vector(23 downto 0);
+    constant PALETTE      : rgb_array_t := (x"40C050",      -- green
+                                            x"3070E0",      -- blue
+                                            x"E03838",      -- red
+                                            x"9848D0");     -- purple
+    constant OBJ_COLOR    : std_logic_vector(23 downto 0) := PALETTE(0);
     constant BG_COLOR     : std_logic_vector(23 downto 0) := x"202028";
     constant CURSOR_COLOR : std_logic_vector(23 downto 0) := x"FFFFFF";
     constant POINT_COLOR  : std_logic_vector(23 downto 0) := x"FF3030";

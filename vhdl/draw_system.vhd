@@ -30,6 +30,9 @@ entity draw_system is
         -- ACTIVE LOW: (0) down, (1) up, (2) right, (3) left, (4) place point
         keys_n         : in    std_logic_vector(4 downto 0);
         done_n         : in    std_logic;   -- ACTIVE LOW: build the 3D shape
+        -- ACTIVE LOW (switch down = on): (1:0) SW3,SW2 colour,
+        -- (3:2) SW5,SW4 puffiness, (4) SW6 move (bob + breathe)
+        feat_sw_n      : in    std_logic_vector(4 downto 0);
         led_missed     : out   std_logic;   -- on: a line ran out of drawing time
         --hex0           : out   std_logic_vector(6 downto 0);   -- filter number,
         --hex1           : out   std_logic_vector(6 downto 0);   -- two digits
@@ -162,7 +165,8 @@ architecture rtl of draw_system is
             pixel_req   : in  std_logic;
             pixel       : out std_logic_vector(23 downto 0);
             pixel_valid : out std_logic;
-            missed      : out std_logic
+            missed      : out std_logic;
+            feat_sw_n   : in  std_logic_vector(4 downto 0)
         );
     end component;
 
@@ -333,7 +337,8 @@ begin
             pixel_req   => pixel_req,
             pixel       => pixel,
             pixel_valid => open,
-            missed      => led_missed
+            missed      => led_missed,
+            feat_sw_n   => feat_sw_n
         );
 
     --------------------------------------------------------------------

@@ -14,6 +14,13 @@ use work.render_pkg.all;
 -- shape_builder (while building) and frame_setup (every frame), and each
 -- only sees divider results while it owns the divider.
 -- Replaces `filters` on the read side of image_processor.
+--
+-- Play features (all 0 = the plain design, exactly as the C model):
+--   color_sel (SW2-3) -- object colour, PALETTE index
+--   puff_sel  (SW4-5) -- puffiness, PUFF_K index
+--       both are latched when done is pressed, so each shape keeps its own
+--       colour and puffiness; to change them, rebuild (press done again)
+--   move_en   (SW6)   -- bob + breathe, live (see render_ctrl)
 --------------------------------------------------------------------------
 entity render3d is
     generic (
@@ -41,7 +48,11 @@ entity render3d is
         pixel       : out std_logic_vector(23 downto 0);
         pixel_valid : out std_logic;
         -- debug
-        missed      : out std_logic
+        missed      : out std_logic;
+        -- play features (defaults: off)
+        color_sel   : in  unsigned(1 downto 0) := "00";
+        puff_sel    : in  unsigned(1 downto 0) := "00";
+        move_en     : in  std_logic := '0'
     );
 end entity render3d;
 
@@ -78,6 +89,11 @@ architecture rtl of render3d is
     signal lr_busy    : std_logic;
     -- points for the overlay
     signal points     : point_array_t;
+    -- per-shape colour and puffiness (latched on build), movement offsets
+    signal shape_rgb  : std_logic_vector(23 downto 0);
+    signal shape_k    : unsigned(3 downto 0);
+    signal bob        : signed(BOB_W - 1 downto 0);
+    signal breathe    : signed(BREATHE_W - 1 downto 0);
     -- dots are hidden from a build until the next point is placed
     signal dots_hidden : std_logic;
     signal dot_count   : unsigned(5 downto 0);
@@ -86,19 +102,20 @@ begin
     u_ctrl : entity work.render_ctrl
         generic map (FRAMES_PER_STEP)
         port map (clock, reset, build, frame_sync, sb_start, sb_done, fs_start, fs_done,
-                  line0, ry, obj_en, div_shape);
+                  line0, ry, obj_en, div_shape, move_en, bob, breathe);
 
     u_shape : entity work.shape_builder
         port map (clock, reset, pt_we, pt_addr, pt_x, pt_y, pt_count, sb_start,
                   sb_busy, sb_done, x0, y0, cx, cy, shift,
                   fs_g_addr, g_data, n_addr, n_data,
-                  sb_dv, sb_dn, sb_dd, sb_dt, sb_done_div, dq, dt_out);
+                  sb_dv, sb_dn, sb_dd, sb_dt, sb_done_div, dq, dt_out, shape_k);
 
     u_frame : entity work.frame_setup
         port map (clock, reset, fs_start, ry, to_unsigned(TILT, ANGLE_W), fs_done,
                   x0, y0, cx, cy, shift, fs_g_addr, g_data, n_addr, n_data,
                   fs_dv, fs_dn, fs_dd, fs_dt, fs_done_div, dq, dt_out,
-                  lr_v_addr, lr_v_data, lr_t_addr, lr_t_data, groups, tri_count);
+                  lr_v_addr, lr_v_data, lr_t_addr, lr_t_data, groups, tri_count,
+                  shape_rgb, bob, breathe);
 
     -- ---- shared divider ----
     dv <= sb_dv when div_shape = '1' else fs_dv;
@@ -123,6 +140,20 @@ begin
                   points, dot_count, cam_rd_addr, cam_rd_data,
                   disp_sel, disp_rd, disp_x, disp_cov, disp_color, ls_comp, ly_comp,
                   pixel, pixel_valid);
+
+    -- ---- colour and puffiness for this shape: read the switches on done ----
+    shape_process : process (clock, reset)
+    begin
+        if (reset = '1') then
+            shape_rgb <= PALETTE(0);
+            shape_k   <= to_unsigned(PUFF_K(0), 4);
+        elsif (rising_edge(clock)) then
+            if (build = '1') then
+                shape_rgb <= PALETTE(to_integer(color_sel));
+                shape_k   <= to_unsigned(PUFF_K(to_integer(puff_sel)), 4);
+            end if;
+        end if;
+    end process shape_process;
 
     -- ---- placed-point dots: hidden once the shape is built ----
     -- A build hides them; the next placed point (which starts a new list,

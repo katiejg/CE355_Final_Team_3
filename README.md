@@ -113,6 +113,11 @@ on switch 0. All inputs are active low and debounced in the design.
 | Move cursor left | `keys_n[3]` | push-button | PIN_CH71 | Lab 4 `keys_n[3]` |
 | Place a point | `keys_n[4]` | switch 0 | PIN_BM62 | Lab 4 `keys_n[4]`, Lab 2 `sw[0]` |
 | Build the 3D shape (done) | `done_n` | switch 1 | PIN_BP62 | Lab 2 `sw[1]` |
+| Colour (low bit) | `feat_sw_n[0]` | switch 2 | PIN_BH62 | Lab 2 `sw[2]` |
+| Colour (high bit) | `feat_sw_n[1]` | switch 3 | PIN_BH59 | Lab 2 `sw[3]` |
+| Puffiness (low bit) | `feat_sw_n[2]` | switch 4 | PIN_BM59 | Lab 2 `sw[4]` |
+| Puffiness (high bit) | `feat_sw_n[3]` | switch 5 | PIN_BK59 | Lab 2 `sw[5]` |
+| Move (bob + breathe) | `feat_sw_n[4]` | switch 6 | PIN_BU62 | Lab 2 `sw[6]` |
 | Reset (clears all points) | `reset_n` | reset button | PIN_BM78 | every lab |
 
 - **Directions** use the same buttons as Lab 4's panning (KEY3 left, KEY2
@@ -126,6 +131,13 @@ on switch 0. All inputs are active low and debounced in the design.
 - **Points:** up to 32. Building needs at least 3. The red dots disappear
   once the shape is built. The next point you place starts a new shape (the
   current one stays on screen until you build the new one).
+- **Feature switches** (down = on, read as levels, not flips):
+  - **Colour, switches 3 and 2:** 00 green, 01 blue, 10 red, 11 purple.
+  - **Puffiness, switches 5 and 4:** 00 normal, 01 flat, 10 puffy, 11 extra flat.
+  - Colour and puffiness are read when you build, so each shape keeps its own.
+    To change the current shape, set the switches and flip done again.
+  - **Move, switch 6:** the shape bobs up and down and gently grows and
+    shrinks, about every 2 seconds. Takes effect right away.
 
 | Output | Port | Board output | Pin | Same as |
 |---|---|---|---|---|

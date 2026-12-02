@@ -45,7 +45,11 @@ entity frame_setup is
         lr_t_addr   : in  unsigned(TRI_AW - 1 downto 0);
         lr_t_data   : out std_logic_vector(TRI_DW - 1 downto 0);
         groups      : out group_array_t;
-        tri_count   : out unsigned(TRI_AW - 1 downto 0)
+        tri_count   : out unsigned(TRI_AW - 1 downto 0);
+        -- per-shape colour and this frame's movement (defaults: as before)
+        rgb         : in  std_logic_vector(23 downto 0)  := PALETTE(0);
+        bob         : in  signed(BOB_W - 1 downto 0)     := (others => '0');
+        breathe     : in  signed(BREATHE_W - 1 downto 0) := (others => '0')
     );
 end entity frame_setup;
 
@@ -163,13 +167,13 @@ begin
         port map (clock, reset, go_x, trig(0), trig(1), trig(2), trig(3),
                   x0, y0, cx, cy, shift, xg_addr, g_data,
                   x_dv, x_dn, x_dd, x_dt, x_done, div_q, div_tag_out,
-                  v_we, v_wr_addr, v_wr_data, dn_x);
+                  v_we, v_wr_addr, v_wr_data, dn_x, bob, breathe);
 
     u_tris : entity work.tri_setup
         port map (clock, reset, go_t, trig(0), trig(1), trig(2), trig(3),
                   tg_addr, g_data, v_rd_ts, v_rd_data, n_addr, n_data,
                   t_dv, t_dn, t_dd, t_dt, t_done, div_q, div_tag_out,
-                  t_we, t_wr_addr, t_wr_data, groups, tri_count, dn_t);
+                  t_we, t_wr_addr, t_wr_data, groups, tri_count, dn_t, rgb);
 
     -- ---- muxes: transform runs first, then tri_setup ----
     -- Each collector only sees divider results while its own block runs,

@@ -13,7 +13,8 @@ use work.render_pkg.all;
 --   Backward pass (1023 -> 0):        inside d = min(d, right, down (+2),
 --                 down-right, down-left (+3))
 --   Neighbours off the grid count as 0 (outside).
---   Heights: e = d - 3 (0 if d <= 3), h = INFLATE_K * sqrt((e << shift) << 31)
+--   Heights: e = d - 3 (0 if d <= 3), h = k * sqrt((e << shift) << 31)
+--   k is the puffiness (input; INFLATE_K = 6 by default, at most 8)
 --   Grid RAM out: inside & h  (inside = d /= 0).
 --
 -- FSM (two-process, one vertex at a time):
@@ -43,7 +44,9 @@ entity inflate_height is
         g_we        : out std_logic;
         g_addr      : out unsigned(GRID_AW - 1 downto 0);
         g_data      : out std_logic_vector(GRID_DW - 1 downto 0);
-        done        : out std_logic
+        done        : out std_logic;
+        -- puffiness (held for the whole build)
+        k           : in  unsigned(3 downto 0) := to_unsigned(INFLATE_K, 4)
     );
 end entity inflate_height;
 
@@ -127,7 +130,7 @@ begin
 
     fsm_process : process (start, shift, d_rd_data, sq_done, sq_root, state,
                            pass, v, nk, d, self_d, d_wr_addr_r, d_wr_data_r,
-                           sq_rad_r, g_addr_r, g_data_r, ni, nj)
+                           sq_rad_r, g_addr_r, g_data_r, ni, nj, k)
         variable e : integer range 0 to 255;
     begin
         -- defaults: hold every register, no pulses
@@ -211,7 +214,7 @@ begin
             when S_SQ_WAIT =>
                 if (sq_done = '1') then
                     g_data_c <= '1' & std_logic_vector(
-                                resize(to_unsigned(INFLATE_K, 4) * sq_root, HEIGHT_W));
+                                resize(k * sq_root, HEIGHT_W));
                     state_c  <= S_WRITE_G;
                 end if;
 

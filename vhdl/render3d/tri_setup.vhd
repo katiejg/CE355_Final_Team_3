@@ -27,8 +27,14 @@ use work.fixed_pkg.all;
 -- Front-end FSM:
 --   S_CELL_ADDR <-> S_CELL_WAIT (4 corners) -> not all inside: S_NEXT_CELL
 --   -> per half: S_VERT_RD <-> S_VERT_WAIT (3 corners + normal) -> S_CALC_AREA
---   -> S_ORIENT -> S_CLIP -> S_SHADE1 -> S_SHADE2 -> S_ISSUE_X -> S_ISSUE_Y
---   -> S_NEXT_HALF -> ... -> S_WAIT_DONE (until every entry is written)
+--   -> S_ORIENT -> S_CLIP -> S_SHADE1 -> S_SHADE2 -> S_SHADE3 -> S_SHADE4
+--   -> S_ISSUE_X -> S_ISSUE_Y -> S_NEXT_HALF -> ... -> S_WAIT_DONE (until
+--   every entry is written)
+--
+-- Shading is split over S_SHADE1..4 (one multiply level per clock) so it
+-- meets the 100 MHz clock; done in one clock it took ~21 ns.  Same maths,
+-- same result as tri_setup.c.  The object colour comes in on `rgb` (picked
+-- per shape by render3d; default PALETTE(0)).
 --------------------------------------------------------------------------
 entity tri_setup is
     port (
@@ -60,14 +66,16 @@ entity tri_setup is
         t_data      : out std_logic_vector(TRI_DW - 1 downto 0);
         groups      : out group_array_t;
         tri_count   : out unsigned(TRI_AW - 1 downto 0);
-        done        : out std_logic
+        done        : out std_logic;
+        -- object colour (RGB888) for this shape
+        rgb         : in  std_logic_vector(23 downto 0) := PALETTE(0)
     );
 end entity tri_setup;
 
 architecture rtl of tri_setup is
     type state_t is (S_IDLE, S_CELL_ADDR, S_CELL_WAIT, S_VERT_RD, S_VERT_WAIT,
-                     S_CALC_AREA, S_ORIENT, S_CLIP, S_SHADE1, S_SHADE2, S_ISSUE_X,
-                     S_ISSUE_Y, S_NEXT_HALF, S_NEXT_CELL, S_WAIT_DONE);
+                     S_CALC_AREA, S_ORIENT, S_CLIP, S_SHADE1, S_SHADE2, S_SHADE3,
+                     S_SHADE4, S_ISSUE_X, S_ISSUE_Y, S_NEXT_HALF, S_NEXT_CELL, S_WAIT_DONE);
     signal state, state_c : state_t;
 
     -- front end
@@ -85,6 +93,9 @@ architecture rtl of tri_setup is
     signal ymin, ymin_c, ymax, ymax_c : unsigned(8 downto 0);
     signal numx, numx_c, numy, numy_c : signed(DIV_NUMER_W - 1 downto 0);
     signal rx1, rx1_c, rz1, rz1_c     : fix_t;
+    signal ry1, ry1_c, rz2, rz2_c     : fix_t;                       -- S_SHADE1 -> S_SHADE2
+    signal dot_abs, dot_abs_c   : signed(63 downto 0);               -- S_SHADE2 -> S_SHADE3
+    signal shade8, shade8_c     : unsigned(7 downto 0);              -- S_SHADE3 -> S_SHADE4
     signal color, color_c       : std_logic_vector(19 downto 0);
     signal issued, issued_c     : integer range 0 to MAX_TRIS;
     signal front_done, front_done_c : std_logic;
@@ -149,6 +160,9 @@ begin
             ymin        <= (others => '0');  ymax <= (others => '0');
             numx        <= (others => '0');  numy <= (others => '0');
             rx1         <= (others => '0');  rz1 <= (others => '0');
+            ry1         <= (others => '0');  rz2 <= (others => '0');
+            dot_abs     <= (others => '0');
+            shade8      <= (others => '0');
             color       <= (others => '0');
             issued      <= 0;
             front_done  <= '1';
@@ -177,6 +191,9 @@ begin
             ymin        <= ymin_c;  ymax <= ymax_c;
             numx        <= numx_c;  numy <= numy_c;
             rx1         <= rx1_c;  rz1 <= rz1_c;
+            ry1         <= ry1_c;  rz2 <= rz2_c;
+            dot_abs     <= dot_abs_c;
+            shade8      <= shade8_c;
             color       <= color_c;
             issued      <= issued_c;
             front_done  <= front_done_c;
@@ -198,13 +215,12 @@ begin
     fsm_process : process (start, ca, sa, cb, sb, g_data, v_data, n_data, state,
                            layer, j, i, half, ck, all_in, c, nx, ny, nz,
                            area, flip, ymin, ymax, numx, numy, rx1, rz1,
-                           color, issued, front_done, div_numer_r,
+                           ry1, rz2, dot_abs, shade8, rgb, color, issued, front_done, div_numer_r,
                            div_denom_r, div_tag_r, written)
         variable dx1, dy1, dx2, dy2 : signed(15 downto 0);
         variable dz1, dz2           : signed(31 downto 0);
         variable xmin, xmax         : signed(COORD_W - 1 downto 0);
         variable ylo, yhi           : signed(COORD_W - 1 downto 0);
-        variable ry1, rz2           : fix_t;
         variable dot                : signed(63 downto 0);
         variable lit                : signed(79 downto 0);
         variable shade              : unsigned(31 downto 0);
@@ -224,6 +240,9 @@ begin
         ymin_c       <= ymin;  ymax_c <= ymax;
         numx_c       <= numx;  numy_c <= numy;
         rx1_c        <= rx1;  rz1_c <= rz1;
+        ry1_c        <= ry1;  rz2_c <= rz2;
+        dot_abs_c    <= dot_abs;
+        shade8_c     <= shade8;
         color_c      <= color;
         issued_c     <= issued;
         front_done_c <= front_done;
@@ -327,26 +346,37 @@ begin
                     state_c <= S_SHADE1;
                 end if;
 
-            -- shade, step 2: rotate about X, |n . L|, colour
+            -- shade, step 2: rotate about X
             when S_SHADE1 =>
-                ry1 := fmul(ny, cb) - fmul(rz1, sb);
-                rz2 := fmul(ny, sb) + fmul(rz1, cb);
+                ry1_c   <= fmul(ny, cb) - fmul(rz1, sb);
+                rz2_c   <= fmul(ny, sb) + fmul(rz1, cb);
+                state_c <= S_SHADE2;
+
+            -- shade, step 3: |n . L|
+            when S_SHADE2 =>
                 dot := resize(rx1 * to_signed(77, 32) + ry1 * to_signed(128, 32)
                               + rz2 * to_signed(-205, 32), 64);
                 if (dot < 0) then dot := -dot; end if;
+                dot_abs_c <= dot;
+                state_c   <= S_SHADE3;
+
+            -- shade, step 4: brightness
+            when S_SHADE3 =>
                 -- shade = AMBIENT + DIFFUSE * |n . L| / (1024 * 256)
-                lit   := shift_right(dot * to_signed(191, 16), NORM_FRAC + 8);
+                lit   := shift_right(dot_abs * to_signed(191, 16), NORM_FRAC + 8);
                 shade := 64 + unsigned(lit(31 downto 0));
                 if (shade > 255) then shade := to_unsigned(255, 32); end if;
-                r8 := resize(unsigned(OBJ_COLOR(23 downto 16)) * shade(7 downto 0), 16);
-                g8 := resize(unsigned(OBJ_COLOR(15 downto 8))  * shade(7 downto 0), 16);
-                b8 := resize(unsigned(OBJ_COLOR(7 downto 0))   * shade(7 downto 0), 16);
+                shade8_c <= shade(7 downto 0);
+                state_c  <= S_SHADE4;
+
+            -- shade, step 5: colour = object colour * brightness
+            when S_SHADE4 =>
+                r8 := unsigned(rgb(23 downto 16)) * shade8;
+                g8 := unsigned(rgb(15 downto 8))  * shade8;
+                b8 := unsigned(rgb(7 downto 0))   * shade8;
                 -- RGB888 -> RGB686 (pixel_pkg.pack686): R[7:2] G[7:0] B[7:2]
                 color_c <= std_logic_vector(r8(15 downto 10)) & std_logic_vector(g8(15 downto 8))
                            & std_logic_vector(b8(15 downto 10));
-                state_c <= S_SHADE2;
-
-            when S_SHADE2 =>
                 state_c <= S_ISSUE_X;
 
             when S_ISSUE_X =>

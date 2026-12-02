@@ -41,6 +41,6 @@
 
 // ---- colors (RGB888; packed to RGB686 on the way into the frame buffer) ----
 #define BG_COLOR  0x202028
-#define OBJ_COLOR 0xE0A040
+#define OBJ_COLOR 0x40C050             // green = PALETTE[0] (render_pkg.vhd), switches SW2-3 = 00
 
 #endif

@@ -51,6 +51,11 @@ New or changed ports on `draw_system` (all buttons active low):
 | `keys_n[3]` | in | KEY3 | PIN_CH71 | cursor left |
 | `keys_n[4]` | in | SW0 | PIN_BM62 | place a point (flip down, then up) |
 | `done_n` | in | SW1 | PIN_BP62 | build the 3D shape (flip down, then up) |
+| `feat_sw_n[0]` | in | SW2 | PIN_BH62 | colour, low bit (down = 1; read on done) |
+| `feat_sw_n[1]` | in | SW3 | PIN_BH59 | colour, high bit: 00 green, 01 blue, 10 red, 11 purple |
+| `feat_sw_n[2]` | in | SW4 | PIN_BM59 | puffiness, low bit (read on done) |
+| `feat_sw_n[3]` | in | SW5 | PIN_BK59 | puffiness, high bit: 00 normal, 01 flat, 10 puffy, 11 extra flat |
+| `feat_sw_n[4]` | in | SW6 | PIN_BU62 | move: bob + breathe (down = on, live) |
 | `reset_n` | in | reset button | PIN_BM78 | reset: clears the points |
 | `led_missed` | out | LED0 | PIN_CC71 | on = a line ran out of drawing time |
 
