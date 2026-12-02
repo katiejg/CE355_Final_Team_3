@@ -3,24 +3,24 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Setup 'u_video_pll|video_pll_outclk1'
-Slack : -10.847
-TNS   : -292.550
+Slack : 0.026
+TNS   : 0.000
 Corner: Slow fix4 0C Model
 
 Type  : Setup 'u_video_pll|video_pll_refclk'
-Slack : 16.796
+Slack : 17.012
 TNS   : 0.000
 Corner: Slow fix4 0C Model
 
 Type  : Setup 'cam_clk'
-Slack : 29.345
+Slack : 30.211
 TNS   : 0.000
-Corner: Slow fix4 0C Model
+Corner: Slow fix4a 0C Model
 
 Type  : Hold 'cam_clk'
-Slack : 0.007
+Slack : 0.003
 TNS   : 0.000
-Corner: Fast fix4 0C Model
+Corner: Slow fix4 0C Model
 
 Type  : Hold 'u_video_pll|video_pll_outclk1'
 Slack : 0.007
@@ -28,22 +28,22 @@ TNS   : 0.000
 Corner: Fast fix4 0C Model
 
 Type  : Hold 'u_video_pll|video_pll_refclk'
-Slack : 0.099
+Slack : 0.088
 TNS   : 0.000
 Corner: Fast fix4 0C Model
 
 Type  : Recovery 'u_video_pll|video_pll_outclk1'
-Slack : 7.028
+Slack : 7.046
 TNS   : 0.000
 Corner: Slow fix4a 0C Model
 
 Type  : Removal 'u_video_pll|video_pll_outclk1'
-Slack : 0.055
+Slack : 0.030
 TNS   : 0.000
 Corner: Fast fix4 0C Model
 
 Type  : Minimum Pulse Width 'u_video_pll|video_pll_outclk1'
-Slack : 4.417
+Slack : 4.420
 TNS   : 0.000
 Corner: Slow fix4a 0C Model
 
@@ -53,12 +53,12 @@ TNS   : 0.000
 Corner: Slow fix4 100C Model
 
 Type  : Minimum Pulse Width 'u_video_pll|video_pll_refclk'
-Slack : 9.606
+Slack : 9.601
 TNS   : 0.000
 Corner: Slow fix4a 0C Model
 
 Type  : Minimum Pulse Width 'cam_clk'
-Slack : 17.804
+Slack : 17.940
 TNS   : 0.000
 Corner: Slow fix4 100C Model
 
@@ -68,18 +68,18 @@ TNS   : 0.000
 Corner: Slow fix4 0C Model
 
 Type  : Slow fix4 100C Model Max Skew 'set_max_skew'
-Slack : 8.517
+Slack : 8.991
 
 Type  : Slow fix4 0C Model Max Skew 'set_max_skew'
-Slack : 8.308
+Slack : 8.831
 
 Type  : Slow fix4a 0C Model Max Skew 'set_max_skew'
-Slack : 8.305
+Slack : 8.831
 
 Type  : Fast fix4 0C Model Max Skew 'set_max_skew'
-Slack : 8.996
+Slack : 9.337
 
 Type  : Net Delay 'set_net_delay'
-Slack : 9.127
+Slack : 9.153
 
 ------------------------------------------------------------

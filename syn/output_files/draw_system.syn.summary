@@ -1,9 +1,9 @@
-Synthesis Status : Successful - Tue Dec  1 19:10:43 2026
+Synthesis Status : Successful - Tue Dec  1 19:51:19 2026
 Revision Name : draw_system
 Top-level Entity Name : draw_system
 Family : Agilex 5
 Quartus Prime Version : 26.1.1 Build 130 08/06/2026 SC Pro Edition
 Device : A5ED013BB32AE4SCS
 Logic utilization estimate (in ALMs) : 19,552 / 46,800 ( 42 % )
-Total dedicated logic registers : 31819
+Total dedicated logic registers : 31927
 Estimated DSP Blocks Post-Merging : 90

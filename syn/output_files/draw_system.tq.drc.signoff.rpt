@@ -1,5 +1,5 @@
 Design Assistant report for draw_system
-Tue Dec  1 19:23:33 2026
+Tue Dec  1 20:07:50 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -7,69 +7,69 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 ; Table of Contents ;
 ---------------------
   1. Legal Notice
-  2. Design Assistant (Signoff) Results - 16 of 85 Rules Failed
+  2. Design Assistant (Signoff) Results - 12 of 85 Rules Failed
   3. CDC-50001 - 1-Bit Asynchronous Transfer Not Synchronized
   4. TMC-20012 - Missing Output Delay Constraint
   5. CLK-30026 - Missing Clock Assignment
   6. RES-50001 - Asynchronous Reset Is Not Synchronized
   7. RES-50003 - Asynchronous Reset with Insufficient Constraints
-  8. TMC-20204 - Endpoints of Paths Failing Setup Analysis with Retiming Restrictions
-  9. FLP-10000 - Physical RAM with Utilization Below Threshold
- 10. TMC-20025 - Ignored or Overridden Constraints
- 11. CLK-30032 - Improper Clock Targets
- 12. LNT-30023 - Reset Nets with Polarity Conflict
- 13. TMC-20206 - DSP Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis
- 14. TMC-20214 - Buses with Incoming Paths Failing Setup Analysis with Multiple Sequential Adder Chains
- 15. TMC-20215 - Buses with Incoming Paths Failing Setup Analysis with Multipliers Implemented in Logic
- 16. TMC-20602 - Registers with High Timing Path Endpoint Tension
- 17. TMC-20601 - Registers with High Immediate Fan-Out Tension
- 18. LNT-30010 - Nets Driving both Reset and Clock Enable Signals
- 19. CDC-50002 - 1-Bit Asynchronous Transfer with Insufficient Constraints
- 20. CDC-50003 - CE-Type CDC Transfer with Insufficient Constraints
- 21. CDC-50004 - MUX-type CDC Transfer with Insufficient Constraints
- 22. CDC-50005 - CDC Bus Constructed with Multi-bit Synchronizer Chains of Different Lengths
- 23. CDC-50006 - CDC Bus Constructed with Unsynchronized Registers
- 24. CDC-50007 - CDC Bus Constructed with Multi-bit Synchronizer Chains with Insufficient Constraints
- 25. CDC-50011 - Combinational Logic Before Synchronizer Chain
- 26. CDC-50012 - Multiple Clock Domains Driving a Synchronizer Chain
- 27. CLK-30027 - Multiple Clock Assignments Found
- 28. CLK-30028 - Invalid Generated Clock
- 29. CLK-30029 - Invalid Clock Assignments
- 30. CLK-30030 - PLL Setting Violation
- 31. CLK-30033 - Invalid Clock Group Assignment
- 32. CLK-30034 - Clock Pairs Missing Logically Exclusive Clock Group Assignment
- 33. CLK-30035 - Clock Pairs Missing Physically Exclusive Clock Group Assignment
- 34. CLK-30042 - Incorrect Clock Group Type
- 35. RES-50002 - Asynchronous Reset is Insufficiently Synchronized
- 36. RES-50004 - Multiple Asynchronous Resets within Reset Synchronizer Chain
- 37. TMC-20011 - Missing Input Delay Constraint
- 38. TMC-20013 - Partial Input Delay
- 39. TMC-20014 - Partial Output Delay
- 40. TMC-20015 - Inconsistent Min-Max Delay
- 41. TMC-20016 - Invalid Reference Pin
- 42. TMC-20017 - Loops Detected
- 43. TMC-20019 - Partial Multicycle Assignment
- 44. TMC-20022 - I/O Delay Assignment Missing Parameters
- 45. TMC-20023 - Invalid Set Net Delay Assignment
- 46. TMC-20027 - Collection Filter Matching Multiple Types
- 47. TMC-30041 - Constraint with Invalid Clock Reference
- 48. CDC-50103 - Unsynchronized Intra-Clock Forced Synchronizer
- 49. CLK-30031 - Input Delay Assigned to Clock
- 50. FLP-10501 - Top-Level Ports Without Pin Location Assignment
- 51. RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain
- 52. TMC-20018 - Unsupported Latches Detected
- 53. TMC-20021 - Partial Min-Max Delay Assignment
- 54. TMC-20024 - Synchronous Data Delay Assignment
- 55. TMC-20026 - Empty Collection Due To Unmatched Filter
- 56. TMC-20200 - Paths Failing Setup Analysis with Impossible Requirements
- 57. TMC-20201 - Paths Failing Setup Analysis with High Clock Skew
- 58. TMC-20205 - Endpoints of Paths Failing Setup Analysis with Explicit Power-Up States that Restrict Retiming
- 59. TMC-20207 - DSP Blocks with Unregistered Inputs that are the Destination of Paths Failing Setup Analysis
- 60. TMC-20208 - RAM Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis
- 61. TMC-20209 - Paths Failing Setup Analysis with High Routing Delay due to Congestion
- 62. TMC-20210 - Paths Failing Setup Analysis with High Routing Delay Added for Hold
- 63. TMC-20212 - Paths Failing Setup Analysis with Global Routing in Data Path
- 64. TMC-20213 - Paths Failing Setup Analysis with Locally Routed Clock
+  8. FLP-10000 - Physical RAM with Utilization Below Threshold
+  9. TMC-20025 - Ignored or Overridden Constraints
+ 10. CLK-30032 - Improper Clock Targets
+ 11. LNT-30023 - Reset Nets with Polarity Conflict
+ 12. TMC-20602 - Registers with High Timing Path Endpoint Tension
+ 13. TMC-20601 - Registers with High Immediate Fan-Out Tension
+ 14. LNT-30010 - Nets Driving both Reset and Clock Enable Signals
+ 15. CDC-50002 - 1-Bit Asynchronous Transfer with Insufficient Constraints
+ 16. CDC-50003 - CE-Type CDC Transfer with Insufficient Constraints
+ 17. CDC-50004 - MUX-type CDC Transfer with Insufficient Constraints
+ 18. CDC-50005 - CDC Bus Constructed with Multi-bit Synchronizer Chains of Different Lengths
+ 19. CDC-50006 - CDC Bus Constructed with Unsynchronized Registers
+ 20. CDC-50007 - CDC Bus Constructed with Multi-bit Synchronizer Chains with Insufficient Constraints
+ 21. CDC-50011 - Combinational Logic Before Synchronizer Chain
+ 22. CDC-50012 - Multiple Clock Domains Driving a Synchronizer Chain
+ 23. CLK-30027 - Multiple Clock Assignments Found
+ 24. CLK-30028 - Invalid Generated Clock
+ 25. CLK-30029 - Invalid Clock Assignments
+ 26. CLK-30030 - PLL Setting Violation
+ 27. CLK-30033 - Invalid Clock Group Assignment
+ 28. CLK-30034 - Clock Pairs Missing Logically Exclusive Clock Group Assignment
+ 29. CLK-30035 - Clock Pairs Missing Physically Exclusive Clock Group Assignment
+ 30. CLK-30042 - Incorrect Clock Group Type
+ 31. RES-50002 - Asynchronous Reset is Insufficiently Synchronized
+ 32. RES-50004 - Multiple Asynchronous Resets within Reset Synchronizer Chain
+ 33. TMC-20011 - Missing Input Delay Constraint
+ 34. TMC-20013 - Partial Input Delay
+ 35. TMC-20014 - Partial Output Delay
+ 36. TMC-20015 - Inconsistent Min-Max Delay
+ 37. TMC-20016 - Invalid Reference Pin
+ 38. TMC-20017 - Loops Detected
+ 39. TMC-20019 - Partial Multicycle Assignment
+ 40. TMC-20022 - I/O Delay Assignment Missing Parameters
+ 41. TMC-20023 - Invalid Set Net Delay Assignment
+ 42. TMC-20027 - Collection Filter Matching Multiple Types
+ 43. TMC-30041 - Constraint with Invalid Clock Reference
+ 44. CDC-50103 - Unsynchronized Intra-Clock Forced Synchronizer
+ 45. CLK-30031 - Input Delay Assigned to Clock
+ 46. FLP-10501 - Top-Level Ports Without Pin Location Assignment
+ 47. RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain
+ 48. TMC-20018 - Unsupported Latches Detected
+ 49. TMC-20021 - Partial Min-Max Delay Assignment
+ 50. TMC-20024 - Synchronous Data Delay Assignment
+ 51. TMC-20026 - Empty Collection Due To Unmatched Filter
+ 52. TMC-20200 - Paths Failing Setup Analysis with Impossible Requirements
+ 53. TMC-20201 - Paths Failing Setup Analysis with High Clock Skew
+ 54. TMC-20204 - Endpoints of Paths Failing Setup Analysis with Retiming Restrictions
+ 55. TMC-20205 - Endpoints of Paths Failing Setup Analysis with Explicit Power-Up States that Restrict Retiming
+ 56. TMC-20206 - DSP Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis
+ 57. TMC-20207 - DSP Blocks with Unregistered Inputs that are the Destination of Paths Failing Setup Analysis
+ 58. TMC-20208 - RAM Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis
+ 59. TMC-20209 - Paths Failing Setup Analysis with High Routing Delay due to Congestion
+ 60. TMC-20210 - Paths Failing Setup Analysis with High Routing Delay Added for Hold
+ 61. TMC-20212 - Paths Failing Setup Analysis with Global Routing in Data Path
+ 62. TMC-20213 - Paths Failing Setup Analysis with Locally Routed Clock
+ 63. TMC-20214 - Buses with Incoming Paths Failing Setup Analysis with Multiple Sequential Adder Chains
+ 64. TMC-20215 - Buses with Incoming Paths Failing Setup Analysis with Multipliers Implemented in Logic
  65. TMC-20216 - Paths Failing Setup Analysis with Inferred-RAM Shift Register Endpoints
  66. TMC-20217 - Paths Failing Setup Analysis with Clock-As-Data
  67. TMC-20219 - DSP Blocks with Restricted Fmax below Required Fmax
@@ -117,7 +117,7 @@ on the Quartus Prime software download page.
 
 
 +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Design Assistant (Signoff) Results - 16 of 85 Rules Failed                                                                                                                                   ;
+; Design Assistant (Signoff) Results - 12 of 85 Rules Failed                                                                                                                                   ;
 +------------------------------------------------------------------------------------------------------------+----------+------------+--------+------------------------------------------------+
 ; Rule                                                                                                       ; Severity ; Violations ; Waived ; Tags                                           ;
 +------------------------------------------------------------------------------------------------------------+----------+------------+--------+------------------------------------------------+
@@ -126,15 +126,11 @@ on the Quartus Prime software download page.
 ; CLK-30026 - Missing Clock Assignment                                                                       ; High     ; 2          ; 0      ; sdc                                            ;
 ; RES-50001 - Asynchronous Reset Is Not Synchronized                                                         ; High     ; 1          ; 0      ; synchronizer                                   ;
 ; RES-50003 - Asynchronous Reset with Insufficient Constraints                                               ; High     ; 1          ; 0      ; synchronizer                                   ;
-; TMC-20204 - Endpoints of Paths Failing Setup Analysis with Retiming Restrictions                           ; Medium   ; 5          ; 0      ; retime                                         ;
 ; FLP-10000 - Physical RAM with Utilization Below Threshold                                                  ; Medium   ; 2          ; 0      ; ram, resource-usage                            ;
 ; TMC-20025 - Ignored or Overridden Constraints                                                              ; Medium   ; 2          ; 0      ; sdc                                            ;
 ; CLK-30032 - Improper Clock Targets                                                                         ; Medium   ; 1          ; 0      ; sdc                                            ;
 ; LNT-30023 - Reset Nets with Polarity Conflict                                                              ; Medium   ; 1          ; 0      ; reset-usage                                    ;
-; TMC-20206 - DSP Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis       ; Medium   ; 1          ; 0      ; dsp                                            ;
-; TMC-20214 - Buses with Incoming Paths Failing Setup Analysis with Multiple Sequential Adder Chains         ; Medium   ; 1          ; 0      ; logic-levels                                   ;
-; TMC-20215 - Buses with Incoming Paths Failing Setup Analysis with Multipliers Implemented in Logic         ; Medium   ; 1          ; 0      ; logic-levels, dsp                              ;
-; TMC-20602 - Registers with High Timing Path Endpoint Tension                                               ; Low      ; 41         ; 0      ; register-duplication, register-spread, place   ;
+; TMC-20602 - Registers with High Timing Path Endpoint Tension                                               ; Low      ; 36         ; 0      ; register-duplication, register-spread, place   ;
 ; TMC-20601 - Registers with High Immediate Fan-Out Tension                                                  ; Low      ; 12         ; 0      ; register-duplication, register-spread, place   ;
 ; LNT-30010 - Nets Driving both Reset and Clock Enable Signals                                               ; Low      ; 3          ; 0      ; reset-usage                                    ;
 ; CDC-50002 - 1-Bit Asynchronous Transfer with Insufficient Constraints                                      ; High     ; 0          ; 0      ; synchronizer                                   ;
@@ -176,13 +172,17 @@ on the Quartus Prime software download page.
 ; TMC-20026 - Empty Collection Due To Unmatched Filter                                                       ; Medium   ; 0          ; 0      ; sdc                                            ;
 ; TMC-20200 - Paths Failing Setup Analysis with Impossible Requirements                                      ; Medium   ; 0          ; 0      ; intrinsic-margin, impossible-requirements, sdc ;
 ; TMC-20201 - Paths Failing Setup Analysis with High Clock Skew                                              ; Medium   ; 0          ; 0      ; intrinsic-margin                               ;
+; TMC-20204 - Endpoints of Paths Failing Setup Analysis with Retiming Restrictions                           ; Medium   ; 0          ; 0      ; retime                                         ;
 ; TMC-20205 - Endpoints of Paths Failing Setup Analysis with Explicit Power-Up States that Restrict Retiming ; Medium   ; 0          ; 0      ; retime                                         ;
+; TMC-20206 - DSP Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis       ; Medium   ; 0          ; 0      ; dsp                                            ;
 ; TMC-20207 - DSP Blocks with Unregistered Inputs that are the Destination of Paths Failing Setup Analysis   ; Medium   ; 0          ; 0      ; dsp                                            ;
 ; TMC-20208 - RAM Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis       ; Medium   ; 0          ; 0      ; ram                                            ;
 ; TMC-20209 - Paths Failing Setup Analysis with High Routing Delay due to Congestion                         ; Medium   ; 0          ; 0      ; route                                          ;
 ; TMC-20210 - Paths Failing Setup Analysis with High Routing Delay Added for Hold                            ; Medium   ; 0          ; 0      ; route                                          ;
 ; TMC-20212 - Paths Failing Setup Analysis with Global Routing in Data Path                                  ; Medium   ; 0          ; 0      ; global-signal, route                           ;
 ; TMC-20213 - Paths Failing Setup Analysis with Locally Routed Clock                                         ; Medium   ; 0          ; 0      ; global-signal, clock-skew                      ;
+; TMC-20214 - Buses with Incoming Paths Failing Setup Analysis with Multiple Sequential Adder Chains         ; Medium   ; 0          ; 0      ; logic-levels                                   ;
+; TMC-20215 - Buses with Incoming Paths Failing Setup Analysis with Multipliers Implemented in Logic         ; Medium   ; 0          ; 0      ; logic-levels, dsp                              ;
 ; TMC-20216 - Paths Failing Setup Analysis with Inferred-RAM Shift Register Endpoints                        ; Medium   ; 0          ; 0      ; ram                                            ;
 ; TMC-20217 - Paths Failing Setup Analysis with Clock-As-Data                                                ; Medium   ; 0          ; 0      ; nonstandard-timing                             ;
 ; TMC-20219 - DSP Blocks with Restricted Fmax below Required Fmax                                            ; Medium   ; 0          ; 0      ; dsp, minimum-pulse-width                       ;
@@ -353,7 +353,7 @@ Rule Parameters:      	max_violations = 500
 +--------------+----------------------+------------------------------+---------------------------------+-----------------------------+--------+
 ; Reset Source ; Reset Source Clock   ; Register Clock               ; Number of Registers Being Reset ; Sample Register Being Reset ; Waived ;
 +--------------+----------------------+------------------------------+---------------------------------+-----------------------------+--------+
-; reset_n      ; Unconstrained domain ; u_video_pll|video_pll_refclk ; 35                              ; u_d8m|reset_n               ;        ;
+; reset_n      ; Unconstrained domain ; u_video_pll|video_pll_refclk ; 37                              ; u_d8m|reset_n               ;        ;
 +--------------+----------------------+------------------------------+---------------------------------+-----------------------------+--------+
 
 
@@ -372,26 +372,6 @@ Rule Parameters:      	max_violations = 500
 
 Status:		FAIL
 Severity:		Medium
-Number of violations: 	5
-Rule Parameters:      	
-		max_violations = 5000
-		maximum_setup_slack = 0
-		to_clock_filter = "*"
-+------------------------------------------------------------------------------------------------------------------------------------------------+
-; TMC-20204 - Endpoints of Paths Failing Setup Analysis with Retiming Restrictions                                                               ;
-+------------------------+----------------------------------------------------------------------+---------------------------------------+--------+
-; Worst-Case Setup Slack ; Node Name                                                            ; Retiming Restriction                  ; Waived ;
-+------------------------+----------------------------------------------------------------------+---------------------------------------+--------+
-; -10.847                ; u_image_processor|u_render3d|u_frame|u_tris|mult_12~DATAOUTA0~AY_REG ; Node uses an asynchronous clear port. ;        ;
-; -10.847                ; u_image_processor|u_render3d|u_frame|u_tris|color[19]                ; Node uses an asynchronous clear port. ;        ;
-; -10.836                ; u_image_processor|u_render3d|u_frame|u_tris|color[18]                ; Node uses an asynchronous clear port. ;        ;
-; -10.805                ; u_image_processor|u_render3d|u_frame|u_tris|color[17]                ; Node uses an asynchronous clear port. ;        ;
-; -10.782                ; u_image_processor|u_render3d|u_frame|u_tris|color[16]                ; Node uses an asynchronous clear port. ;        ;
-+------------------------+----------------------------------------------------------------------+---------------------------------------+--------+
-
-
-Status:		FAIL
-Severity:		Medium
 Number of violations: 	2
 Rule Parameters:      	
 		max_violations = 5000
@@ -402,8 +382,8 @@ Rule Parameters:
 +-----------------------+-------------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------+--------+
 ; Physical RAM Location ; Physical RAM Usage Bits ; Physical RAM Usage Percentage ; Logical RAM Name                                                                                                      ; Waived ;
 +-----------------------+-------------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------+--------+
-; M20K_X5_Y12_N0        ; 608                     ; 3                             ; u_image_processor|u_render3d|u_shape|u_pt_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM            ;        ;
-; M20K_X5_Y20_N0        ; 768                     ; 3.8                           ; u_image_processor|u_render3d|u_div|st[2].neg_rtl_0|auto_generated|altera_syncram4|altera_syncram_impl5|ALTERA_SYNCRAM ;        ;
+; M20K_X97_Y12_N0       ; 608                     ; 3                             ; u_image_processor|u_render3d|u_shape|u_pt_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM            ;        ;
+; M20K_X116_Y43_N0      ; 768                     ; 3.8                           ; u_image_processor|u_render3d|u_div|st[2].neg_rtl_0|auto_generated|altera_syncram4|altera_syncram_impl5|ALTERA_SYNCRAM ;        ;
 +-----------------------+-------------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------+--------+
 
 
@@ -443,63 +423,13 @@ Rule Parameters:      	max_violations = 5000
 +---------------------------------------------------+-------------------------------------------------------+--------------------------------+------------------------------------------------------------+----------------------------+--------+
 ; Driver                                            ; Non-Inverted Signal                                   ; Number of Non-Inverted Signals ; Inverted Signal                                            ; Number of Inverted Signals ; Waived ;
 +---------------------------------------------------+-------------------------------------------------------+--------------------------------+------------------------------------------------------------+----------------------------+--------+
-; u_image_processor|u_render3d|u_shape|u_sqrt|state ; u_image_processor|u_render3d|u_shape|u_sqrt|x[1]|SCLR ; 2                              ; u_image_processor|u_render3d|u_shape|u_sqrt|root_r[2]|SCLR ; 52                         ;        ;
+; u_image_processor|u_render3d|u_shape|u_sqrt|state ; u_image_processor|u_render3d|u_shape|u_sqrt|x[1]|SCLR ; 2                              ; u_image_processor|u_render3d|u_shape|u_sqrt|root_r[2]|SCLR ; 58                         ;        ;
 +---------------------------------------------------+-------------------------------------------------------+--------------------------------+------------------------------------------------------------+----------------------------+--------+
 
 
 Status:		FAIL
-Severity:		Medium
-Number of violations: 	1
-Rule Parameters:      	
-		max_violations = 5000
-		maximum_setup_slack = 0
-		to_clock_filter = "*"
-+--------------------------------------------------------------------------------------------------------+
-; TMC-20206 - DSP Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis   ;
-+------------------------+----------------------------------------------------------------------+--------+
-; Worst-Case Setup Slack ; Node Name                                                            ; Waived ;
-+------------------------+----------------------------------------------------------------------+--------+
-; -10.847                ; u_image_processor|u_render3d|u_frame|u_tris|mult_12~DATAOUTA0~AY_REG ;        ;
-+------------------------+----------------------------------------------------------------------+--------+
-
-
-Status:		FAIL
-Severity:		Medium
-Number of violations: 	1
-Rule Parameters:      	
-		max_violations = 5000
-		maximum_setup_slack = 0
-		to_clock_filter = "*"
-		minimum_number_of_adders = 3
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; TMC-20214 - Buses with Incoming Paths Failing Setup Analysis with Multiple Sequential Adder Chains                                                                                                                                              ;
-+------------------------+-------------------------------------------------------+------------------------+----------------------------------------------------------------------+-------------------------------------------------------+--------+
-; Worst-Case Setup Slack ; Bus Name                                              ; Number of Adder Chains ; From Node                                                            ; To Node                                               ; Waived ;
-+------------------------+-------------------------------------------------------+------------------------+----------------------------------------------------------------------+-------------------------------------------------------+--------+
-; -10.847                ; u_image_processor|u_render3d|u_frame|u_tris|color[*]* ; 6                      ; u_image_processor|u_render3d|u_frame|u_tris|mult_12~DATAOUTA0~AY_REG ; u_image_processor|u_render3d|u_frame|u_tris|color[19] ;        ;
-+------------------------+-------------------------------------------------------+------------------------+----------------------------------------------------------------------+-------------------------------------------------------+--------+
-
-
-Status:		FAIL
-Severity:		Medium
-Number of violations: 	1
-Rule Parameters:      	
-		max_violations = 5000
-		maximum_setup_slack = 0
-		to_clock_filter = "*"
-		minimum_number_of_soft_mult_chains = 2
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; TMC-20215 - Buses with Incoming Paths Failing Setup Analysis with Multipliers Implemented in Logic                                                                                                                                                         ;
-+------------------------+-------------------------------------------------------+-----------------------------------+----------------------------------------------------------------------+-------------------------------------------------------+--------+
-; Worst-Case Setup Slack ; Bus Name                                              ; Number of Multiplier Logic Chains ; From Node                                                            ; To Node                                               ; Waived ;
-+------------------------+-------------------------------------------------------+-----------------------------------+----------------------------------------------------------------------+-------------------------------------------------------+--------+
-; -10.847                ; u_image_processor|u_render3d|u_frame|u_tris|color[*]* ; 4                                 ; u_image_processor|u_render3d|u_frame|u_tris|mult_12~DATAOUTA0~AY_REG ; u_image_processor|u_render3d|u_frame|u_tris|color[19] ;        ;
-+------------------------+-------------------------------------------------------+-----------------------------------+----------------------------------------------------------------------+-------------------------------------------------------+--------+
-
-
-Status:		FAIL
 Severity:		Low
-Number of violations: 	41
+Number of violations: 	36
 Rule Parameters:      	
 		max_violations = 5000
 		minimum_tension = 100000
@@ -510,47 +440,42 @@ Rule Parameters:
 +---------------------------------------------+-------------------+---------------------+-------------------+-------------------------------------------+---------------------------------------------------+--------+
 ; Register Name                               ; Register Location ; Number of Endpoints ; Endpoint Centroid ; Average Distance of Endpoints to Centroid ; Total Distance of Endpoints to Centroid (Tension) ; Waived ;
 +---------------------------------------------+-------------------+---------------------+-------------------+-------------------------------------------+---------------------------------------------------+--------+
-; u_d8m|col[10]                               ; (60, 30)          ; 20573               ; (76, 28)          ; 32                                        ; 676828                                            ;        ;
-; u_d8m|col[5]~_Duplicate                     ; (60, 34)          ; 20509               ; (76, 28)          ; 32                                        ; 675473                                            ;        ;
-; u_d8m|col[0]~_Duplicate_1                   ; (60, 34)          ; 17632               ; (76, 28)          ; 33                                        ; 583164                                            ;        ;
-; u_d8m|col[1]~_Duplicate_6DUPLICATE          ; (80, 24)          ; 13472               ; (78, 23)          ; 28                                        ; 388575                                            ;        ;
-; u_d8m|col[4]~_DuplicateDUPLICATE            ; (60, 34)          ; 9028                ; (76, 31)          ; 38                                        ; 350727                                            ;        ;
-; u_d8m|col[2]~_Duplicate_20                  ; (60, 34)          ; 9945                ; (75, 30)          ; 34                                        ; 346630                                            ;        ;
-; u_d8m|col[2]~_Duplicate_20DUPLICATE         ; (60, 34)          ; 10589               ; (77, 26)          ; 30                                        ; 324818                                            ;        ;
-; u_d8m|col[4]~_Duplicate                     ; (60, 34)          ; 11607               ; (77, 25)          ; 27                                        ; 318992                                            ;        ;
-; u_d8m|col[1]~_Duplicate_5                   ; (60, 34)          ; 7069                ; (73, 37)          ; 34                                        ; 242151                                            ;        ;
-; u_d8m|col[7]~_Duplicate                     ; (100, 33)         ; 10272               ; (98, 29)          ; 22                                        ; 229199                                            ;        ;
-; u_d8m|col[6]~_Duplicate_15                  ; (100, 33)         ; 10272               ; (98, 29)          ; 22                                        ; 229199                                            ;        ;
-; u_d8m|col[7]~_Duplicate_13                  ; (83, 34)          ; 10272               ; (55, 27)          ; 21                                        ; 221522                                            ;        ;
-; u_d8m|col[6]~_Duplicate_16                  ; (60, 34)          ; 10272               ; (55, 27)          ; 21                                        ; 221522                                            ;        ;
-; u_d8m|col[8]~_Duplicate_12                  ; (100, 33)         ; 9632                ; (98, 29)          ; 22                                        ; 216364                                            ;        ;
-; reset_sync[1]                               ; (61, 6)           ; 10916               ; (16, 25)          ; 18                                        ; 206606                                            ;        ;
-; u_d8m|col[8]~_Duplicate_11                  ; (60, 34)          ; 9632                ; (55, 27)          ; 21                                        ; 205814                                            ;        ;
-; u_d8m|col[3]~_Duplicate                     ; (60, 30)          ; 8090                ; (79, 22)          ; 25                                        ; 204624                                            ;        ;
-; u_d8m|col[9]~DUPLICATE                      ; (100, 30)         ; 8992                ; (98, 29)          ; 22                                        ; 200122                                            ;        ;
-; u_d8m|col[9]~_Duplicate_10                  ; (60, 34)          ; 8992                ; (55, 27)          ; 21                                        ; 189378                                            ;        ;
-; u_d8m|col[3]~_DuplicateDUPLICATE            ; (60, 30)          ; 5194                ; (77, 25)          ; 34                                        ; 179932                                            ;        ;
-; u_d8m|col[3]~_Duplicate_8                   ; (83, 34)          ; 4831                ; (75, 35)          ; 33                                        ; 160528                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[13] ; (54, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[12] ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[11] ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[15] ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[14] ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[16] ; (54, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[18] ; (54, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_en       ; (53, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[17] ; (54, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[0]  ; (54, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[1]  ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[2]  ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[3]  ; (53, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[4]  ; (53, 27)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[5]  ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[6]  ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[7]  ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[8]  ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[9]  ; (54, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
-; u_image_processor|u_video_store|wr_addr[10] ; (51, 28)          ; 3000                ; (66, 25)          ; 39                                        ; 117015                                            ;        ;
+; u_d8m|col[10]                               ; (64, 22)          ; 20572               ; (54, 21)          ; 23                                        ; 489933                                            ;        ;
+; u_d8m|col[5]~_Duplicate                     ; (55, 21)          ; 20510               ; (54, 21)          ; 23                                        ; 489100                                            ;        ;
+; u_d8m|col[1]~_Duplicate_6DUPLICATE          ; (55, 21)          ; 18590               ; (54, 21)          ; 24                                        ; 455314                                            ;        ;
+; u_d8m|col[4]~DUPLICATE                      ; (55, 21)          ; 16670               ; (55, 20)          ; 24                                        ; 407405                                            ;        ;
+; u_d8m|col[3]~_Duplicate_7                   ; (55, 21)          ; 16350               ; (55, 20)          ; 24                                        ; 397614                                            ;        ;
+; u_d8m|col[0]                                ; (55, 21)          ; 14430               ; (55, 20)          ; 25                                        ; 361041                                            ;        ;
+; u_d8m|col[2]~_Duplicate_20                  ; (57, 24)          ; 13150               ; (55, 19)          ; 25                                        ; 329524                                            ;        ;
+; reset_sync[1]                               ; (61, 6)           ; 11367               ; (97, 31)          ; 22                                        ; 255891                                            ;        ;
+; u_d8m|col[6]~_Duplicate_16                  ; (39, 17)          ; 9630                ; (37, 20)          ; 16                                        ; 154111                                            ;        ;
+; u_d8m|col[7]                                ; (39, 17)          ; 9630                ; (37, 20)          ; 16                                        ; 154111                                            ;        ;
+; u_d8m|col[7]~_Duplicate_14                  ; (55, 21)          ; 8350                ; (67, 21)          ; 16                                        ; 134014                                            ;        ;
+; u_d8m|col[8]~_Duplicate_12                  ; (41, 19)          ; 7710                ; (35, 20)          ; 16                                        ; 123512                                            ;        ;
+; u_d8m|col[9]~_Duplicate_9DUPLICATE          ; (39, 17)          ; 7710                ; (35, 20)          ; 15                                        ; 122334                                            ;        ;
+; u_d8m|col[2]~DUPLICATE                      ; (57, 24)          ; 6430                ; (51, 26)          ; 18                                        ; 120291                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[13] ; (72, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[12] ; (69, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[11] ; (69, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[15] ; (69, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[14] ; (69, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[16] ; (72, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[18] ; (72, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_en       ; (70, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[17] ; (72, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[0]  ; (68, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[1]  ; (68, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[2]  ; (69, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[3]  ; (70, 29)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[4]  ; (69, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[5]  ; (72, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[6]  ; (72, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[7]  ; (69, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[8]  ; (72, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[9]  ; (70, 29)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_image_processor|u_video_store|wr_addr[10] ; (72, 28)          ; 3000                ; (53, 27)          ; 38                                        ; 116295                                            ;        ;
+; u_d8m|col[8]~_Duplicate_11                  ; (55, 21)          ; 7070                ; (66, 20)          ; 15                                        ; 111368                                            ;        ;
+; u_d8m|col[6]~_Duplicate_15                  ; (55, 21)          ; 7070                ; (66, 20)          ; 15                                        ; 111368                                            ;        ;
 +---------------------------------------------+-------------------+---------------------+-------------------+-------------------------------------------+---------------------------------------------------+--------+
 
 
@@ -566,18 +491,18 @@ Rule Parameters:
 +---------------------------------------------+-------------------+--------------------+------------------+------------------------------------------+--------------------------------------------------+--------+
 ; Register Name                               ; Register Location ; Number of Fan-Outs ; Fan-Out Centroid ; Average Distance of Fan-Outs to Centroid ; Total Distance of Fan-Outs to Centroid (Tension) ; Waived ;
 +---------------------------------------------+-------------------+--------------------+------------------+------------------------------------------+--------------------------------------------------+--------+
-; reset_sync[1]                               ; (61, 6)           ; 10764              ; (16, 25)         ; 18                                       ; 201586                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[8]  ; (51, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[9]  ; (54, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[10] ; (51, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[0]  ; (54, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[1]  ; (51, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[2]  ; (51, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[3]  ; (53, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[4]  ; (53, 27)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[5]  ; (51, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[6]  ; (51, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
-; u_image_processor|u_video_store|wr_addr[7]  ; (51, 28)          ; 3000               ; (66, 25)         ; 39                                       ; 117015                                           ;        ;
+; reset_sync[1]                               ; (61, 6)           ; 11213              ; (97, 31)         ; 22                                       ; 250715                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[8]  ; (72, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[9]  ; (70, 29)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[10] ; (72, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[0]  ; (68, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[1]  ; (68, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[2]  ; (69, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[3]  ; (70, 29)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[4]  ; (69, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[5]  ; (72, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[6]  ; (72, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
+; u_image_processor|u_video_store|wr_addr[7]  ; (69, 28)          ; 3000               ; (53, 27)         ; 38                                       ; 116295                                           ;        ;
 +---------------------------------------------+-------------------+--------------------+------------------+------------------------------------------+--------------------------------------------------+--------+
 
 
@@ -590,8 +515,8 @@ Rule Parameters:      	max_violations = 5000
 +---------------------------------------------------------------+---------------------------+-----------------------------------------------------------------+----------------------------------------------------------------+--------------------------------------+-------------------------------------+--------------------------------+--------+
 ; Driver                                                        ; Asynchronous Reset Signal ; Synchronous Reset Signal                                        ; Clock Enable Signal                                            ; Number of Asynchronous Reset Signals ; Number of Synchronous Reset Signals ; Number of Clock Enable Signals ; Waived ;
 +---------------------------------------------------------------+---------------------------+-----------------------------------------------------------------+----------------------------------------------------------------+--------------------------------------+-------------------------------------+--------------------------------+--------+
-; reset_sync[1]                                                 ; u_hdmi|hdmi_tx_d[2]|CLRN  ; u_image_processor|u_video_store|wr_addr[13]|SCLR                ; u_image_processor|u_render3d|u_div|st[0].tag[31]|ENA           ; 6977                                 ; 41                                  ; 3458                           ;        ;
-; u_image_processor|u_render3d|u_shape|u_stroke|state.s_calc    ; --                        ; u_image_processor|u_render3d|u_shape|u_stroke|i[4]|SCLR         ; u_image_processor|u_render3d|u_shape|u_stroke|ol_addr_r[0]|ENA ; 0                                    ; 16                                  ; 10                             ;        ;
+; reset_sync[1]                                                 ; u_hdmi|hdmi_tx_d[2]|CLRN  ; u_image_processor|u_video_store|wr_addr[13]|SCLR                ; u_image_processor|u_render3d|u_div|st[0].tag[31]|ENA           ; 7377                                 ; 41                                  ; 3507                           ;        ;
+; u_image_processor|u_render3d|u_shape|u_stroke|state.s_calc    ; --                        ; u_image_processor|u_render3d|u_shape|u_stroke|i[4]|SCLR         ; u_image_processor|u_render3d|u_shape|u_stroke|ol_addr_r[0]|ENA ; 0                                    ; 18                                  ; 10                             ;        ;
 ; u_image_processor|u_render3d|u_shape|u_height|state.s_write_g ; --                        ; u_image_processor|u_render3d|u_shape|u_height|g_data_r[18]|SCLR ; u_image_processor|u_render3d|u_shape|u_height|g_addr_r[0]|ENA  ; 0                                    ; 22                                  ; 10                             ;        ;
 +---------------------------------------------------------------+---------------------------+-----------------------------------------------------------------+----------------------------------------------------------------+--------------------------------------+-------------------------------------+--------------------------------+--------+
 
@@ -960,9 +885,33 @@ Rule Parameters:
 		max_violations = 5000
 		maximum_setup_slack = 0
 		to_clock_filter = "*"
++----------------------------------------------------------------------------------+
+; TMC-20204 - Endpoints of Paths Failing Setup Analysis with Retiming Restrictions ;
++----------------------------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	
+		max_violations = 5000
+		maximum_setup_slack = 0
+		to_clock_filter = "*"
 +------------------------------------------------------------------------------------------------------------+
 ; TMC-20205 - Endpoints of Paths Failing Setup Analysis with Explicit Power-Up States that Restrict Retiming ;
 +------------------------------------------------------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	
+		max_violations = 5000
+		maximum_setup_slack = 0
+		to_clock_filter = "*"
++------------------------------------------------------------------------------------------------------+
+; TMC-20206 - DSP Blocks with Unregistered Outputs that are the Source of Paths Failing Setup Analysis ;
++------------------------------------------------------------------------------------------------------+
 
 
 Status:		PASS
@@ -1035,6 +984,32 @@ Rule Parameters:
 +--------------------------------------------------------------------+
 ; TMC-20213 - Paths Failing Setup Analysis with Locally Routed Clock ;
 +--------------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	
+		max_violations = 5000
+		maximum_setup_slack = 0
+		to_clock_filter = "*"
+		minimum_number_of_adders = 3
++----------------------------------------------------------------------------------------------------+
+; TMC-20214 - Buses with Incoming Paths Failing Setup Analysis with Multiple Sequential Adder Chains ;
++----------------------------------------------------------------------------------------------------+
+
+
+Status:		PASS
+Severity:		Medium
+Number of violations: 	0
+Rule Parameters:      	
+		max_violations = 5000
+		maximum_setup_slack = 0
+		to_clock_filter = "*"
+		minimum_number_of_soft_mult_chains = 2
++----------------------------------------------------------------------------------------------------+
+; TMC-20215 - Buses with Incoming Paths Failing Setup Analysis with Multipliers Implemented in Logic ;
++----------------------------------------------------------------------------------------------------+
 
 
 Status:		PASS

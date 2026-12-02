@@ -1,5 +1,5 @@
 Assembler report for draw_system
-Tue Dec  1 19:23:54 2026
+Tue Dec  1 20:08:07 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -36,7 +36,7 @@ on the Quartus Prime software download page.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Tue Dec  1 19:23:54 2026 ;
+; Assembler Status      ; Successful - Tue Dec  1 20:08:07 2026 ;
 ; Revision Name         ; draw_system                           ;
 ; Top-level Entity Name ; draw_system                           ;
 ; Family                ; Agilex 5                              ;
@@ -144,17 +144,17 @@ on the Quartus Prime software download page.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Tue Dec  1 19:23:38 2026
-    Info: System process ID: 12380
+    Info: Processing started: Tue Dec  1 20:07:54 2026
+    Info: System process ID: 15240
 Info: Command: quartus_asm --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 Info (16677): Loading final database.
 Info (16734): Loading "final" snapshot for partition "root_partition".
-Info (16678): Successfully loaded final database: elapsed time is 00:00:08.
+Info (16678): Successfully loaded final database: elapsed time is 00:00:06.
 Critical Warning (25207): A programming file will not be generated because the assembler identified some pins have missing I/O Standard assignments. Refer to the I/O Assignment Warnings table in the fitter report for details.
 Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 1161 megabytes
-    Info: Processing ended: Tue Dec  1 19:23:55 2026
-    Info: Elapsed time: 00:00:17
-    Info: System process ID: 12380
+    Info: Peak virtual memory: 1160 megabytes
+    Info: Processing ended: Tue Dec  1 20:08:08 2026
+    Info: Elapsed time: 00:00:14
+    Info: System process ID: 15240
 
 

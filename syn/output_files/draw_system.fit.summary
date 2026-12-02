@@ -1,4 +1,4 @@
-Fitter Status : Successful - Tue Dec  1 19:22:48 2026
+Fitter Status : Successful - Tue Dec  1 20:07:19 2026
 Quartus Prime Version : 26.1.1 Build 130 08/06/2026 SC Pro Edition
 Revision Name : draw_system
 Top-level Entity Name : draw_system
@@ -7,8 +7,8 @@ Device : A5ED013BB32AE4SCS
 Timing Models : Final
 Power Models : Final
 Device Status : Final
-Logic utilization (in ALMs) : 23,588 / 46,800 ( 50 % )
-Total dedicated logic registers : 32428
+Logic utilization (in ALMs) : 25,080 / 46,800 ( 54 % )
+Total dedicated logic registers : 32921
 Total pins : 61 / 414 ( 15 % )
 Total block memory bits : 6,869,548 / 7,331,840 ( 94 % )
 Total RAM Blocks : 347 / 358 ( 97 % )

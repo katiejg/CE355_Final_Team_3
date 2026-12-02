@@ -1,5 +1,5 @@
 Synthesis Analysis & Elaboration Stage Report for draw_system
-Tue Dec  1 19:09:29 2026
+Tue Dec  1 19:50:04 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -43,8 +43,9 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
  35. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|r2|LPM_CONSTANT_component
  36. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|g2|LPM_CONSTANT_component
  37. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|b2|LPM_CONSTANT_component
- 38. Top Causes of Logic Optimized Away During Sweep
- 39. Analysis & Elaboration Messages
+ 38. Assignments with Invalid Source or Target
+ 39. Top Causes of Logic Optimized Away During Sweep
+ 40. Analysis & Elaboration Messages
 
 
 
@@ -613,6 +614,16 @@ u_d8m|u_config|camiv|b2|LPM_CONSTANT_component
 
 
 
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Assignments with Invalid Source or Target                                                                                                                                                                  ;
++-----------------+-------------------------+-------------+--------+--------------+-------------+--------------+---------------------------------------------------------------------------------------------+
+; Assignment Name ; Sample Assignment Value ; Entity      ; Source ; Source Valid ; Target      ; Target Valid ; Location                                                                                    ;
++-----------------+-------------------------+-------------+--------+--------------+-------------+--------------+---------------------------------------------------------------------------------------------+
+; IO_STANDARD     ; 1.2-V                   ; draw_system ;        ;              ; key_n[0..4] ; No           ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/draw_system.qsf:155 ;
++-----------------+-------------------------+-------------+--------+--------------+-------------+--------------+---------------------------------------------------------------------------------------------+
+Sources or targets that are created in Fitter might appear here, safely ignore those. Refer to Fitter's Ignored Assignments Report for a more accurate list.
+
+
 Top root causes of logic optimization that have been identified during sweep. For more details and filtering options, ensure that you have compiled with the "Enable RTL Analysis Debug Mode " setting turned on under Assignments->Settings->Compiler Settings, then go to the " Root Causes Tab " in the " Sweep Hints Viewer " tool in the " RTL Analyzer ".
 +---------------------------------------------------------------------------------------------------------+
 ; Top Causes of Logic Optimized Away During Sweep                                                         ;
@@ -639,9 +650,9 @@ Table limited at 10 items. To change the number of top root causes reported, set
 Info: *******************************************************************
 Info: Running Quartus Prime Synthesis
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Tue Dec  1 19:09:02 2026
-    Info: System process ID: 25372
-Info: Command: quartus_syn --read_settings_files=on --write_settings_files=off --analysis_and_elaboration draw_system -c draw_system --synthesis
+    Info: Processing started: Tue Dec  1 19:49:26 2026
+    Info: System process ID: 14188
+Info: Command: quartus_syn --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 Info: qis_default_flow_script.tcl version: #1
 Info: Initializing Synthesis...
 Info: Project = "draw_system"
@@ -722,8 +733,8 @@ Info (19337): VHDL info at sin_rom.vhd(16): executing entity "sin_rom" with arch
 Info (19337): VHDL info at transform.vhd(29): executing entity "transform" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/transform.vhd Line: 29
 Warning (17601): VHDL warning at fixed_pkg.vhd(37): function return type array bounds do not match function return value array bounds File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/fixed_pkg.vhd Line: 37
 Warning (19684): VHDL warning at transform.vhd(269): latch inferred for net collect_process.vt.valid File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/transform.vhd Line: 269
-Info (19337): VHDL info at tri_setup.vhd(33): executing entity "tri_setup" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/tri_setup.vhd Line: 33
-Warning (19684): VHDL warning at tri_setup.vhd(457): latch inferred for net collect_process.t.ymin[8] File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/tri_setup.vhd Line: 457
+Info (19337): VHDL info at tri_setup.vhd(38): executing entity "tri_setup" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/tri_setup.vhd Line: 38
+Warning (19684): VHDL warning at tri_setup.vhd(475): latch inferred for net collect_process.t.ymin[8] File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/tri_setup.vhd Line: 475
 Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=2048,bram_addr_width=11,bram_data_width=52)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
 Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=3844,bram_addr_width=12,bram_data_width=115)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
 Info (19337): VHDL info at div_pipe.vhd(28): executing entity "div_pipe" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/div_pipe.vhd Line: 28
@@ -733,11 +744,11 @@ Info (19337): VHDL info at compositor.vhd(20): executing entity "compositor" wit
 Warning (17601): VHDL warning at pixel_pkg.vhd(81): function return type array bounds do not match function return value array bounds File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/pixel_pkg.vhd Line: 81
 Info (19337): VHDL info at hdmi.vhd(74): executing entity "hdmi" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/hdmi.vhd Line: 74
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/R_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25372/lpm_constant_mcp61.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/14188/lpm_constant_mcp61.tdf Line: 30
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/G_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25372/lpm_constant_6tk92.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/14188/lpm_constant_6tk92.tdf Line: 30
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/B_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25372/lpm_constant_jm461.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/14188/lpm_constant_jm461.tdf Line: 30
 Info: Found 40 design entities
 Info: There are 56 partitions after elaboration.
 Info: Running rule checking for Agilex5 protocol IPs...

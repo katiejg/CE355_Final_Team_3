@@ -1,5 +1,5 @@
 Flow report for draw_system
-Tue Dec  1 19:23:54 2026
+Tue Dec  1 20:08:07 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -19,7 +19,7 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 +------------------------------------------------------------------------------+
 ; Flow Summary                                                                 ;
 +---------------------------------+--------------------------------------------+
-; Flow Status                     ; Successful - Tue Dec  1 19:23:54 2026      ;
+; Flow Status                     ; Successful - Tue Dec  1 20:08:07 2026      ;
 ; Quartus Prime Version           ; 26.1.1 Build 130 08/06/2026 SC Pro Edition ;
 ; Revision Name                   ; draw_system                                ;
 ; Top-level Entity Name           ; draw_system                                ;
@@ -28,8 +28,8 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 ; Timing Models                   ; Final                                      ;
 ; Power Models                    ; Final                                      ;
 ; Device Status                   ; Final                                      ;
-; Logic utilization (in ALMs)     ; 23,588 / 46,800 ( 50 % )                   ;
-; Total dedicated logic registers ; 32428                                      ;
+; Logic utilization (in ALMs)     ; 25,080 / 46,800 ( 54 % )                   ;
+; Total dedicated logic registers ; 32921                                      ;
 ; Total pins                      ; 61 / 414 ( 15 % )                          ;
 ; Total block memory bits         ; 6,869,548 / 7,331,840 ( 94 % )             ;
 ; Total RAM Blocks                ; 347 / 358 ( 97 % )                         ;
@@ -47,7 +47,7 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/01/2026 19:09:04 ;
+; Start date & time ; 12/01/2026 19:49:28 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; draw_system         ;
 +-------------------+---------------------+
@@ -58,7 +58,7 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 +----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
 ; Assignment Name            ; Value                                                                                                ; Default Value ; Entity Name ; Section Id ;
 +----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
-; COMPILER_SIGNATURE_ID      ; 130392951061833.179617374425372                                                                      ; --            ; --          ; --         ;
+; COMPILER_SIGNATURE_ID      ; 130392951061833.179617616814188                                                                      ; --            ; --          ; --         ;
 ; MAX_CORE_JUNCTION_TEMP     ; 100                                                                                                  ; --            ; --          ; --         ;
 ; MIN_CORE_JUNCTION_TEMP     ; 0                                                                                                    ; --            ; --          ; --         ;
 ; MISC_FILE                  ; C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/VIDEO_PLL/VIDEO_PLL.cmp      ; --            ; --          ; --         ;
@@ -70,36 +70,36 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 +----------------------------+------------------------------------------------------------------------------------------------------+---------------+-------------+------------+
 
 
-+------------------------------------------------------------------------------------------+
-; Flow Elapsed Time                                                                        ;
-+-----------------------------------------------------+--------------+---------------------+
-; Module Name                                         ; Elapsed Time ; Peak Virtual Memory ;
-+-----------------------------------------------------+--------------+---------------------+
-; Synthesis (Analysis & Elaboration, Logic Synthesis) ; 00:01:44     ; 1446 MB             ;
-; Fitter                                              ; 00:11:59     ; 5962 MB             ;
-; Timing Analyzer                                     ; 00:00:41     ; 1913 MB             ;
-; Assembler                                           ; 00:00:16     ; 1161 MB             ;
-; Total                                               ; 00:14:40     ; --                  ;
-+-----------------------------------------------------+--------------+---------------------+
++------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                  ;
++-----------------------------------------------+--------------+---------------------+
+; Module Name                                   ; Elapsed Time ; Peak Virtual Memory ;
++-----------------------------------------------+--------------+---------------------+
+; Synthesis                                     ; 00:01:56     ; 1446 MB             ;
+; Fitter (Plan, Place, Route, Retime, Finalize) ; 00:12:54     ; 6088 MB             ;
+; Timing Analyzer                               ; 00:00:25     ; 1831 MB             ;
+; Assembler                                     ; 00:00:13     ; 1160 MB             ;
+; Total                                         ; 00:15:28     ; --                  ;
++-----------------------------------------------+--------------+---------------------+
 
 
-+-------------------------------------------------------------------------------------------------------------------+
-; Flow OS Summary                                                                                                   ;
-+-----------------------------------------------------+------------------+------------+------------+----------------+
-; Module Name                                         ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
-+-----------------------------------------------------+------------------+------------+------------+----------------+
-; Synthesis (Analysis & Elaboration, Logic Synthesis) ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
-; Fitter                                              ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
-; Timing Analyzer                                     ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
-; Assembler                                           ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
-+-----------------------------------------------------+------------------+------------+------------+----------------+
++-------------------------------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                                             ;
++-----------------------------------------------+------------------+------------+------------+----------------+
+; Module Name                                   ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
++-----------------------------------------------+------------------+------------+------------+----------------+
+; Synthesis                                     ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Fitter (Plan, Place, Route, Retime, Finalize) ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Timing Analyzer                               ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
+; Assembler                                     ; kt-portable      ; Windows 11 ; 10.0.26300 ; x86_64         ;
++-----------------------------------------------+------------------+------------+------------+----------------+
 
 
 ------------
 ; Flow Log ;
 ------------
-quartus_syn --read_settings_files=on --write_settings_files=off --analysis_and_elaboration draw_system -c draw_system --synthesis
-quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+quartus_syn --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system --plan --place --route --retime --finalize
 quartus_sta draw_system -c draw_system --mode=finalize
 quartus_asm --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 
