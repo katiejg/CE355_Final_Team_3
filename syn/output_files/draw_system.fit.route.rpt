@@ -1,5 +1,5 @@
 Fitter Route Stage Report for draw_system
-Tue Dec  1 20:05:21 2026
+Tue Dec  1 20:32:01 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -177,9 +177,9 @@ Info (20030): Parallel compilation is enabled and will use 16 of the 16 processo
 Info: *******************************************************************
 Info: Running Quartus Prime Fitter
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Tue Dec  1 19:54:25 2026
-    Info: System process ID: 17676
-Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system --plan --place --route --retime --finalize
+    Info: Processing started: Tue Dec  1 20:21:23 2026
+    Info: System process ID: 27044
+Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 Info: qfit2_default_script.tcl version: #1
 Info: Project  = draw_system
 Info: Revision = draw_system
@@ -198,8 +198,8 @@ Info (20215): Router estimated peak long high speed interconnect demand : 100% o
     Info (20265): Estimated peak long high speed down directional wire demand : 92% in region X96_Y48 to X107_Y54
     Info (20315): Note that the router may use short wires to implement long connections at higher delay
 Info (170239): Router is attempting to preserve 0.01 percent of routes from an earlier compilation, a user specified Routing Constraints File, or internal routing requirements.
-Info (11888): Total time spent on timing analysis during Routing is 16.59 seconds.
-Info (16607): Fitter routing operations ending: elapsed time is 00:03:13
+Info (11888): Total time spent on timing analysis during Routing is 17.75 seconds.
+Info (16607): Fitter routing operations ending: elapsed time is 00:03:23
 
 
 +------------------------------------------------------------+
@@ -392,8 +392,8 @@ This report is unavailable in plain text report export.
 ;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                ;
 ;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                ;
 ;     --          ;           ;                                   ;             ; u_d8m|prev_line~22615                                                                                ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1325~82xsyn                                                     ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1325~83xsyn                                                     ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1327~82xsyn                                                     ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1327~83xsyn                                                     ;
 ; short           ; up        ; [(72, 16), (83, 23)]              ; 67.639 %    ;    High Routing Fan-Out                                                                              ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]              ;
 ;     --          ;           ;                                   ;             ; u_d8m|col[6]                                                                                         ;
@@ -476,7 +476,7 @@ This report is unavailable in plain text report export.
 ;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]              ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[2]              ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i126~1                                                           ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i127~1                                                           ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_160                                             ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80                                              ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|half~RTM_67                                           ;

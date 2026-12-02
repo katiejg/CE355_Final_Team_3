@@ -1,5 +1,5 @@
 Fitter report for draw_system
-Tue Dec  1 20:07:19 2026
+Tue Dec  1 20:34:07 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -65,8 +65,7 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 ---- Finalize Stage Reports ----
       53. Routing Usage Summary
       54. PLL Usage Summary
- 55. Ignored Assignments
- 56. Fitter Messages
+ 55. Fitter Messages
 
 
 
@@ -93,7 +92,7 @@ on the Quartus Prime software download page.
 +------------------------------------------------------------------------------+
 ; Fitter Summary                                                               ;
 +---------------------------------+--------------------------------------------+
-; Fitter Status                   ; Successful - Tue Dec  1 20:07:19 2026      ;
+; Fitter Status                   ; Successful - Tue Dec  1 20:34:07 2026      ;
 ; Quartus Prime Version           ; 26.1.1 Build 130 08/06/2026 SC Pro Edition ;
 ; Revision Name                   ; draw_system                                ;
 ; Top-level Entity Name           ; draw_system                                ;
@@ -1336,11 +1335,11 @@ Note: Retiming optimizations are not included in this table. Limiting Fitter Net
 +----------------+-------+----------+--------------+--------------+--------------+-----------------------+--------------------+--------+----------------+-----------------+------------------------+-----------+------------+----------+--------------+--------------+------------------+-------------------+-----------------------------------+---------------------------+----------------------------+----------------------+------+--------------------------------------+---------------------+
 ; Name           ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Z coordinate ; Combinational Fan-Out ; Registered Fan-Out ; Global ; Input Register ; Output Register ; Output Enable Register ; Slew Rate ; Open Drain ; Bus Hold ; Weak Pull Up ; I/O Standard ; Current Strength ; Input Termination ; Output Termination                ; Termination Control Block ; Output Buffer Pre-emphasis ; Location assigned by ; Load ; Output Enable Source                 ; Output Enable Group ;
 +----------------+-------+----------+--------------+--------------+--------------+-----------------------+--------------------+--------+----------------+-----------------+------------------------+-----------+------------+----------+--------------+--------------+------------------+-------------------+-----------------------------------+---------------------------+----------------------------+----------------------+------+--------------------------------------+---------------------+
-; camera_i2c_scl ; BF25  ; 6B       ; 107          ; 2            ; 778          ; 0                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 42853                      ; User                 ; 0 pF ; -                                    ; -                   ;
-; camera_i2c_sda ; CF9   ; 6A       ; 108          ; 2            ; 1562         ; 9                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 42853                      ; User                 ; 0 pF ; u_d8m|u_config|camiv|SDAO (inverted) ; -                   ;
-; hdmi_i2c_sda   ; BH118 ; 5B       ; 3            ; 3            ; 1484         ; 0                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 42853                      ; User                 ; 0 pF ; u_hdmi|sda_drive_low (inverted)      ; -                   ;
-; mipi_i2c_scl   ; CK2   ; 6B       ; 107          ; 2            ; 1328         ; 0                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 42853                      ; User                 ; 0 pF ; -                                    ; -                   ;
-; mipi_i2c_sda   ; CJ2   ; 6B       ; 107          ; 2            ; 1406         ; 8                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 42853                      ; User                 ; 0 pF ; u_d8m|u_config|mpiv|i976 (inverted)  ; -                   ;
+; camera_i2c_scl ; BF25  ; 6B       ; 107          ; 2            ; 778          ; 0                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 48598                      ; User                 ; 0 pF ; -                                    ; -                   ;
+; camera_i2c_sda ; CF9   ; 6A       ; 108          ; 2            ; 1562         ; 9                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 48598                      ; User                 ; 0 pF ; u_d8m|u_config|camiv|SDAO (inverted) ; -                   ;
+; hdmi_i2c_sda   ; BH118 ; 5B       ; 3            ; 3            ; 1484         ; 0                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 48598                      ; User                 ; 0 pF ; u_hdmi|sda_drive_low (inverted)      ; -                   ;
+; mipi_i2c_scl   ; CK2   ; 6B       ; 107          ; 2            ; 1328         ; 0                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 48598                      ; User                 ; 0 pF ; -                                    ; -                   ;
+; mipi_i2c_sda   ; CJ2   ; 6B       ; 107          ; 2            ; 1406         ; 8                     ; 0                  ; no     ; no             ; no              ; no                     ; 2         ; no         ; no       ; Off          ; 3.3-V LVCMOS ; --               ; Off               ; Series 30 Ohm without Calibration ; --                        ; 48598                      ; User                 ; 0 pF ; u_d8m|u_config|mpiv|i976 (inverted)  ; -                   ;
 +----------------+-------+----------+--------------+--------------+--------------+-----------------------+--------------------+--------+----------------+-----------------+------------------------+-----------+------------+----------+--------------+--------------+------------------+-------------------+-----------------------------------+---------------------------+----------------------------+----------------------+------+--------------------------------------+---------------------+
 
 
@@ -3461,56 +3460,51 @@ Note: Pin directions (input, output or bidir) are based on device operating in u
 Note: User assignments will override these defaults. The user specified values are listed in the Output Pins and Bidir Pins tables.
 
 
-+------------------------------------------------------------------------------------------------------------------------------+
-; I/O Assignment Warnings                                                                                                      ;
-+----------------+-------------------------------------------------------------------------------------------------------------+
-; Pin Name       ; Reason                                                                                                      ;
-+----------------+-------------------------------------------------------------------------------------------------------------+
-; led_missed     ; Missing termination setting and slew rate on output pin, a default slew rate of 1 has been used             ;
-; mipi_refclk    ; Missing termination setting on output pin                                                                   ;
-; mipi_reset_n   ; Missing termination setting on output pin                                                                   ;
-; hdmi_i2c_scl   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_clk    ; Missing termination setting and slew rate on output pin, a default slew rate of 1 has been used             ;
-; hdmi_tx_d[0]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[1]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[2]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[3]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[4]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[5]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[6]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[7]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[8]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[9]   ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[10]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[11]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[12]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[13]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[14]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[15]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[16]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[17]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[18]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[19]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[20]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[21]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[22]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_d[23]  ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_hs     ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_vs     ; Missing termination setting on output pin                                                                   ;
-; hdmi_tx_de     ; Missing termination setting on output pin                                                                   ;
-; mipi_cs_n      ; Missing termination setting on output pin                                                                   ;
-; camera_pwdn_n  ; Missing termination setting on output pin                                                                   ;
-; hdmi_i2c_sda   ; Missing termination setting on bidirectional output pin                                                     ;
-; mipi_i2c_scl   ; Missing termination setting on bidirectional output pin                                                     ;
-; mipi_i2c_sda   ; Missing termination setting on bidirectional output pin                                                     ;
-; camera_i2c_scl ; Missing termination setting on bidirectional output pin                                                     ;
-; camera_i2c_sda ; Missing termination setting on bidirectional output pin                                                     ;
-; keys_n[4]      ; Incomplete set of assignments. Missing I/O standard and input termination setting assignments on  input pin ;
-; keys_n[1]      ; Incomplete set of assignments. Missing I/O standard and input termination setting assignments on  input pin ;
-; keys_n[0]      ; Incomplete set of assignments. Missing I/O standard and input termination setting assignments on  input pin ;
-; keys_n[3]      ; Incomplete set of assignments. Missing I/O standard and input termination setting assignments on  input pin ;
-; keys_n[2]      ; Incomplete set of assignments. Missing I/O standard and input termination setting assignments on  input pin ;
-+----------------+-------------------------------------------------------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------+
+; I/O Assignment Warnings                                                                                          ;
++----------------+-------------------------------------------------------------------------------------------------+
+; Pin Name       ; Reason                                                                                          ;
++----------------+-------------------------------------------------------------------------------------------------+
+; led_missed     ; Missing termination setting and slew rate on output pin, a default slew rate of 1 has been used ;
+; mipi_refclk    ; Missing termination setting on output pin                                                       ;
+; mipi_reset_n   ; Missing termination setting on output pin                                                       ;
+; hdmi_i2c_scl   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_clk    ; Missing termination setting and slew rate on output pin, a default slew rate of 1 has been used ;
+; hdmi_tx_d[0]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[1]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[2]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[3]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[4]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[5]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[6]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[7]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[8]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[9]   ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[10]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[11]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[12]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[13]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[14]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[15]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[16]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[17]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[18]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[19]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[20]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[21]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[22]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_d[23]  ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_hs     ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_vs     ; Missing termination setting on output pin                                                       ;
+; hdmi_tx_de     ; Missing termination setting on output pin                                                       ;
+; mipi_cs_n      ; Missing termination setting on output pin                                                       ;
+; camera_pwdn_n  ; Missing termination setting on output pin                                                       ;
+; hdmi_i2c_sda   ; Missing termination setting on bidirectional output pin                                         ;
+; mipi_i2c_scl   ; Missing termination setting on bidirectional output pin                                         ;
+; mipi_i2c_sda   ; Missing termination setting on bidirectional output pin                                         ;
+; camera_i2c_scl ; Missing termination setting on bidirectional output pin                                         ;
+; camera_i2c_sda ; Missing termination setting on bidirectional output pin                                         ;
++----------------+-------------------------------------------------------------------------------------------------+
 
 
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -3525,11 +3519,11 @@ Note: User assignments will override these defaults. The user specified values a
 ; reset_sync[1]                                                                                            ; Unassigned      ; 9927    ; Async. clear, Clock enable ;
 ; reset_sync[1]~_wirecell                                                                                  ; Unassigned      ; 41      ; Sync. clear                ;
 ; u_d8m|LessThan_0~4                                                                                       ; Unassigned      ; 26      ; Clock enable               ;
-; u_d8m|i106                                                                                               ; Unassigned      ; 41      ; Clock enable               ;
-; u_d8m|i150~0                                                                                             ; Unassigned      ; 11      ; Sync. clear                ;
-; u_d8m|i150~3                                                                                             ; Unassigned      ; 11      ; Clock enable               ;
-; u_d8m|i172~2                                                                                             ; Unassigned      ; 11      ; Clock enable               ;
-; u_d8m|i92                                                                                                ; Unassigned      ; 11      ; Sync. clear                ;
+; u_d8m|i108                                                                                               ; Unassigned      ; 41      ; Clock enable               ;
+; u_d8m|i152~0                                                                                             ; Unassigned      ; 11      ; Sync. clear                ;
+; u_d8m|i152~3                                                                                             ; Unassigned      ; 11      ; Clock enable               ;
+; u_d8m|i174~2                                                                                             ; Unassigned      ; 11      ; Clock enable               ;
+; u_d8m|i94                                                                                                ; Unassigned      ; 11      ; Sync. clear                ;
 ; u_d8m|prev_line~22586                                                                                    ; Unassigned      ; 10      ; Clock enable               ;
 ; u_d8m|prev_line~22588                                                                                    ; Unassigned      ; 10      ; Clock enable               ;
 ; u_d8m|prev_line~22590                                                                                    ; Unassigned      ; 10      ; Clock enable               ;
@@ -5847,11 +5841,11 @@ Note: User assignments will override these defaults. The user specified values a
 ; u_image_processor|u_render3d|Decoder_0~8                                                                 ; Unassigned      ; 15      ; Clock enable               ;
 ; u_image_processor|u_render3d|Decoder_0~9                                                                 ; Unassigned      ; 15      ; Clock enable               ;
 ; u_image_processor|u_render3d|dt[0]~27                                                                    ; Unassigned      ; 12      ; Sync. clear                ;
-; u_image_processor|u_render3d|u_comp|i126~0                                                               ; Unassigned      ; 10      ; Sync. clear                ;
-; u_image_processor|u_render3d|u_comp|i126~1                                                               ; Unassigned      ; 29      ; Clock enable               ;
-; u_image_processor|u_render3d|u_comp|i144~0                                                               ; Unassigned      ; 9       ; Clock enable               ;
-; u_image_processor|u_render3d|u_comp|i182~0                                                               ; Unassigned      ; 19      ; Sync. clear                ;
-; u_image_processor|u_render3d|u_comp|i35                                                                  ; Unassigned      ; 14      ; Sync. clear                ;
+; u_image_processor|u_render3d|u_comp|i127~0                                                               ; Unassigned      ; 10      ; Sync. clear                ;
+; u_image_processor|u_render3d|u_comp|i127~1                                                               ; Unassigned      ; 29      ; Clock enable               ;
+; u_image_processor|u_render3d|u_comp|i145~0                                                               ; Unassigned      ; 9       ; Clock enable               ;
+; u_image_processor|u_render3d|u_comp|i183~0                                                               ; Unassigned      ; 19      ; Sync. clear                ;
+; u_image_processor|u_render3d|u_comp|i36                                                                  ; Unassigned      ; 14      ; Sync. clear                ;
 ; u_image_processor|u_render3d|u_comp|line_y[8]~3                                                          ; Unassigned      ; 10      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_comp|req_d                                                                ; Unassigned      ; 20      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_ctrl|Select_11~1                                                          ; Unassigned      ; 5       ; Clock enable               ;
@@ -6124,7 +6118,7 @@ Note: User assignments will override these defaults. The user specified values a
 ; u_image_processor|u_render3d|u_frame|u_tris|grp_c[9].first[0]~0                                          ; Unassigned      ; 12      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_frame|u_tris|grp_c[9].ymax[0]~0                                           ; Unassigned      ; 9       ; Clock enable               ;
 ; u_image_processor|u_render3d|u_frame|u_tris|grp_c[9].ymin[5]~0                                           ; Unassigned      ; 9       ; Clock enable               ;
-; u_image_processor|u_render3d|u_frame|u_tris|i6257                                                        ; Unassigned      ; 2933    ; Sync. clear                ;
+; u_image_processor|u_render3d|u_frame|u_tris|i6258                                                        ; Unassigned      ; 2933    ; Sync. clear                ;
 ; u_image_processor|u_render3d|u_frame|u_tris|nx[31]~0                                                     ; Unassigned      ; 19      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_frame|u_tris|state.s_issue_y~_wirecell                                    ; Unassigned      ; 12      ; Sync. clear                ;
 ; u_image_processor|u_render3d|u_frame|u_tris|state.s_shade1                                               ; Unassigned      ; 48      ; Clock enable               ;
@@ -6134,7 +6128,7 @@ Note: User assignments will override these defaults. The user specified values a
 ; u_image_processor|u_render3d|u_frame|u_tris|written_c[0]~0                                               ; Unassigned      ; 12      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_frame|u_tris|ymin[8]~0                                                    ; Unassigned      ; 120     ; Clock enable               ;
 ; u_image_processor|u_render3d|u_frame|u_xform|Select_10~0                                                 ; Unassigned      ; 12      ; Clock enable               ;
-; u_image_processor|u_render3d|u_frame|u_xform|i1169                                                       ; Unassigned      ; 17      ; Sync. clear                ;
+; u_image_processor|u_render3d|u_frame|u_xform|i1170                                                       ; Unassigned      ; 17      ; Sync. clear                ;
 ; u_image_processor|u_render3d|u_frame|u_xform|qx[11]~0                                                    ; Unassigned      ; 12      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_frame|u_xform|reduce_or_118~0                                             ; Unassigned      ; 15      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_frame|u_xform|reduce_or_182~0                                             ; Unassigned      ; 22      ; Clock enable               ;
@@ -6152,8 +6146,8 @@ Note: User assignments will override these defaults. The user specified values a
 ; u_image_processor|u_render3d|u_lines|Decoder_0~2                                                         ; Unassigned      ; 24      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_lines|clr_x[9]~0                                                          ; Unassigned      ; 11      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_lines|gi_c[0]~1                                                           ; Unassigned      ; 6       ; Clock enable               ;
-; u_image_processor|u_render3d|u_lines|i954~0                                                              ; Unassigned      ; 29      ; Clock enable, Sync. clear  ;
-; u_image_processor|u_render3d|u_lines|i954~0_wirecell                                                     ; Unassigned      ; 5       ; Clock enable               ;
+; u_image_processor|u_render3d|u_lines|i955~0                                                              ; Unassigned      ; 29      ; Clock enable, Sync. clear  ;
+; u_image_processor|u_render3d|u_lines|i955~0_wirecell                                                     ; Unassigned      ; 5       ; Clock enable               ;
 ; u_image_processor|u_render3d|u_lines|k[0]~0                                                              ; Unassigned      ; 12      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_lines|kend[12]~0                                                          ; Unassigned      ; 13      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_lines|lb_we[0]~0                                                          ; Unassigned      ; 48      ; Write enable               ;
@@ -6225,9 +6219,9 @@ Note: User assignments will override these defaults. The user specified values a
 ; u_image_processor|u_render3d|u_shape|u_stroke|ol_we_r                                                    ; Unassigned      ; 24      ; Write enable               ;
 ; u_image_processor|u_render3d|u_shape|u_stroke|state.s_calc                                               ; Unassigned      ; 22      ; Clock enable               ;
 ; u_image_processor|u_render3d|u_shape|u_stroke|state.s_calc~_wirecell                                     ; Unassigned      ; 13      ; Sync. clear                ;
-; u_image_processor|u_video_store|i209~0                                                                   ; Unassigned      ; 19      ; Sync. clear                ;
-; u_image_processor|u_video_store|i209~1                                                                   ; Unassigned      ; 19      ; Clock enable               ;
-; u_image_processor|u_video_store|i230~0                                                                   ; Unassigned      ; 39      ; Clock enable               ;
+; u_image_processor|u_video_store|i211~0                                                                   ; Unassigned      ; 19      ; Sync. clear                ;
+; u_image_processor|u_video_store|i211~1                                                                   ; Unassigned      ; 19      ; Clock enable               ;
+; u_image_processor|u_video_store|i232~0                                                                   ; Unassigned      ; 39      ; Clock enable               ;
 ; u_video_pll|video_pll|tennm_ph2_iopll~O_OUT_CLK1                                                         ; IOPLL_X63_Y0_N0 ; 14067   ; Clock                      ;
 +----------------------------------------------------------------------------------------------------------+-----------------+---------+----------------------------+
 
@@ -6385,16 +6379,16 @@ Note: Partially registered RAM blocks are dual port RAMs in operation mode ROM, 
 +-----------------------------------------------------------------------------------------------------------------------+----------+------------------+------------------+---------------------------------------------------------------+-----------------------+-----------------------+
 ; RAM Name                                                                                                              ; RAM Type ; RAM Mode         ; Register Usage   ; Packing Failure Reason(s)                                     ; Porta Output Register ; Portb Output Register ;
 +-----------------------------------------------------------------------------------------------------------------------+----------+------------------+------------------+---------------------------------------------------------------+-----------------------+-----------------------+
-; u_image_processor|u_render3d|u_shape|u_d_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM                                 ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
-; u_image_processor|u_render3d|u_shape|u_g_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_lines|gen_lb[0].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM      ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
+; u_image_processor|u_render3d|u_shape|u_d_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
+; u_image_processor|u_render3d|u_shape|u_pt_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM            ; M20K     ; Simple Dual Port ; Unregistered     ;   MultFanout    - Output has multiple fan-outs                ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM      ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
+; u_image_processor|u_render3d|u_div|st[2].neg_rtl_0|auto_generated|altera_syncram4|altera_syncram_impl5|ALTERA_SYNCRAM ; M20K     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_frame|u_t_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_frame|u_v_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   MultFanout    - Output has multiple fan-outs                ; --                    ; Unregistered          ;
-; u_image_processor|u_render3d|u_div|st[2].neg_rtl_0|auto_generated|altera_syncram4|altera_syncram_impl5|ALTERA_SYNCRAM ; M20K     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_shape|u_g_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_shape|u_ol_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM            ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
-; u_image_processor|u_render3d|u_shape|u_pt_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM            ; M20K     ; Simple Dual Port ; Unregistered     ;   MultFanout    - Output has multiple fan-outs                ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_shape|u_n_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 +-----------------------------------------------------------------------------------------------------------------------+----------+------------------+------------------+---------------------------------------------------------------+-----------------------+-----------------------+
 
@@ -7390,28 +7384,31 @@ Note: Partially registered RAM blocks are dual port RAMs in operation mode ROM, 
 +-----------------------------------------------------------------------------------------------------------------------+----------+------------------+------------------+---------------------------------------------------------------+-----------------------+-----------------------+
 ; RAM Name                                                                                                              ; RAM Type ; RAM Mode         ; Register Usage   ; Packing Failure Reason(s)                                     ; Porta Output Register ; Portb Output Register ;
 +-----------------------------------------------------------------------------------------------------------------------+----------+------------------+------------------+---------------------------------------------------------------+-----------------------+-----------------------+
-; u_image_processor|u_render3d|u_shape|u_d_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
-; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM                                 ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
-; u_image_processor|u_render3d|u_div|st[10].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_shape|u_g_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
-; u_image_processor|u_render3d|u_div|st[0].nq[5]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_div|st[0].nq[3]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_lines|gen_lb[0].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM      ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_div|st[23].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM                                 ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
+; u_image_processor|u_render3d|u_lines|gen_lb[0].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM      ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
+; u_image_processor|u_render3d|u_div|st[9].nq[0]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_shape|u_d_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
+; u_image_processor|u_render3d|u_shape|u_pt_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM            ; M20K     ; Simple Dual Port ; Unregistered     ;   MultFanout    - Output has multiple fan-outs                ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM      ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
+; u_image_processor|u_render3d|u_div|st[2].neg_rtl_0|auto_generated|altera_syncram4|altera_syncram_impl5|ALTERA_SYNCRAM ; M20K     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_frame|u_t_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_frame|u_v_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   MultFanout    - Output has multiple fan-outs                ; --                    ; Unregistered          ;
-; u_image_processor|u_render3d|u_div|st[0].nq[2]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_div|st[2].neg_rtl_0|auto_generated|altera_syncram4|altera_syncram_impl5|ALTERA_SYNCRAM ; M20K     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_shape|u_g_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_shape|u_ol_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM            ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
-; u_image_processor|u_render3d|u_div|st[0].nq[4]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_shape|u_pt_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM            ; M20K     ; Simple Dual Port ; Unregistered     ;   MultFanout    - Output has multiple fan-outs                ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_shape|u_n_ram|mem_rtl_0|auto_generated|altera_syncram_impl1|ALTERA_SYNCRAM             ; M20K     ; Simple Dual Port ; Unregistered     ;   NoRegisters   - There are not enough registers to be packed ; --                    ; Unregistered          ;
 ; u_image_processor|u_render3d|u_div|st[0].tag[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_div|st[22].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[0].nq[0]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[0].nq[1]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_div|st[0].nq[4]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_div|st[0].nq[2]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_div|st[18].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_div|st[0].nq[3]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_div|st[21].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_div|st[0].nq[5]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[0].nq[6]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_div|st[9].nq[0]                                                                        ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
+; u_image_processor|u_render3d|u_div|st[10].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[11].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[12].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[13].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
@@ -7419,11 +7416,8 @@ Note: Partially registered RAM blocks are dual port RAMs in operation mode ROM, 
 ; u_image_processor|u_render3d|u_div|st[15].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[16].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[17].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_div|st[18].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[19].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 ; u_image_processor|u_render3d|u_div|st[20].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_div|st[22].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
-; u_image_processor|u_render3d|u_div|st[21].nq[0]                                                                       ; MLAB     ; Simple Dual Port ; Fully registered ;                                                               ; --                    ; Registered            ;
 +-----------------------------------------------------------------------------------------------------------------------+----------+------------------+------------------+---------------------------------------------------------------+-----------------------+-----------------------+
 
 
@@ -7630,7 +7624,7 @@ Disclaimer: Duplicate registers created may later be merged for timing optimizat
 ; u_image_processor|u_video_store|wr_addr[8]                                              ; 3000    ; 300              ;
 ; u_image_processor|u_video_store|wr_addr[9]                                              ; 3000    ; 300              ;
 ; u_image_processor|u_video_store|wr_addr[10]                                             ; 3000    ; 300              ;
-; u_image_processor|u_render3d|u_frame|u_tris|i6257                                       ; 2934    ; 598              ;
+; u_image_processor|u_render3d|u_frame|u_tris|i6258                                       ; 2934    ; 598              ;
 ; mipi_pixel_vs~input                                                                     ; 2054    ; 1549             ;
 ; mipi_pixel_hs~input                                                                     ; 2053    ; 1838             ;
 ; mipi_pixel_d[7]~input                                                                   ; 2052    ; 2052             ;
@@ -8588,8 +8582,8 @@ This report is unavailable in plain text report export.
 ;     --          ;           ;                                   ;             ; mipi_pixel_d[9]~input                                                                                ;
 ;     --          ;           ;                                   ;             ; mipi_pixel_d[0]~input                                                                                ;
 ;     --          ;           ;                                   ;             ; u_d8m|prev_line~22615                                                                                ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1325~82xsyn                                                     ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1325~83xsyn                                                     ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1327~82xsyn                                                     ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i1327~83xsyn                                                     ;
 ; short           ; up        ; [(72, 16), (83, 23)]              ; 67.639 %    ;    High Routing Fan-Out                                                                              ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]              ;
 ;     --          ;           ;                                   ;             ; u_d8m|col[6]                                                                                         ;
@@ -8672,7 +8666,7 @@ This report is unavailable in plain text report export.
 ;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[4]              ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[2]              ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_bram|mem_rtl_0|auto_generated|altera_syncram_impl1|address_reg_b[3]              ;
-;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i126~1                                                           ;
+;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_comp|i127~1                                                           ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_160                                             ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80                                              ;
 ;     --          ;           ;                                   ;             ; u_image_processor|u_render3d|u_shape|u_normals|half~RTM_67                                           ;
@@ -9017,19 +9011,6 @@ Clock Domain cam_clk (Meets timing requirements: No further analysis performed.)
 +---------------------------------------------------+----------------------+
 
 
-+--------------------------------------------------------------------------------------------+
-; Ignored Assignments                                                                        ;
-+--------------+----------------+--------------+------------+---------------+----------------+
-; Name         ; Ignored Entity ; Ignored From ; Ignored To ; Ignored Value ; Ignored Source ;
-+--------------+----------------+--------------+------------+---------------+----------------+
-; I/O Standard ; draw_system    ;              ; key_n[0]   ; 1.2-V         ; QSF Assignment ;
-; I/O Standard ; draw_system    ;              ; key_n[1]   ; 1.2-V         ; QSF Assignment ;
-; I/O Standard ; draw_system    ;              ; key_n[2]   ; 1.2-V         ; QSF Assignment ;
-; I/O Standard ; draw_system    ;              ; key_n[3]   ; 1.2-V         ; QSF Assignment ;
-; I/O Standard ; draw_system    ;              ; key_n[4]   ; 1.2-V         ; QSF Assignment ;
-+--------------+----------------+--------------+------------+---------------+----------------+
-
-
 +-----------------+
 ; Fitter Messages ;
 +-----------------+
@@ -9037,9 +9018,9 @@ Info (20030): Parallel compilation is enabled and will use 16 of the 16 processo
 Info: *******************************************************************
 Info: Running Quartus Prime Fitter
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Tue Dec  1 19:54:25 2026
-    Info: System process ID: 17676
-Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system --plan --place --route --retime --finalize
+    Info: Processing started: Tue Dec  1 20:21:23 2026
+    Info: System process ID: 27044
+Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 Info (16677): Loading synthesized database.
 Info (16734): Loading "synthesized" snapshot for partition "root_partition".
 Info (16678): Successfully loaded synthesized database: elapsed time is 00:00:05.
@@ -9051,7 +9032,7 @@ Info (21077): Low junction temperature is 0 degrees C
 Info (21077): High junction temperature is 100 degrees C
 Info (12262): Starting Fitter periphery placement operations
 Info (12290): Loading the periphery placement data.
-Info (12291): Periphery placement data loaded: elapsed time is 00:00:35
+Info (12291): Periphery placement data loaded: elapsed time is 00:00:29
 Info (12627): Pin ~ALTERA_AS_DATA1~ is reserved at location BK102
 Info (12627): Pin ~ALTERA_AS_nCSO0,ALTERA_MSEL0~ is reserved at location CF112
 Info (12627): Pin ~ALTERA_AS_DATA2~ is reserved at location CH99
@@ -9063,7 +9044,6 @@ Info (12627): Pin ~ALTERA_AS_DATA3~ is reserved at location CF102
 Info (12627): Pin ~ALTERA_AS_nCSO3~ is reserved at location CC102
 Info (12627): Pin ~ALTERA_AS_nRST~ is reserved at location CA102
 Warning (25315): Some pins are missing drive strength (current strength), termination and/or slew rate assignments. Refer to the I/O Assignment Warnings report for details.
-Critical Warning (15714): Some pins are missing I/O Standard assignments. Refer to the I/O Assignment Warnings report for details.
 Critical Warning (19048): Signal mipi_pixel_clk has been promoted to use the global clock network, but is placed on a non-dedicated clock pin location. To minimize clock uncertainty, Altera recommends placing all pin clocks on dedicated clock pin locations.
 Info (16210): Plan updated with currently enabled project assignments.
 Info (12295): Periphery placement of all unplaced cells complete: elapsed time is 00:00:00
@@ -9074,7 +9054,7 @@ Info (332104): Reading SDC File: 'draw.sdc'
 Warning (332049): Ignored create_clock at draw.sdc(14): Incorrect assignment for clock. Source node: clk_50 already has one or more clocks assigned to it. Use the -add option to assign multiple clocks to this node. Clock was not created or updated. File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/draw.sdc Line: 14
     Info (332050): create_clock -period "50MHz" [get_ports clk_50] File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/draw.sdc Line: 14
 Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
-Info (19449): Reading SDC files elapsed 00:00:03.
+Info (19449): Reading SDC files elapsed 00:00:02.
 Warning (332060): Node: u_d8m|u_config|mpiv|c1|CK_1HZ was determined to be a clock but was found without an associated clock assignment.
     Info (13166): Register u_d8m|u_config|mpiv|wrd|DELY[7] is being clocked by u_d8m|u_config|mpiv|c1|CK_1HZ
 Warning (332060): Node: u_d8m|u_config|camiv|c1|CK_1HZ was determined to be a clock but was found without an associated clock assignment.
@@ -9095,13 +9075,13 @@ Info (176233): Starting register packing
 Info (176235): Finished register packing
     Extra Info (176218): Packed 2418 registers into blocks of type DSP block
     Extra Info (176220): Created 2049 register duplicates
-Info (20274): Successfully committed planned database.
+Info (20273): Intermediate fitter snapshots will not be committed because ENABLE_INTERMEDIATE_SNAPSHOTS QSF assignment is disabled during compilation.
 Info (21624): Not running Design Assistant in plan stage because there is no enabled rule to check
-Info (12517): Periphery placement operations ending: elapsed time is 00:02:20
-Info (11165): Fitter preparation operations ending: elapsed time is 00:02:08
+Info (12517): Periphery placement operations ending: elapsed time is 00:02:00
+Info (11165): Fitter preparation operations ending: elapsed time is 00:01:46
 Info (18252): The Fitter is using Physical Synthesis.
 Info (18258): Fitter Physical Synthesis operations beginning
-Info (18259): Fitter Physical Synthesis operations ending: elapsed time is 00:00:51
+Info (18259): Fitter Physical Synthesis operations ending: elapsed time is 00:00:52
 Info (11178): Promoted 7 clocks 
     Info (18386): u_video_pll|video_pll|tennm_ph2_iopll~O_OUT_CLK1 (14815 fanout) drives clock sectors (0, 0) to (1, 0)
     Info (18386): reset_sync[1] (7260 fanout) drives clock sectors (0, 0) to (1, 0)
@@ -9118,9 +9098,8 @@ Info (11888): Total time spent on timing analysis during Physical Synthesis is 0
 Info (22300): Design uses Placement Effort Multiplier = 0.8.
 Info (170191): Fitter placement operations beginning
 Info (170137): Fitter placement was successful
-Info (170192): Fitter placement operations ending: elapsed time is 00:00:48
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:51
 Info (11888): Total time spent on timing analysis during Placement is 0.01 seconds.
-Info (20274): Successfully committed placed database.
 Info (21624): Not running Design Assistant in place stage because there is no enabled rule to check
 Info (22300): Design uses Placement Effort Multiplier = 0.8.
 Info (170193): Fitter routing operations beginning
@@ -9137,14 +9116,12 @@ Info (20215): Router estimated peak long high speed interconnect demand : 100% o
     Info (20265): Estimated peak long high speed down directional wire demand : 92% in region X96_Y48 to X107_Y54
     Info (20315): Note that the router may use short wires to implement long connections at higher delay
 Info (170239): Router is attempting to preserve 0.01 percent of routes from an earlier compilation, a user specified Routing Constraints File, or internal routing requirements.
-Info (11888): Total time spent on timing analysis during Routing is 16.59 seconds.
-Info (16607): Fitter routing operations ending: elapsed time is 00:03:13
-Info (20274): Successfully committed routed database.
+Info (11888): Total time spent on timing analysis during Routing is 17.75 seconds.
+Info (16607): Fitter routing operations ending: elapsed time is 00:03:23
 Info (17966): Starting Hyper-Retimer operations.
 Info (18914): The Hyper-Retimer was unable to optimize the design due to retiming restrictions. Run Fast Forward Timing Closure Recommendations to see step-by-step suggestions for design changes and show the estimated performance improvement from making these changes.
 Info (17968): Completed Hyper-Retimer operations.
-Info (18821): Fitter Hyper-Retimer operations ending: elapsed time is 00:00:11
-Info (20274): Successfully committed retimed database.
+Info (18821): Fitter Hyper-Retimer operations ending: elapsed time is 00:00:16
 Info (21077): Low junction temperature is 0 degrees C
 Info (21077): High junction temperature is 100 degrees C
 Info (21077): Low junction temperature is 0 degrees C
@@ -9154,15 +9131,14 @@ Info (21077): High junction temperature is 100 degrees C
 Info (18258): Fitter Physical Synthesis operations beginning
 Info (18259): Fitter Physical Synthesis operations ending: elapsed time is 00:00:10
 Info (24604): Global preservation of unused transceiver channels is enabled. All unused transceiver channels will be preserved.
-Info (16557): Fitter post-fit operations ending: elapsed time is 00:00:53
+Info (16557): Fitter post-fit operations ending: elapsed time is 00:00:58
 Info (20274): Successfully committed final database.
 Info (21624): Not running Design Assistant in finalize stage because there is no enabled rule to check
-Warning (171167): Found invalid Fitter assignments. See the Ignored Assignments panel in the Fitter Compilation Report for more information.
-Info: Quartus Prime Fitter was successful. 0 errors, 7 warnings
-    Info: Peak virtual memory: 6088 megabytes
-    Info: Processing ended: Tue Dec  1 20:07:21 2026
-    Info: Elapsed time: 00:12:56
-    Info: System process ID: 17676
+Info: Quartus Prime Fitter was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 5967 megabytes
+    Info: Processing ended: Tue Dec  1 20:34:09 2026
+    Info: Elapsed time: 00:12:46
+    Info: System process ID: 27044
 Info (19538): Reading SDC files took 00:00:21 cumulatively in this process.
 
 

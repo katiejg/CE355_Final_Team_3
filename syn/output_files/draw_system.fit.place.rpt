@@ -1,5 +1,5 @@
 Fitter Place Stage Report for draw_system
-Tue Dec  1 20:02:05 2026
+Tue Dec  1 20:28:36 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -414,7 +414,7 @@ Disclaimer: Duplicate registers created may later be merged for timing optimizat
 ; u_image_processor|u_video_store|wr_addr[8]                                              ; 3000    ; 300              ;
 ; u_image_processor|u_video_store|wr_addr[9]                                              ; 3000    ; 300              ;
 ; u_image_processor|u_video_store|wr_addr[10]                                             ; 3000    ; 300              ;
-; u_image_processor|u_render3d|u_frame|u_tris|i6257                                       ; 2934    ; 598              ;
+; u_image_processor|u_render3d|u_frame|u_tris|i6258                                       ; 2934    ; 598              ;
 ; mipi_pixel_vs~input                                                                     ; 2054    ; 1549             ;
 ; mipi_pixel_hs~input                                                                     ; 2053    ; 1838             ;
 ; mipi_pixel_d[7]~input                                                                   ; 2052    ; 2052             ;
@@ -888,16 +888,16 @@ Info (20030): Parallel compilation is enabled and will use 16 of the 16 processo
 Info: *******************************************************************
 Info: Running Quartus Prime Fitter
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Tue Dec  1 19:54:25 2026
-    Info: System process ID: 17676
-Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system --plan --place --route --retime --finalize
+    Info: Processing started: Tue Dec  1 20:21:23 2026
+    Info: System process ID: 27044
+Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 Info: qfit2_default_script.tcl version: #1
 Info: Project  = draw_system
 Info: Revision = draw_system
-Info (11165): Fitter preparation operations ending: elapsed time is 00:02:08
+Info (11165): Fitter preparation operations ending: elapsed time is 00:01:46
 Info (18252): The Fitter is using Physical Synthesis.
 Info (18258): Fitter Physical Synthesis operations beginning
-Info (18259): Fitter Physical Synthesis operations ending: elapsed time is 00:00:51
+Info (18259): Fitter Physical Synthesis operations ending: elapsed time is 00:00:52
 Info (11178): Promoted 7 clocks 
     Info (18386): u_video_pll|video_pll|tennm_ph2_iopll~O_OUT_CLK1 (14815 fanout) drives clock sectors (0, 0) to (1, 0)
     Info (18386): reset_sync[1] (7260 fanout) drives clock sectors (0, 0) to (1, 0)
@@ -914,7 +914,7 @@ Info (11888): Total time spent on timing analysis during Physical Synthesis is 0
 Info (22300): Design uses Placement Effort Multiplier = 0.8.
 Info (170191): Fitter placement operations beginning
 Info (170137): Fitter placement was successful
-Info (170192): Fitter placement operations ending: elapsed time is 00:00:48
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:51
 Info (11888): Total time spent on timing analysis during Placement is 0.01 seconds.
 
 
