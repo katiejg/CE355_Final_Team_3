@@ -153,18 +153,15 @@ POINT_RGB = (0xFF, 0x30, 0x30)
 
 
 def overlay_map():
-    """pixel -> overlay colour, from this shape's points.hex: a 3x3 dot per
-    point and the crosshair on the last one (where the cursor was left)."""
+    """pixel -> overlay colour, from this shape's points.hex: the crosshair
+    on the last point (where the cursor was left). The placed-point dots
+    are hidden once the shape is built, and every system_fNN frame is
+    saved after the build, so no dots are expected."""
     with open(os.path.join(DATA, "points.hex")) as f:
         lines = f.read().split()
     n = int(lines[0], 16)
     pts = [(int(lines[1 + 2 * k], 16), int(lines[2 + 2 * k], 16)) for k in range(n)]
     ov = {}
-    for px, py in pts:
-        for y in range(py - 1, py + 2):
-            for x in range(px - 1, px + 2):
-                if 0 <= x < W and 0 <= y < H:
-                    ov[y * W + x] = POINT_RGB
     cx, cy = pts[-1]
     for y in range(cy - CROSS_ARM, cy + CROSS_ARM + 1):
         for x in range(cx - CROSS_ARM, cx + CROSS_ARM + 1):

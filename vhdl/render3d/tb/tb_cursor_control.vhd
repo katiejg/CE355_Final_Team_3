@@ -22,8 +22,9 @@ use ieee.numeric_std.all;
 --   7. place, as a button (KEY-style short press): exactly one pulse
 --   8. place, as a switch (SW0 held down for a long time): exactly one
 --      pulse, on the flip down; none on the flip back up; cursor not moved
---   9. switch left down through reset: one stray place pulse after reset
---      (known behaviour -- keep SW0 up when pressing reset)
+--   9. switch left down through reset: NO place pulse after reset (a
+--      switch already down is not a press); flipping it up and down
+--      again then places exactly one point
 --
 -- DATA / OUT_DIR are unused; they exist because render3d.do passes them
 -- to every testbench.
@@ -199,15 +200,20 @@ begin
         check(places - p0 = 1, "flip up: no place pulse");
         check(moves = m0, "the cursor did not move");
 
-        report "9. switch left down through reset (known behaviour)";
+        report "9. switch left down through reset";
         keys_n(K_PLACE) <= '0';
         reset <= '1';  tick(3);
         p0 := places;
         reset <= '0';
         tick(10 * TAP);
         expect_xy(START_X, START_Y, "reset returns the cursor to the start");
-        check(places - p0 = 1, "one stray place pulse after reset with SW0 down "
-              & "(documented: keep SW0 up when pressing reset)");
+        check(places - p0 = 0, "no place pulse after reset with SW0 already down");
+        keys_n(K_PLACE) <= '1';
+        tick(10 * TAP);
+        check(places - p0 = 0, "flip up: no place pulse");
+        keys_n(K_PLACE) <= '0';
+        tick(10 * TAP);
+        check(places - p0 = 1, "flip down again: exactly one place pulse");
         keys_n(K_PLACE) <= '1';
         tick(10 * TAP);
 

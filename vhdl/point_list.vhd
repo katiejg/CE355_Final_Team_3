@@ -11,9 +11,14 @@ use ieee.numeric_std.all;
 -- Each `place` pulse stores the cursor position as the next point, up to
 -- MAX_POINTS (more are ignored). Pressing done (active low, synchronised
 -- and debounced here like cursor_control's keys) asks render3d to build
--- the 3D shape, if there are at least 3 points. Points can still be added
--- afterwards; pressing done again rebuilds with them. Reset clears the
--- list (decision: reset is the only clear).
+-- the 3D shape, if there are at least 3 points. After a build the list
+-- is marked `fresh`: the next placed point starts a new list (address 0,
+-- count 1), so each shape is drawn from its own points. The count is not
+-- cleared at the build itself because shape_builder reads pt_count when
+-- the build actually starts (it may wait for the current frame setup);
+-- the next place is at least one debounce (~10 ms) later. Pressing done
+-- again before placing anything rebuilds the same shape. Reset also
+-- clears the list.
 --
 -- pt_we / pt_addr / pt_x / pt_y write the point into render3d's point
 -- RAM; pt_count is how many points are stored (render3d draws them and
@@ -65,6 +70,7 @@ architecture rtl of point_list is
     signal pt_x_r, pt_x_c       : unsigned(9 downto 0);
     signal pt_y_r, pt_y_c       : unsigned(9 downto 0);
     signal build_r, build_c     : std_logic;
+    signal fresh, fresh_c       : std_logic;            -- next place starts a new list
 
 begin
 
@@ -82,6 +88,7 @@ begin
             pt_x_r      <= (others => '0');
             pt_y_r      <= (others => '0');
             build_r     <= '0';
+            fresh       <= '0';
         elsif (rising_edge(clock)) then
             done_meta   <= done_n;
             done_sync   <= done_meta;
@@ -94,6 +101,7 @@ begin
             pt_x_r      <= pt_x_c;
             pt_y_r      <= pt_y_c;
             build_r     <= build_c;
+            fresh       <= fresh_c;
         end if;
     end process clocked_process;
 
@@ -102,7 +110,7 @@ begin
 
     fsm_process : process (place, cursor_x, cursor_y, done_sync, done_stable,
                            done_cnt, done_click, count, pt_addr_r, pt_x_r,
-                           pt_y_r)
+                           pt_y_r, fresh)
     begin
         -- defaults: hold every register, no pulses
         done_stable_c <= done_stable;
@@ -113,6 +121,7 @@ begin
         pt_x_c        <= pt_x_r;
         pt_y_c        <= pt_y_r;
         build_c       <= '0';
+        fresh_c       <= fresh;
 
         -- Debounce: the input must differ from the stable level for
         -- DEBOUNCE_TICKS clocks in a row before the level changes.
@@ -125,8 +134,16 @@ begin
             done_cnt_c <= done_cnt + 1;
         end if;
 
-        -- Store the cursor as the next point
-        if (place = '1' and count < MAX_POINTS) then
+        -- Store the cursor as the next point (the first of a new list if
+        -- the last list has been built)
+        if (place = '1' and fresh = '1') then
+            pt_we_c   <= '1';
+            pt_addr_c <= (others => '0');
+            pt_x_c    <= cursor_x;
+            pt_y_c    <= cursor_y;
+            count_c   <= to_unsigned(1, count'length);
+            fresh_c   <= '0';
+        elsif (place = '1' and count < MAX_POINTS) then
             pt_we_c   <= '1';
             pt_addr_c <= count(4 downto 0);
             pt_x_c    <= cursor_x;
@@ -137,6 +154,7 @@ begin
         -- Build (needs 3 points for a closed outline)
         if (done_click = '1' and count >= 3) then
             build_c <= '1';
+            fresh_c <= '1';
         end if;
     end process fsm_process;
 

@@ -23,6 +23,11 @@ use ieee.numeric_std.all;
 --   * place click: 1-clock `place` pulse (point_list stores the cursor).
 --     Works the same from a switch: flipping it down is the click.
 --
+-- Start-up: for the first START_TICKS clocks after reset the stable levels
+-- simply copy the inputs and no clicks are reported, so a switch that is
+-- already down when reset is released (SW0 resting down) is not taken as
+-- a press. Before this, that placed a stray point at the start position.
+--
 -- FSM (two-process: fsm_process computes every next value *_c,
 -- clocked_process registers them):
 --   S_IDLE      wait for a direction click (vertical first if several)
@@ -70,6 +75,8 @@ architecture rtl of cursor_control is
     constant K_RIGHT    : natural := 2;
     constant K_LEFT     : natural := 3;
     constant K_PLACE    : natural := 4;
+    -- clocks after reset before clicks count (synchroniser + prev settled)
+    constant START_TICKS : natural := 7;
 
     --------------------------------------------------------------------
     -- Signals
@@ -88,6 +95,8 @@ architecture rtl of cursor_control is
     signal keys_stable, keys_stable_c : std_logic_vector(4 downto 0);
     signal keys_prev    : std_logic_vector(4 downto 0);
     signal keys_click   : std_logic_vector(4 downto 0);
+    ------ Start-up (see header)
+    signal start_cnt, start_cnt_c : natural range 0 to START_TICKS;
 
     ---- FSM
     type state_t is (
@@ -106,8 +115,9 @@ begin
     cursor_x <= to_unsigned(x_pos, 10);
     cursor_y <= to_unsigned(y_pos, 10);
 
-    -- Button press detection (after debounce)
-    keys_click <= keys_prev and not keys_stable;
+    -- Button press detection (after debounce), none during start-up
+    keys_click <= (keys_prev and not keys_stable) when start_cnt = START_TICKS
+                  else (others => '0');
     place      <= keys_click(K_PLACE);
 
     ----------------------------------------------------------------------
@@ -121,6 +131,7 @@ begin
             keys_stable <= (others => '1');
             keys_prev   <= (others => '1');
             key_cnt     <= (others => 0);
+            start_cnt   <= 0;
             state       <= S_IDLE;
             x_pos       <= START_X;
             y_pos       <= START_Y;
@@ -134,6 +145,7 @@ begin
             keys_stable <= keys_stable_c;
             keys_prev   <= keys_stable;
             key_cnt     <= key_cnt_c;
+            start_cnt   <= start_cnt_c;
             state       <= state_c;
             x_pos       <= x_pos_c;
             y_pos       <= y_pos_c;
@@ -156,11 +168,12 @@ begin
     ----------------------------------------------------------------------
     fsm_process : process (x_pos, y_pos, keys_sync, key_cnt, keys_stable,
                            keys_click, state, dir, repeating, hold_cnt,
-                           repeat_cnt) is
+                           repeat_cnt, start_cnt) is
     begin
         -- defaults: hold every register
         keys_stable_c <= keys_stable;
         key_cnt_c     <= key_cnt;
+        start_cnt_c   <= start_cnt;
         state_c       <= state;
         x_pos_c       <= x_pos;
         y_pos_c       <= y_pos;
@@ -170,17 +183,24 @@ begin
         repeat_cnt_c  <= repeat_cnt;
 
         -- Debounce: a key's stable level changes only after the input has
-        -- held the new level for DEBOUNCE_TICKS clocks in a row
-        for i in 0 to 4 loop
-            if (keys_sync(i) = keys_stable(i)) then
-                key_cnt_c(i) <= 0;
-            elsif (key_cnt(i) = DEBOUNCE_TICKS) then
-                keys_stable_c(i) <= keys_sync(i);
-                key_cnt_c(i)     <= 0;
-            else
-                key_cnt_c(i) <= key_cnt(i) + 1;
-            end if;
-        end loop;
+        -- held the new level for DEBOUNCE_TICKS clocks in a row.
+        -- During start-up the stable levels just copy the inputs.
+        if (start_cnt < START_TICKS) then
+            start_cnt_c   <= start_cnt + 1;
+            keys_stable_c <= keys_sync;
+            key_cnt_c     <= (others => 0);
+        else
+            for i in 0 to 4 loop
+                if (keys_sync(i) = keys_stable(i)) then
+                    key_cnt_c(i) <= 0;
+                elsif (key_cnt(i) = DEBOUNCE_TICKS) then
+                    keys_stable_c(i) <= keys_sync(i);
+                    key_cnt_c(i)     <= 0;
+                else
+                    key_cnt_c(i) <= key_cnt(i) + 1;
+                end if;
+            end loop;
+        end if;
 
         case state is
             when S_IDLE =>

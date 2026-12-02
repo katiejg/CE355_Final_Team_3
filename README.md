@@ -121,9 +121,11 @@ on switch 0. All inputs are active low and debounced in the design.
   then every 40 ms. It starts in the centre of the screen.
 - **Switches act as buttons:** keep switches 0 and 1 **up**. Flip one down
   and back up to place a point (switch 0) or build the shape (switch 1).
-  The action happens when the switch goes down.
-- **Points:** up to 32. Building needs at least 3. You can add more points
-  after a build and build again.
+  The action happens when the switch goes down. A switch that is already
+  down when reset is released does nothing until it is flipped up and down.
+- **Points:** up to 32. Building needs at least 3. The red dots disappear
+  once the shape is built. The next point you place starts a new shape (the
+  current one stays on screen until you build the new one).
 
 | Output | Port | Board output | Pin | Same as |
 |---|---|---|---|---|

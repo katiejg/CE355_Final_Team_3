@@ -78,6 +78,9 @@ architecture rtl of render3d is
     signal lr_busy    : std_logic;
     -- points for the overlay
     signal points     : point_array_t;
+    -- dots are hidden from a build until the next point is placed
+    signal dots_hidden : std_logic;
+    signal dot_count   : unsigned(5 downto 0);
 begin
 
     u_ctrl : entity work.render_ctrl
@@ -117,9 +120,26 @@ begin
 
     u_comp : entity work.compositor
         port map (clock, reset, pixel_req, frame_sync, obj_en, overlay_en, cursor_x, cursor_y,
-                  points, pt_count, cam_rd_addr, cam_rd_data,
+                  points, dot_count, cam_rd_addr, cam_rd_data,
                   disp_sel, disp_rd, disp_x, disp_cov, disp_color, ls_comp, ly_comp,
                   pixel, pixel_valid);
+
+    -- ---- placed-point dots: hidden once the shape is built ----
+    -- A build hides them; the next placed point (which starts a new list,
+    -- see point_list) shows them again.
+    dots_process : process (clock, reset)
+    begin
+        if (reset = '1') then
+            dots_hidden <= '0';
+        elsif (rising_edge(clock)) then
+            if (build = '1') then
+                dots_hidden <= '1';
+            elsif (pt_we = '1') then
+                dots_hidden <= '0';
+            end if;
+        end if;
+    end process dots_process;
+    dot_count <= (others => '0') when dots_hidden = '1' else pt_count;
 
     -- ---- copy of the point list for the overlay (all 32 compared per pixel) ----
     process (clock)
