@@ -2,7 +2,7 @@
 - [x] Run `./run_all.sh --quick` (block tests + full-system test): all match
 - [ ] Run full `./run_all.sh` (refresh `render3d_fNN` images, optional)
 - [ ] Test Quartus compile: timing + resources
-- [ ] Pin assignments in Quartus (see Board Controls below)
+- [x] Pin assignments in Quartus (see Board Controls below)
 - [ ] Tune spin speed / cursor / colour
 
 # Draw in 3D
