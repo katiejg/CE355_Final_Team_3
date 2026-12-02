@@ -142,7 +142,11 @@ begin
         end if;
     end process clocked_process;
 
-    fsm_process : process (all)
+    fsm_process : process (start, x0, y0, cx, cy, shift, g_data, sq_done,
+                           sq_root, div_done, div_q, state, j, i, ck, half,
+                           all_in, h, n, nn, len, dk, comp, sq_rad_r,
+                           div_numer_r, div_denom_r, div_tag_r, n_addr_r,
+                           n_data_r)
         -- corner indices (into h and the column/row offsets) for this half
         variable ca, cb, cc     : integer range 0 to 3;
         variable ax, ay, az     : signed(47 downto 0);

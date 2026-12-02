@@ -108,7 +108,7 @@ begin
         end if;
     end process clocked_process;
 
-    fsm_process : process (all)
+    fsm_process : process (start, state, dn_x, dn_t, sin_val, tk, trig)
     begin
         -- defaults: hold every register, no pulses
         state_c <= state;

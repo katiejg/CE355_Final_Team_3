@@ -130,7 +130,9 @@ begin
     end process clocked_process;
 
     -- ---- front end ----
-    fsm_process : process (all)
+    fsm_process : process (start, ca, sa, cb, sb, x0, y0, cx, cy, shift, g_data,
+                           state, v, x, y, z, x1, y1, z1, z2, div_numer_r,
+                           div_denom_r, div_tag_r, written)
         variable gi, gj : signed(15 downto 0);
     begin
         -- defaults: hold every register, no pulses
@@ -231,7 +233,8 @@ begin
     end process fsm_process;
 
     -- ---- collector ----
-    collect_process : process (all)
+    collect_process : process (start, div_done, div_q, div_tag_out, state,
+                               written, qx, v_addr_r, v_data_r)
         variable vt : vert_t;
     begin
         -- defaults: hold every register, no pulses

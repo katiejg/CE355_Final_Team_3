@@ -63,7 +63,7 @@ begin
         end if;
     end process clocked_process;
 
-    fsm_process : process (all)
+    fsm_process : process (in_valid, radicand, state, x, rem_r, root_r, step)
         variable rm    : unsigned(SQRT_OUT_W + 1 downto 0);
         variable trial : unsigned(SQRT_OUT_W + 1 downto 0);
     begin

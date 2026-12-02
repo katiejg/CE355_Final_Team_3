@@ -154,7 +154,9 @@ begin
     -- First repeat occurs after HOLD_DELAY_TICKS
     -- Repeats after occur after REPEAT_TICKS
     ----------------------------------------------------------------------
-    fsm_process : process (all) is
+    fsm_process : process (x_pos, y_pos, keys_sync, key_cnt, keys_stable,
+                           keys_click, state, dir, repeating, hold_cnt,
+                           repeat_cnt) is
     begin
         -- defaults: hold every register
         keys_stable_c <= keys_stable;

@@ -195,7 +195,11 @@ begin
     end process clocked_process;
 
     -- ---- front end ----
-    fsm_process : process (all)
+    fsm_process : process (start, ca, sa, cb, sb, g_data, v_data, n_data, state,
+                           layer, j, i, half, ck, all_in, c, nx, ny, nz,
+                           area, flip, ymin, ymax, numx, numy, rx1, rz1,
+                           color, issued, front_done, div_numer_r,
+                           div_denom_r, div_tag_r, written)
         variable dx1, dy1, dx2, dy2 : signed(15 downto 0);
         variable dz1, dz2           : signed(31 downto 0);
         variable xmin, xmax         : signed(COORD_W - 1 downto 0);
@@ -400,7 +404,9 @@ begin
     end process fsm_process;
 
     -- ---- collector ----
-    collect_process : process (all)
+    collect_process : process (start, div_done, div_q, div_tag_out, state,
+                               issued, front_done, written, dzdx_hold, grp,
+                               t_addr_r, t_data_r)
         variable t  : tri_t;
         variable gi : integer range 0 to 2 * GRID - 1;          -- real groups: 0 .. NGROUPS-1
     begin

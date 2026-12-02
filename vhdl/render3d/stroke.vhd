@@ -120,7 +120,8 @@ begin
         end if;
     end process clocked_process;
 
-    fsm_process : process (all)
+    fsm_process : process (start, count, pt_data, i, k, last_s, n, ol_addr_r,
+                           ol_data_r, olc, px, py, state, step)
         variable sx, sy : signed(31 downto 0);
     begin
         -- defaults: hold every register, no pulses

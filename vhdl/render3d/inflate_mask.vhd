@@ -124,7 +124,9 @@ begin
         end if;
     end process clocked_process;
 
-    fsm_process : process (all)
+    fsm_process : process (start, ol_count, ol_data, state, n, rk, dv, minx,
+                           maxx, miny, maxy, s, x0_r, y0_r, cx_r, cy_r, v,
+                           gx, gy, prev_x, prev_y, inside, d_addr_r, d_data_r)
         variable xi, yi, xj, yj : integer range -2048 to 2047;
         variable lhs, rhs       : integer;
         variable span           : integer;

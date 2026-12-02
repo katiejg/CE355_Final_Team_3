@@ -222,7 +222,10 @@ begin
         end if;
     end process clocked_process;
 
-    fsm_process : process (all)
+    fsm_process : process (enable, line_start, line_y, groups, t_data, v_data,
+                           state, y, rsel, gi, k, kend, tri, vk, c, x, xmax,
+                           e, de, z, was_in, p_valid, p_x, p_z, clr_x,
+                           missed_r, lb_dout, r_wr_x, r_wr_data)
         variable lo, hi     : signed(COORD_W - 1 downto 0);
         variable word       : std_logic_vector(LB_DW - 1 downto 0);
         variable sy         : signed(COORD_W - 1 downto 0);

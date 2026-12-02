@@ -125,7 +125,9 @@ begin
         end if;
     end process clocked_process;
 
-    fsm_process : process (all)
+    fsm_process : process (start, shift, d_rd_data, sq_done, sq_root, state,
+                           pass, v, nk, d, self_d, d_wr_addr_r, d_wr_data_r,
+                           sq_rad_r, g_addr_r, g_data_r, ni, nj)
         variable e : integer range 0 to 255;
     begin
         -- defaults: hold every register, no pulses

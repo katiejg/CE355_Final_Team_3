@@ -100,7 +100,9 @@ begin
     -- press = debounced level falls (1 -> 0)
     done_click <= done_prev and not done_stable;
 
-    fsm_process : process (all)
+    fsm_process : process (place, cursor_x, cursor_y, done_sync, done_stable,
+                           done_cnt, done_click, count, pt_addr_r, pt_x_r,
+                           pt_y_r)
     begin
         -- defaults: hold every register, no pulses
         done_stable_c <= done_stable;

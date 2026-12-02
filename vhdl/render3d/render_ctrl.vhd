@@ -85,7 +85,8 @@ begin
         end if;
     end process clocked_process;
 
-    fsm_process : process (all)
+    fsm_process : process (build, frame_sync, sb_done, fs_done, state, fs_d,
+                           pending, angle, fcount, shown)
     begin
         -- defaults: hold every register, no pulses
         state_c    <= state;
