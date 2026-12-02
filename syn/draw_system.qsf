@@ -32,6 +32,7 @@ set_global_assignment -name FAMILY "Agilex 5"
 set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
 set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_global_assignment -name VHDL_INPUT_VERSION VHDL_2008
 set_global_assignment -name VHDL_FILE video_store.vhd
 set_global_assignment -name VHDL_FILE point_list.vhd
 set_global_assignment -name VHDL_FILE pixel_pkg.vhd
@@ -72,7 +73,6 @@ set_global_assignment -name VERILOG_FILE ../vhdl/d8m/CLOCKMEM.v
 set_global_assignment -name VERILOG_FILE ../vhdl/d8m/B_GAIN.v
 set_global_assignment -name IP_FILE VIDEO_PLL.ip
 set_global_assignment -name SDC_FILE draw.sdc
-set_global_assignment -name POWER_APPLY_THERMAL_MARGIN ADDITIONAL
 set_global_assignment -name PWRMGT_VOLTAGE_OUTPUT_FORMAT "LINEAR FORMAT"
 set_global_assignment -name PWRMGT_LINEAR_FORMAT_N "-12"
 set_global_assignment -name BOARD default
@@ -152,15 +152,15 @@ set_instance_assignment -name IO_STANDARD "1.2-V" -to reset_n
 #============================================================
 # KEYS
 #============================================================
-set_instance_assignment -name IO_STANDARD "1.2-V" -to key_n[0]
-set_instance_assignment -name IO_STANDARD "1.2-V" -to key_n[1]
-set_instance_assignment -name IO_STANDARD "1.2-V" -to key_n[2]
-set_instance_assignment -name IO_STANDARD "1.2-V" -to key_n[3]
+set_instance_assignment -name IO_STANDARD "1.2-V" -to keys_n[0] -entity draw_system
+set_instance_assignment -name IO_STANDARD "1.2-V" -to keys_n[1] -entity draw_system
+set_instance_assignment -name IO_STANDARD "1.2-V" -to keys_n[2] -entity draw_system
+set_instance_assignment -name IO_STANDARD "1.2-V" -to keys_n[3] -entity draw_system
 
 #============================================================
 # SW
 #============================================================
-set_instance_assignment -name IO_STANDARD "1.2-V" -to key_n[4]
+set_instance_assignment -name IO_STANDARD "1.2-V" -to keys_n[4] -entity draw_system
 set_instance_assignment -name IO_STANDARD "1.2-V" -to done_n
 
 #============================================================
@@ -199,7 +199,7 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_tx_d[20]
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_tx_d[21]
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_tx_d[22]
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_tx_d[23]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_tx_int
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_tx_int -entity draw_system
 
 #============================================================
 # I2C (FPGA_I2C_SCLK, FPGA_I2C_SDAT) -- HDMI transmitter config
@@ -207,8 +207,8 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_tx_int
 # This is the board's shared I2C bus.  The D8M has its own two
 # buses on the GPIO header, so nothing else here contends for it.
 #============================================================
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_i2c_scl
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_i2c_sda
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_i2c_scl -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_i2c_sda -entity draw_system
 
 #============================================================
 # D8M camera, on the 2x20 GPIO expansion header
@@ -256,25 +256,41 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to hdmi_i2c_sda
 #
 # Free for other use: 0, 2, 13-17, 19, 21, 28, 29, 32-35.
 #============================================================
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_clk
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[0]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[1]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[2]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[3]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[4]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[5]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[6]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[7]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[8]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[9]
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_hs
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_vs
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_refclk
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_cs_n
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_reset_n
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_i2c_scl
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_i2c_sda
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to camera_i2c_scl
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to camera_i2c_sda
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to camera_pwdn_n
-set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to mipi_pixel_clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_clk -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[0] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[1] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[2] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[3] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[4] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[5] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[6] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[7] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[8] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_d[9] -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_hs -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_pixel_vs -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_refclk -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_cs_n -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_reset_n -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_i2c_scl -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to mipi_i2c_sda -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to camera_i2c_scl -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to camera_i2c_sda -entity draw_system
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to camera_pwdn_n -entity draw_system
+set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to mipi_pixel_clk -entity draw_system
+
+#============================================================
+# Unused pins
+#
+# AS INPUT TRI-STATED, NOT DRIVING GROUND.  The GPIO header has a
+# daughter card on it, and a card drives signals back.  A pin the
+# FPGA holds at 0 while the card drives it to 3.3 V is a short
+# through both drivers -- "driving ground" is still driving.
+#
+# High impedance is what "emits no signal" actually means.  The weak
+# pull-up costs nothing and keeps genuinely unconnected inputs from
+# floating around the switching threshold, which otherwise leaves
+# both halves of the input buffer partly on.
+#============================================================
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+set_global_assignment -name POWER_APPLY_THERMAL_MARGIN ADDITIONAL
