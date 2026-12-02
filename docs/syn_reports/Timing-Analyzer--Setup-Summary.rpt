@@ -1,0 +1,82 @@
+||Setup Summary report for draw_system
+Wed Dec  2 09:06:54 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Setup Summary
+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Setup Summary                                                                                                 ;
++-------------------------------+--------+---------------+--------------------+---------------------------------+
+; Clock                         ; Slack  ; End Point TNS ; Failing End Points ; Worst-Case Operating Conditions ;
++-------------------------------+--------+---------------+--------------------+---------------------------------+
+; u_video_pll|video_pll_outclk1 ; 0.026  ; 0.000         ; 0                  ; Slow fix4 0C Model              ;
+; u_video_pll|video_pll_refclk  ; 17.012 ; 0.000         ; 0                  ; Slow fix4 0C Model              ;
+; cam_clk                       ; 30.211 ; 0.000         ; 0                  ; Slow fix4a 0C Model             ;
++-------------------------------+--------+---------------+--------------------+---------------------------------+
+Delay Models:
+Slow fix4 100C Model
+Slow fix4 0C Model
+Slow fix4a 0C Model
+Fast fix4 0C Model
+
+Path #1: Setup slack is 0.026
+    ===================================================================
+    From Node    : u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE
+    To Node      : u_image_processor|u_render3d|u_shape|u_normals|n[2][40]
+    Launch Clock : u_video_pll|video_pll_outclk1
+    Latch Clock  : u_video_pll|video_pll_outclk1
+    Op. Condns   : Slow fix4 0C Model
+
+    Data Arrival Path:
+
+    Total (ns)  Incr (ns)     Type  Element
+    ==========  ========= ==  ====  ===================================
+         0.000      0.000           launch edge time
+         4.756      4.756  R        clock network delay
+         4.756      0.000           u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE
+         5.065      0.309 FF  uTco  u_image_processor|u_render3d|u_shape|u_mask|s[0]~RTM_80DUPLICATE|q
+         5.338      0.273 FF    IC  u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_2|ay[0]
+         9.305      3.967 FF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_2|chainout[38]
+         9.590      0.285 FF    IC  u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3|chainin[38]
+        11.106      1.516 FR  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~mac_3|resulta[48]
+        12.223      1.117 RR    IC  u_image_processor|u_render3d|u_shape|u_normals|mult_4~326|datad
+        12.703      0.480 RF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~306|cout
+        12.805      0.102 FF    IC  u_image_processor|u_render3d|u_shape|u_normals|mult_4~301|cin
+        12.887      0.082 FF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~296|cout
+        12.887      0.000 FF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~291|cin
+        12.935      0.048 FR  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~286|cout
+        12.935      0.000 RR  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~281|cin
+        12.989      0.054 RF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~276|cout
+        12.989      0.000 FF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~271|cin
+        13.037      0.048 FR  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~266|cout
+        13.037      0.000 RR  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~261|cin
+        13.278      0.241 RR  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_4~256|sumout
+        13.617      0.339 RR    IC  u_image_processor|u_render3d|u_shape|u_normals|mult_5~522|datad
+        14.084      0.467 RF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_5~492|cout
+        14.186      0.102 FF    IC  u_image_processor|u_render3d|u_shape|u_normals|mult_5~482|cin
+        14.380      0.194 FF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_5~296|sumout
+        14.458      0.078 FF  CELL  u_image_processor|u_render3d|u_shape|u_normals|mult_5~296~cw_ml_mlab/laboutt[2]
+        14.953      0.495 FF    IC  u_image_processor|u_render3d|u_shape|u_normals|mult_8~mac_3|ay[22]
+        14.953      0.000 FF  CELL  u_image_processor|u_render3d|u_shape|u_normals|n[2][40]
+
+    Data Required Path:
+
+    Total (ns)  Incr (ns)     Type  Element
+    ==========  ========= ==  ====  ===================================
+        10.000     10.000           latch edge time
+        14.649      4.649  R        clock network delay
+        15.319      0.670           clock pessimism removed
+        15.314     -0.005           advanced clock effects
+        15.254     -0.060           clock uncertainty
+        14.979     -0.275     uTsu  u_image_processor|u_render3d|u_shape|u_normals|n[2][40]
+
+    Data Arrival Time  :    14.953
+    Data Required Time :    14.979
+    Slack              :     0.026
+    ===================================================================

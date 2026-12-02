@@ -1,0 +1,50 @@
+Default Main Folder||Timing Analyzer||Fmax Summary report for draw_system
+Wed Dec  2 09:05:15 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Fmax Summary
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-------------------------------------------------------------------------------------------------------+
+; Fmax Summary                                                                                          ;
++------------+-----------------+-------------------------------+------+---------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name                    ; Note ; Worst-Case Operating Conditions ;
++------------+-----------------+-------------------------------+------+---------------------------------+
+; 100.26 MHz ; 100.26 MHz      ; u_video_pll|video_pll_outclk1 ;      ; Slow fix4 0C Model              ;
+; 102.16 MHz ; 102.16 MHz      ; cam_clk                       ;      ; Slow fix4a 0C Model             ;
+; 334.67 MHz ; 334.67 MHz      ; u_video_pll|video_pll_refclk  ;      ; Slow fix4 0C Model              ;
++------------+-----------------+-------------------------------+------+---------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Intel recommends that you always use clock constraints and other slack reports for sign-off analysis.
+Delay Models:
+Slow fix4 100C Model
+Slow fix4 0C Model
+Slow fix4a 0C Model
+Fast fix4 0C Model
+
+

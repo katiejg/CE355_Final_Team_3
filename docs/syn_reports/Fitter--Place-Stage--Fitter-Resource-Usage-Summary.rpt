@@ -1,0 +1,112 @@
+Default Main Folder||Fitter||Place Stage||Fitter Resource Usage Summary report for draw_system
+Wed Dec  2 09:09:32 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Fitter Resource Usage Summary
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------------+
+; Fitter Resource Usage Summary                                                              ;
++-------------------------------------------------------------+-----------------------+------+
+; Resource                                                    ; Usage                 ; %    ;
++-------------------------------------------------------------+-----------------------+------+
+; Usage Report Generated after: Finalize                      ;                       ;      ;
+;                                                             ;                       ;      ;
+; Logic utilization (ALMs needed / total ALMs on device)      ; 25,080 / 46,800       ; 54 % ;
+; ALMs needed [=A-B+C]                                        ; 25,080                ;      ;
+;     [A] ALMs used in final placement [=a+b+c+d]             ; 25,717 / 46,800       ; 55 % ;
+;         [a] ALMs used for LUT logic and register circuitry  ; 4,894                 ;      ;
+;         [b] ALMs used for LUT logic                         ; 11,480                ;      ;
+;         [c] ALMs used for register circuitry                ; 9,113                 ;      ;
+;         [d] ALMs used for memory (up to half of total ALMs) ; 230                   ;      ;
+;     [B] Estimate of ALMs recoverable by dense packing       ; 4,107 / 46,800        ; 9 %  ;
+;     [C] Estimate of ALMs unavailable [=a+b+c+d]             ; 3,470 / 46,800        ; 7 %  ;
+;         [a] Due to location constrained logic               ; 0                     ;      ;
+;         [b] Due to LAB-wide signal conflicts                ; 3,263                 ;      ;
+;         [c] Due to LAB input limits                         ; 207                   ;      ;
+;         [d] Due to virtual I/Os                             ; 0                     ;      ;
+;                                                             ;                       ;      ;
+; Difficulty packing design                                   ; High                  ;      ;
+;                                                             ;                       ;      ;
+; Total LABs:  partially or completely used                   ; 3,188 / 4,680         ; 68 % ;
+;     -- Logic LABs                                           ; 3,165                 ;      ;
+;     -- Memory LABs (up to half of total LABs)               ; 23                    ;      ;
+;                                                             ;                       ;      ;
+; Combinational ALUT usage for logic                          ; 25,548                ;      ;
+;     -- 8 input functions                                    ; 4,582                 ;      ;
+;     -- 7 input functions                                    ; 53                    ;      ;
+;     -- 6 input functions                                    ; 811                   ;      ;
+;     -- 5 input functions                                    ; 5,457                 ;      ;
+;     -- 4 input functions                                    ; 4,127                 ;      ;
+;     -- <=3 input functions                                  ; 10,518                ;      ;
+; Combinational ALUT usage for route-throughs                 ; 11,953                ;      ;
+; Memory ALUT usage                                           ; 269                   ;      ;
+;     -- 64-address deep                                      ; 0                     ;      ;
+;     -- 32-address deep                                      ; 269                   ;      ;
+;                                                             ;                       ;      ;
+;                                                             ;                       ;      ;
+; Dedicated logic registers                                   ; 32,921                ;      ;
+;     -- By type:                                             ;                       ;      ;
+;         -- LAB logic registers:                             ;                       ;      ;
+;             -- Primary logic registers                      ; 28,014 / 93,600       ; 30 % ;
+;             -- Secondary logic registers                    ; 4,905 / 93,600        ; 5 %  ;
+;         -- Hyper-Registers:                                 ; 2                     ;      ;
+;                                                             ;                       ;      ;
+; Register control circuitry for power estimation             ; 16,867                ;      ;
+;                                                             ;                       ;      ;
+; ALMs adjustment for power estimation                        ; 2,835                 ;      ;
+;                                                             ;                       ;      ;
+; I/O pins                                                    ; 61 / 414              ; 15 % ;
+;     -- Clock pins                                           ; 1 / 19                ; 5 %  ;
+;     -- Dedicated input pins                                 ; 3 / 14                ; 21 % ;
+;                                                             ;                       ;      ;
+; M20K blocks                                                 ; 347 / 358             ; 97 % ;
+; Total MLAB memory bits                                      ; 8,128                 ;      ;
+; Total block memory bits                                     ; 6,869,548 / 7,331,840 ; 94 % ;
+;                                                             ;                       ;      ;
+; DSP Blocks Needed [=A+B+C-D]                                ; 90 / 188              ; 48 % ;
+;     [A] Total Fixed Point DSP Blocks                        ; 110                   ;      ;
+;     [B] Total Floating Point DSP Blocks                     ; 0                     ;      ;
+;     [C] Total DSP_PRIME Blocks                              ; 0                     ;      ;
+;     [D] Estimate of DSP Blocks recoverable by dense merging ; 20                    ;      ;
+;                                                             ;                       ;      ;
+; IOPLLs                                                      ; 1 / 11                ; 9 %  ;
+; Global signals                                              ; 7                     ;      ;
+; LVDS_RX blocks                                              ; 0 / 96                ; 0 %  ;
+; HMC blocks                                                  ; 0 / 4                 ; 0 %  ;
+; Average interconnect usage (total/H/V)                      ; 20.1% / 19.1% / 21.8% ;      ;
+; Peak interconnect usage (total/H/V)                         ; 46.0% / 43.5% / 49.7% ;      ;
+; Maximum fan-out                                             ; 20604                 ;      ;
+; Highest non-global fan-out                                  ; 3151                  ;      ;
+; Total fan-out                                               ; 315867                ;      ;
+; Average fan-out                                             ; 5.05                  ;      ;
++-------------------------------------------------------------+-----------------------+------+
+The Fitter Resource Usage Summary report displays a detailed analysis of logic utilization based on calculations of ALM usage. Refer to <a class="xref" href="https://www.intel.com/content/www/us/en/programmable/quartushelp/current/index.htm#mapIdTopics/mwh1465496451103.htm" target="_blank">Fitter Resource Usage Summary Report</a> in the <i>Intel® Quartus® Prime Pro Edition Help</i> for more information.
+
+

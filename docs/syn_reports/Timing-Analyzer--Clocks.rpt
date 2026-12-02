@@ -1,0 +1,48 @@
+Default Main Folder||Timing Analyzer||Clocks report for draw_system
+Wed Dec  2 09:05:03 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Clocks
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                                                                                                                                                                                ;
++------------------------------------------------+-----------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+------------------------------------------------+------------------------------------------------+------------------------------------------------------+
+; Clock Name                                     ; Type      ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master                                         ; Source                                         ; Targets                                              ;
++------------------------------------------------+-----------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+------------------------------------------------+------------------------------------------------+------------------------------------------------------+
+; cam_clk                                        ; Base      ; 40.000 ; 25.0 MHz  ; 0.000 ; 20.000 ;            ;           ;             ;       ;        ;           ;            ;          ;                                                ;                                                ; { mipi_pixel_clk }                                   ;
+; u_video_pll|video_pll_m_cnt_clk                ; Generated ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ; 50.00      ; 1         ; 1           ;       ;        ;           ;            ; false    ; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; { u_video_pll|video_pll|tennm_ph2_iopll~mcntr_reg }  ;
+; u_video_pll|video_pll_n_cnt_clk                ; Generated ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ; 50.00      ; 1         ; 1           ;       ;        ;           ;            ; false    ; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; { u_video_pll|video_pll|tennm_ph2_iopll~ncntr_reg }  ;
+; u_video_pll|video_pll_outclk0                  ; Generated ; 50.000 ; 20.0 MHz  ; 0.000 ; 25.000 ; 50.00      ; 160       ; 64          ;       ;        ;           ;            ; false    ; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; { u_video_pll|video_pll|tennm_ph2_iopll|out_clk[0] } ;
+; u_video_pll|video_pll_outclk1                  ; Generated ; 10.000 ; 100.0 MHz ; 0.000 ; 5.000  ; 50.00      ; 32        ; 64          ;       ;        ;           ;            ; false    ; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; { u_video_pll|video_pll|tennm_ph2_iopll|out_clk[1] } ;
+; u_video_pll|video_pll_refclk                   ; Base      ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;                                                ;                                                ; { clk_50 }                                           ;
+; u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 ; Generated ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ; 1         ; 1           ;       ;        ;           ;            ; false    ; u_video_pll|video_pll_refclk                   ; clk_50                                         ; { u_video_pll|video_pll|tennm_ph2_iopll|ref_clk0 }   ;
++------------------------------------------------+-----------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+------------------------------------------------+------------------------------------------------+------------------------------------------------------+
+
+

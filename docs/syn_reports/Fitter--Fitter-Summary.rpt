@@ -1,0 +1,59 @@
+Default Main Folder||Fitter||Fitter Summary report for draw_system
+Wed Dec  2 09:07:49 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Fitter Summary
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++------------------------------------------------------------------------------+
+; Fitter Summary                                                               ;
++---------------------------------+--------------------------------------------+
+; Fitter Status                   ; Successful - Tue Dec  1 20:34:07 2026      ;
+; Quartus Prime Version           ; 26.1.1 Build 130 08/06/2026 SC Pro Edition ;
+; Revision Name                   ; draw_system                                ;
+; Top-level Entity Name           ; draw_system                                ;
+; Family                          ; Agilex 5                                   ;
+; Device                          ; A5ED013BB32AE4SCS                          ;
+; Timing Models                   ; Final                                      ;
+; Power Models                    ; Final                                      ;
+; Device Status                   ; Final                                      ;
+; Logic utilization (in ALMs)     ; 25,080 / 46,800 ( 54 % )                   ;
+; Total dedicated logic registers ; 32921                                      ;
+; Total pins                      ; 61 / 414 ( 15 % )                          ;
+; Total block memory bits         ; 6,869,548 / 7,331,840 ( 94 % )             ;
+; Total RAM Blocks                ; 347 / 358 ( 97 % )                         ;
+; Total DSP Blocks                ; 90 / 376 ( 24 % )                          ;
+; Total GTS Transceiver Channels  ; 0 / 4 ( 0 % )                              ;
+; Total HSSI Ethernet Channels    ; 0 / 1 ( 0 % )                              ;
+; Total HSSI PCIEs                ; 0 / 1 ( 0 % )                              ;
+; Total HSSI HPS                  ; 0 / 1 ( 0 % )                              ;
+; Total PLLs                      ; 1 / 11 ( 9 % )                             ;
++---------------------------------+--------------------------------------------+
+
+
