@@ -32,6 +32,15 @@ set_global_assignment -name FAMILY "Agilex 5"
 set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
 set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_global_assignment -name VHDL_FILE video_store.vhd
+set_global_assignment -name VHDL_FILE point_list.vhd
+set_global_assignment -name VHDL_FILE pixel_pkg.vhd
+set_global_assignment -name VHDL_FILE image_processor.vhd
+set_global_assignment -name VHDL_FILE hdmi.vhd
+set_global_assignment -name VHDL_FILE draw_system.vhd
+set_global_assignment -name VHDL_FILE d8m.vhd
+set_global_assignment -name VHDL_FILE cursor_control.vhd
+set_global_assignment -name VHDL_FILE bram.vhd
 set_global_assignment -name VHDL_FILE ../vhdl/render3d/tri_setup.vhd
 set_global_assignment -name VHDL_FILE ../vhdl/render3d/transform.vhd
 set_global_assignment -name VHDL_FILE ../vhdl/render3d/stroke.vhd
@@ -63,15 +72,6 @@ set_global_assignment -name VERILOG_FILE ../vhdl/d8m/CLOCKMEM.v
 set_global_assignment -name VERILOG_FILE ../vhdl/d8m/B_GAIN.v
 set_global_assignment -name IP_FILE VIDEO_PLL.ip
 set_global_assignment -name SDC_FILE draw.sdc
-set_global_assignment -name VHDL_FILE video_store.vhd
-set_global_assignment -name VHDL_FILE point_list.vhd
-set_global_assignment -name VHDL_FILE pixel_pkg.vhd
-set_global_assignment -name VHDL_FILE image_processor.vhd
-set_global_assignment -name VHDL_FILE hdmi.vhd
-set_global_assignment -name VHDL_FILE draw_system.vhd
-set_global_assignment -name VHDL_FILE d8m.vhd
-set_global_assignment -name VHDL_FILE cursor_control.vhd
-set_global_assignment -name VHDL_FILE bram.vhd
 set_global_assignment -name POWER_APPLY_THERMAL_MARGIN ADDITIONAL
 set_global_assignment -name PWRMGT_VOLTAGE_OUTPUT_FORMAT "LINEAR FORMAT"
 set_global_assignment -name PWRMGT_LINEAR_FORMAT_N "-12"

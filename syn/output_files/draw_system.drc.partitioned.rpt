@@ -1,5 +1,5 @@
 Design Assistant report for draw_system
-Tue Dec  1 18:19:24 2026
+Tue Dec  1 19:09:28 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -66,7 +66,7 @@ on the Quartus Prime software download page.
 ; Rule                                                                                                                                           ; Severity ; Violations ; Waived ; Tags                 ;
 +------------------------------------------------------------------------------------------------------------------------------------------------+----------+------------+--------+----------------------+
 ; RES-10204 - Reset Release Instance Count Check                                                                                                 ; High     ; 1          ; 0      ; system               ;
-; RES-50005 - RAM Control Signals Driven by Flip-Flops with Asynchronous Clears                                                                  ; Medium   ; 12         ; 0      ; ram, reset-usage     ;
+; RES-50005 - RAM Control Signals Driven by Flip-Flops with Asynchronous Clears                                                                  ; Medium   ; 14         ; 0      ; ram, reset-usage     ;
 ; IPC-40021 - Undriven Reference Clock port of protocol IP                                                                                       ; Critical ; 0          ; 0      ; system               ;
 ; IPC-40022 - Reference Clock input of protocol IP not driven by top level clock ports                                                           ; Critical ; 0          ; 0      ; system               ;
 ; IPC-40023 - Reference clock frequency mismatch                                                                                                 ; Critical ; 0          ; 0      ; system               ;
@@ -112,19 +112,21 @@ Rule Parameters:      	max_violations = 5000
 
 Status:		FAIL
 Severity:		Medium
-Number of violations: 	12
+Number of violations: 	14
 Rule Parameters:      	max_violations = 5000
 +----------------------------------------------------------------------------------------------------------------------------+
 ; RES-50005 - RAM Control Signals Driven by Flip-Flops with Asynchronous Clears                                              ;
 +---------------------------------------------------------+---------------------------------------------------------+--------+
 ; Pin                                                     ; Signal                                                  ; Waived ;
 +---------------------------------------------------------+---------------------------------------------------------+--------+
+; u_image_processor|u_render3d|u_frame|u_t_ram|mem|raddr  ; u_image_processor|u_render3d|u_lines|k                  ;        ;
 ; u_image_processor|u_render3d|u_frame|u_t_ram|mem|waddr  ; u_image_processor|u_render3d|u_frame|u_tris|t_addr_r    ;        ;
 ; u_image_processor|u_render3d|u_frame|u_t_ram|mem|we     ; u_image_processor|u_render3d|u_frame|u_tris|t_we_r      ;        ;
 ; u_image_processor|u_render3d|u_frame|u_v_ram|mem|waddr  ; u_image_processor|u_render3d|u_frame|u_xform|v_addr_r   ;        ;
 ; u_image_processor|u_render3d|u_frame|u_v_ram|mem|we     ; u_image_processor|u_render3d|u_frame|u_xform|v_we_r     ;        ;
 ; u_image_processor|u_render3d|u_shape|u_g_ram|mem|waddr  ; u_image_processor|u_render3d|u_shape|u_height|g_addr_r  ;        ;
 ; u_image_processor|u_render3d|u_shape|u_g_ram|mem|we     ; u_image_processor|u_render3d|u_shape|u_height|g_we_r    ;        ;
+; u_image_processor|u_render3d|u_shape|u_n_ram|mem|raddr  ; u_image_processor|u_render3d|u_frame|u_tris|half        ;        ;
 ; u_image_processor|u_render3d|u_shape|u_n_ram|mem|waddr  ; u_image_processor|u_render3d|u_shape|u_normals|n_addr_r ;        ;
 ; u_image_processor|u_render3d|u_shape|u_n_ram|mem|we     ; u_image_processor|u_render3d|u_shape|u_normals|n_we_r   ;        ;
 ; u_image_processor|u_render3d|u_shape|u_ol_ram|mem|waddr ; u_image_processor|u_render3d|u_shape|u_stroke|ol_addr_r ;        ;

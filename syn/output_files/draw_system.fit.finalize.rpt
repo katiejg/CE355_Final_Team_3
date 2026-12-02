@@ -1,0 +1,137 @@
+Fitter Finalize Stage Report for draw_system
+Tue Dec  1 19:22:42 2026
+Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Routing Usage Summary
+  3. Finalize Messages
+  4. PLL Usage Summary
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-------------------------------------------------------------------+
+; Routing Usage Summary                                             ;
++--------------------------------------+----------------------------+
+; Routing Resource Type                ; Usage                      ;
++--------------------------------------+----------------------------+
+; Block Input Mux Wrapbacks            ; 227 / 43,616 ( < 1 % )     ;
+; Block Input Muxes                    ; 173,132 / 500,456 ( 35 % ) ;
+; Block interconnects                  ; 146,408 / 526,400 ( 28 % ) ;
+; C1 interconnects                     ; 90,072 / 234,240 ( 38 % )  ;
+; C4 interconnects                     ; 44,368 / 229,360 ( 19 % )  ;
+; C8 interconnects                     ; 2,199 / 22,936 ( 10 % )    ;
+; DCM_muxes                            ; 3 / 216 ( 1 % )            ;
+; DELAY_CHAINs                         ; 0 / 1,262 ( 0 % )          ;
+; Direct links                         ; 10,736 / 526,400 ( 2 % )   ;
+; HIO Buffers                          ; 16 / 10,528 ( < 1 % )      ;
+; IO75XDDRFMXCKTREE_CLKDRV_BIG_VCO_REs ; 0 / 8 ( 0 % )              ;
+; IO75XDDRFMXCKTREE_CLKDRV_GM0_REs     ; 0 / 8 ( 0 % )              ;
+; IO75XDDRFMXCKTREE_CLKDRV_VCO_INPUTs  ; 0 / 4 ( 0 % )              ;
+; IO75XDDRFMXCKTREE_CLKDRV_VCO_OUTPUTs ; 0 / 4 ( 0 % )              ;
+; IO75XDDRFMXCKTREE_FB_MUX31_REs       ; 0 / 24 ( 0 % )             ;
+; IOFBRADAPT_C2P_BUF_INPUTs            ; 0 / 66 ( 0 % )             ;
+; IOFBRADAPT_C2P_BUF_OUTPUTs           ; 0 / 66 ( 0 % )             ;
+; IOFBRADAPT_FRZ_BUFS_REs              ; 0 / 308 ( 0 % )            ;
+; IOFBRADAPT_P2C_BUF_INPUTs            ; 0 / 142 ( 0 % )            ;
+; IOFBRADAPT_P2C_BUF_OUTPUTs           ; 0 / 142 ( 0 % )            ;
+; Programmable Invert Buffers          ; 0 / 208 ( 0 % )            ;
+; Programmable Invert Inputs           ; 5,958 / 57,078 ( 10 % )    ;
+; Programmable Inverts                 ; 5,958 / 57,078 ( 10 % )    ;
+; R0 interconnects                     ; 97,974 / 401,380 ( 24 % )  ;
+; R1 interconnects                     ; 65,219 / 229,360 ( 28 % )  ;
+; R12 interconnects                    ; 2,589 / 34,404 ( 8 % )     ;
+; R2 interconnects                     ; 29,127 / 115,620 ( 25 % )  ;
+; R4 interconnects                     ; 19,768 / 117,500 ( 17 % )  ;
+; R6 interconnects                     ; 23,331 / 118,440 ( 20 % )  ;
+; Redundancy Muxes                     ; 56 / 20,728 ( < 1 % )      ;
+; Row Clock Tap-Offs                   ; 2,385 / 34,404 ( 7 % )     ;
+; Switchbox_clock_muxes                ; 15 / 1,920 ( < 1 % )       ;
+; VIO Buffers                          ; 8 / 8,320 ( < 1 % )        ;
+; Vertical_seam_tap_muxes              ; 15 / 576 ( 3 % )           ;
++--------------------------------------+----------------------------+
+
+
++-------------------+
+; Finalize Messages ;
++-------------------+
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info: *******************************************************************
+Info: Running Quartus Prime Fitter
+    Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+    Info: Processing started: Tue Dec  1 19:10:49 2026
+    Info: System process ID: 17820
+Info: Command: quartus_fit --read_settings_files=on --write_settings_files=off draw_system -c draw_system
+Info: qfit2_default_script.tcl version: #1
+Info: Project  = draw_system
+Info: Revision = draw_system
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 100 degrees C
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 100 degrees C
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 100 degrees C
+Info (18258): Fitter Physical Synthesis operations beginning
+Info (18259): Fitter Physical Synthesis operations ending: elapsed time is 00:00:06
+Info (24604): Global preservation of unused transceiver channels is enabled. All unused transceiver channels will be preserved.
+Info (16557): Fitter post-fit operations ending: elapsed time is 00:00:46
+
+
++--------------------------------------------------------------------------+
+; PLL Usage Summary                                                        ;
++---------------------------------------------------+----------------------+
+;                                                   ;                      ;
++---------------------------------------------------+----------------------+
+; u_video_pll|video_pll|tennm_ph2_iopll             ;                      ;
+;     -- IOPLL Location                             ; IOPLL_X63_Y0_N0      ;
+;     -- IOPLL Type                                 ; IO96B Fabric-Feeding ;
+;     -- IOPLL Bandwidth                            ; Auto                 ;
+;     -- IOPLL Reference Clock Frequency            ; 50.0 MHz             ;
+;     -- IOPLL VCO Frequency                        ; 3200.0 MHz           ;
+;     -- IOPLL Operation Mode                       ; direct               ;
+;     -- M Counter                                  ; 64                   ;
+;     -- N Counter                                  ; 1                    ;
+;     -- Pre C Counter Delay Chain Setting (ps)     ; 0                    ;
+;     -- PLL Output Counter 0                       ;                      ;
+;             -- Output Clock Frequency             ; 20.0 MHz             ;
+;             -- Duty Cycle                         ; 50%                  ;
+;             -- Phase Shift (ps)                   ; 0                    ;
+;             -- C Counter                          ; 160                  ;
+;             -- C Counter Delay Chain Setting (ps) ; 0                    ;
+;     -- PLL Output Counter 1                       ;                      ;
+;             -- Output Clock Frequency             ; 100.0 MHz            ;
+;             -- Duty Cycle                         ; 50%                  ;
+;             -- Phase Shift (ps)                   ; 0                    ;
+;             -- C Counter                          ; 32                   ;
+;             -- C Counter Delay Chain Setting (ps) ; 0                    ;
+;     -- PLL LVDS Counter 0                         ;                      ;
+;             -- LVDS Delay Chain Setting (ps)      ; 0                    ;
+;     -- PLL LVDS Counter 1                         ;                      ;
+;             -- LVDS Delay Chain Setting (ps)      ; 0                    ;
+;                                                   ;                      ;
++---------------------------------------------------+----------------------+
+
+

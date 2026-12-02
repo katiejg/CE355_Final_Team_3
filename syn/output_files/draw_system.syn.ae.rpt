@@ -1,5 +1,5 @@
 Synthesis Analysis & Elaboration Stage Report for draw_system
-Tue Dec  1 18:48:38 2026
+Tue Dec  1 19:09:29 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -9,33 +9,42 @@ Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
   1. Legal Notice
   2. Additional Pragma Usages
   3. Source Assignments for User Entity VIDEO_PLL_altera_iopll_2110_hvg75jy Instance: u_video_pll|video_pll
-  4. Source Assignments for User Entity MIPI_CAMERA_CONFIG Instance: u_d8m|u_config|camiv
-  5. Source Assignments for User Entity MIPI_BRIDGE_CONFIG Instance: u_d8m|u_config|mpiv
-  6. Parameter Settings for Top-Level Entity
-  7. Parameter Settings for User Entity d8m Instance: u_d8m
-  8. Parameter Settings for User Entity image_processor Instance: u_image_processor
-  9. Parameter Settings for User Entity hdmi Instance: u_hdmi
- 10. Parameter Settings for User Entity video_store Instance: u_image_processor|u_video_store
- 11. Parameter Settings for User Entity bram Instance: u_image_processor|u_bram
- 12. Parameter Settings for User Entity cursor_control Instance: u_image_processor|u_cursor_control
- 13. Parameter Settings for User Entity point_list Instance: u_image_processor|u_point_list
- 14. Parameter Settings for User Entity render3d Instance: u_image_processor|u_render3d
- 15. Parameter Settings for User Entity MIPI_CAMERA_CONFIG Instance: u_d8m|u_config|camiv
- 16. Parameter Settings for User Entity MIPI_BRIDGE_CONFIG Instance: u_d8m|u_config|mpiv
- 17. Parameter Settings for User Entity render_ctrl Instance: u_image_processor|u_render3d|u_ctrl
- 18. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_pt_ram
- 19. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_ol_ram
- 20. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_d_ram
- 21. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_g_ram
- 22. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_n_ram
- 23. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_frame|u_v_ram
- 24. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_frame|u_t_ram
- 25. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb
- 26. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|r2|LPM_CONSTANT_component
- 27. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|g2|LPM_CONSTANT_component
- 28. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|b2|LPM_CONSTANT_component
- 29. Top Causes of Logic Optimized Away During Sweep
- 30. Analysis & Elaboration Messages
+  4. Source Assignments for User Entity bram Instance: u_image_processor|u_bram
+  5. Source Assignments for User Entity MIPI_CAMERA_CONFIG Instance: u_d8m|u_config|camiv
+  6. Source Assignments for User Entity MIPI_BRIDGE_CONFIG Instance: u_d8m|u_config|mpiv
+  7. Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_pt_ram
+  8. Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_ol_ram
+  9. Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_d_ram
+ 10. Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_g_ram
+ 11. Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_n_ram
+ 12. Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_frame|u_v_ram
+ 13. Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_frame|u_t_ram
+ 14. Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb
+ 15. Parameter Settings for Top-Level Entity
+ 16. Parameter Settings for User Entity d8m Instance: u_d8m
+ 17. Parameter Settings for User Entity image_processor Instance: u_image_processor
+ 18. Parameter Settings for User Entity hdmi Instance: u_hdmi
+ 19. Parameter Settings for User Entity video_store Instance: u_image_processor|u_video_store
+ 20. Parameter Settings for User Entity bram Instance: u_image_processor|u_bram
+ 21. Parameter Settings for User Entity cursor_control Instance: u_image_processor|u_cursor_control
+ 22. Parameter Settings for User Entity point_list Instance: u_image_processor|u_point_list
+ 23. Parameter Settings for User Entity render3d Instance: u_image_processor|u_render3d
+ 24. Parameter Settings for User Entity MIPI_CAMERA_CONFIG Instance: u_d8m|u_config|camiv
+ 25. Parameter Settings for User Entity MIPI_BRIDGE_CONFIG Instance: u_d8m|u_config|mpiv
+ 26. Parameter Settings for User Entity render_ctrl Instance: u_image_processor|u_render3d|u_ctrl
+ 27. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_pt_ram
+ 28. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_ol_ram
+ 29. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_d_ram
+ 30. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_g_ram
+ 31. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_n_ram
+ 32. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_frame|u_v_ram
+ 33. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_frame|u_t_ram
+ 34. Parameter Settings for User Entity bram Instance: u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb
+ 35. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|r2|LPM_CONSTANT_component
+ 36. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|g2|LPM_CONSTANT_component
+ 37. Parameter Settings for User Entity lpm_constant Instance: u_d8m|u_config|camiv|b2|LPM_CONSTANT_component
+ 38. Top Causes of Logic Optimized Away During Sweep
+ 39. Analysis & Elaboration Messages
 
 
 
@@ -88,6 +97,19 @@ u_video_pll|video_pll
 
 
 
++----------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_bram ;
++------------------------+-------------+------+-----+------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location        ;
++------------------------+-------------+------+-----+------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56            ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56            ;
++------------------------+-------------+------+-----+------------------------+
+All Instances:
+u_image_processor|u_bram
+
+
+
 +----------------------------------------------------------------------------------------------+
 ; Source Assignments for User Entity MIPI_CAMERA_CONFIG Instance: u_d8m|u_config|camiv         ;
 +-----------------------------------+-------+------+----------------+--------------------------+
@@ -113,6 +135,111 @@ u_d8m|u_config|camiv
 +-----------------------------------+-------+------+----------------+--------------------------+
 All Instances:
 u_d8m|u_config|mpiv
+
+
+
++-------------------------------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_pt_ram ;
++------------------------+-------------+------+-----+---------------------------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location                             ;
++------------------------+-------------+------+-----+---------------------------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56                                 ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56                                 ;
++------------------------+-------------+------+-----+---------------------------------------------+
+All Instances:
+u_image_processor|u_render3d|u_shape|u_pt_ram
+
+
+
++-------------------------------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_ol_ram ;
++------------------------+-------------+------+-----+---------------------------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location                             ;
++------------------------+-------------+------+-----+---------------------------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56                                 ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56                                 ;
++------------------------+-------------+------+-----+---------------------------------------------+
+All Instances:
+u_image_processor|u_render3d|u_shape|u_ol_ram
+
+
+
++------------------------------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_d_ram ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location                            ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56                                ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56                                ;
++------------------------+-------------+------+-----+--------------------------------------------+
+All Instances:
+u_image_processor|u_render3d|u_shape|u_d_ram
+
+
+
++------------------------------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_g_ram ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location                            ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56                                ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56                                ;
++------------------------+-------------+------+-----+--------------------------------------------+
+All Instances:
+u_image_processor|u_render3d|u_shape|u_g_ram
+
+
+
++------------------------------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_shape|u_n_ram ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location                            ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56                                ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56                                ;
++------------------------+-------------+------+-----+--------------------------------------------+
+All Instances:
+u_image_processor|u_render3d|u_shape|u_n_ram
+
+
+
++------------------------------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_frame|u_v_ram ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location                            ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56                                ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56                                ;
++------------------------+-------------+------+-----+--------------------------------------------+
+All Instances:
+u_image_processor|u_render3d|u_frame|u_v_ram
+
+
+
++------------------------------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_frame|u_t_ram ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location                            ;
++------------------------+-------------+------+-----+--------------------------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56                                ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56                                ;
++------------------------+-------------+------+-----+--------------------------------------------+
+All Instances:
+u_image_processor|u_render3d|u_frame|u_t_ram
+
+
+
++-------------------------------------------------------------------------------------------------------+
+; Source Assignments for User Entity bram Instance: u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb ;
++------------------------+-------------+------+-----+---------------------------------------------------+
+; Assignment             ; Value       ; From ; To  ; Source Location                                   ;
++------------------------+-------------+------+-----+---------------------------------------------------+
+; RAMSTYLE_ATTRIBUTE     ; M20K        ; -    ; mem ; bram.vhd:56                                       ;
+; RAMSTYLE_ATTRIBUTE_RDW ; no_rw_check ; -    ; mem ; bram.vhd:56                                       ;
++------------------------+-------------+------+-----+---------------------------------------------------+
+All Instances:
+u_image_processor|u_render3d|u_lines|gen_lb[0].u_lb
+u_image_processor|u_render3d|u_lines|gen_lb[1].u_lb
 
 
 
@@ -512,8 +639,8 @@ Table limited at 10 items. To change the number of top root causes reported, set
 Info: *******************************************************************
 Info: Running Quartus Prime Synthesis
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Tue Dec  1 18:48:01 2026
-    Info: System process ID: 25232
+    Info: Processing started: Tue Dec  1 19:09:02 2026
+    Info: System process ID: 25372
 Info: Command: quartus_syn --read_settings_files=on --write_settings_files=off --analysis_and_elaboration draw_system -c draw_system --synthesis
 Info: qis_default_flow_script.tcl version: #1
 Info: Initializing Synthesis...
@@ -574,7 +701,7 @@ Warning (24541): Verilog HDL warning at MIPI_BRIDGE_CONFIG.v(357): actual bit le
 Warning (16788): Net "VCM_I2C_SCL" does not have a driver at MIPI_BRIDGE_CAMERA_Config.v(20) File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/MIPI_BRIDGE_CAMERA_Config.v Line: 20
 Info (19337): VHDL info at image_processor.vhd(52): executing entity "image_processor" with architecture "structural" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/image_processor.vhd Line: 52
 Info (19337): VHDL info at video_store.vhd(51): executing entity "video_store" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/video_store.vhd Line: 51
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_buffer_size=307200,bram_addr_width=19,bram_data_width=20)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=307200,bram_addr_width=19,bram_data_width=20)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
 Info (19337): VHDL info at cursor_control.vhd(33): executing entity "cursor_control" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/cursor_control.vhd Line: 33
 Info (19337): VHDL info at point_list.vhd(25): executing entity "point_list" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/point_list.vhd Line: 25
 Info (19337): VHDL info at render3d.vhd(18): executing entity "render3d" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/render3d.vhd Line: 18
@@ -585,11 +712,11 @@ Info (19337): VHDL info at inflate_mask.vhd(24): executing entity "inflate_mask"
 Info (19337): VHDL info at inflate_height.vhd(25): executing entity "inflate_height" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/inflate_height.vhd Line: 25
 Info (19337): VHDL info at normals_gen.vhd(22): executing entity "normals_gen" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/normals_gen.vhd Line: 22
 Info (19337): VHDL info at sqrt_pipe.vhd(26): executing entity "sqrt_pipe" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/sqrt_pipe.vhd Line: 26
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_buffer_size=32,bram_addr_width=5,bram_data_width=20)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_buffer_size=256,bram_addr_width=8,bram_data_width=24)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_data_width=8)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_data_width=25)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_buffer_size=2048,bram_addr_width=11,bram_data_width=36)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=32,bram_addr_width=5,bram_data_width=20)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=256,bram_addr_width=8,bram_data_width=24)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_data_width=8)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_data_width=25)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=2048,bram_addr_width=11,bram_data_width=36)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
 Info (19337): VHDL info at frame_setup.vhd(19): executing entity "frame_setup" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/frame_setup.vhd Line: 19
 Info (19337): VHDL info at sin_rom.vhd(16): executing entity "sin_rom" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/sin_rom.vhd Line: 16
 Info (19337): VHDL info at transform.vhd(29): executing entity "transform" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/transform.vhd Line: 29
@@ -597,20 +724,20 @@ Warning (17601): VHDL warning at fixed_pkg.vhd(37): function return type array b
 Warning (19684): VHDL warning at transform.vhd(269): latch inferred for net collect_process.vt.valid File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/transform.vhd Line: 269
 Info (19337): VHDL info at tri_setup.vhd(33): executing entity "tri_setup" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/tri_setup.vhd Line: 33
 Warning (19684): VHDL warning at tri_setup.vhd(457): latch inferred for net collect_process.t.ymin[8] File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/tri_setup.vhd Line: 457
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_buffer_size=2048,bram_addr_width=11,bram_data_width=52)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_buffer_size=3844,bram_addr_width=12,bram_data_width=115)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=2048,bram_addr_width=11,bram_data_width=52)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=3844,bram_addr_width=12,bram_data_width=115)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
 Info (19337): VHDL info at div_pipe.vhd(28): executing entity "div_pipe" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/div_pipe.vhd Line: 28
 Info (19337): VHDL info at line_renderer.vhd(42): executing entity "line_renderer" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/line_renderer.vhd Line: 42
-Info (19337): VHDL info at bram.vhd(19): executing entity "bram(bram_buffer_size=640,bram_data_width=48)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 19
+Info (19337): VHDL info at bram.vhd(32): executing entity "bram(bram_buffer_size=640,bram_data_width=48)" with architecture "behavior" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/bram.vhd Line: 32
 Info (19337): VHDL info at compositor.vhd(20): executing entity "compositor" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/render3d/compositor.vhd Line: 20
 Warning (17601): VHDL warning at pixel_pkg.vhd(81): function return type array bounds do not match function return value array bounds File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/pixel_pkg.vhd Line: 81
 Info (19337): VHDL info at hdmi.vhd(74): executing entity "hdmi" with architecture "rtl" File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/hdmi.vhd Line: 74
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/R_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25232/lpm_constant_mcp61.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25372/lpm_constant_mcp61.tdf Line: 30
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/G_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25232/lpm_constant_6tk92.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25372/lpm_constant_6tk92.tdf Line: 30
 Warning (272007): MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/vhdl/d8m/B_GAIN.v Line: 48
-Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25232/lpm_constant_jm461.tdf Line: 30
+Warning (287001): Assertion warning: MGL_INTERNAL_WARNING: (The 'ENABLE_RUNTIME_MOD' LPM_HINT is no longer used to enable the In-System Memory Content Editor.  Please refer to the RAM_1PORT and ROM_1PORT IPs to generate a memory suitable for use with ISMCE.) ;  File: C:/Users/katie/Documents/NW/2026-27/COMP_ENG 355/CE355_Final_Team_3/syn/tmp-clearbox/draw_system/25372/lpm_constant_jm461.tdf Line: 30
 Info: Found 40 design entities
 Info: There are 56 partitions after elaboration.
 Info: Running rule checking for Agilex5 protocol IPs...
