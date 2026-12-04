@@ -1,5 +1,5 @@
 Assembler report for draw_system
-Wed Dec  2 12:35:58 2026
+Tue Dec  1 20:35:24 2026
 Quartus Prime Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
 
 
@@ -39,7 +39,7 @@ on the Quartus Prime software download page.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Wed Dec  2 12:35:58 2026 ;
+; Assembler Status      ; Successful - Tue Dec  1 20:35:24 2026 ;
 ; Revision Name         ; draw_system                           ;
 ; Top-level Entity Name ; draw_system                           ;
 ; Family                ; Agilex 5                              ;
@@ -157,19 +157,19 @@ on the Quartus Prime software download page.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
-    Info: Processing started: Wed Dec  2 12:35:33 2026
-    Info: System process ID: 12092
+    Info: Processing started: Tue Dec  1 20:34:56 2026
+    Info: System process ID: 13176
 Info: Command: quartus_asm --read_settings_files=on --write_settings_files=off draw_system -c draw_system
 Info (16677): Loading final database.
 Info (16734): Loading "final" snapshot for partition "root_partition".
-Info (16678): Successfully loaded final database: elapsed time is 00:00:05.
+Info (16678): Successfully loaded final database: elapsed time is 00:00:06.
 Info (20553): Using CVP Hash 7f71a57dd91898f966941719626504e7386d7acf51d5b0acf300ee62bdc62953
 Info (20553): Using HPS IO Hash 0000111122223333444455556666777788889999AAAABBBBCCCCDDDDEEEEFFFF
 Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 2991 megabytes
-    Info: Processing ended: Wed Dec  2 12:35:59 2026
-    Info: Elapsed time: 00:00:26
-    Info: System process ID: 12092
+    Info: Peak virtual memory: 2995 megabytes
+    Info: Processing ended: Tue Dec  1 20:35:25 2026
+    Info: Elapsed time: 00:00:29
+    Info: System process ID: 13176
 
 
 +------------------------------------------------------------------------------------------------------+
@@ -187,8 +187,8 @@ Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
 ; Option         ; Setting                                                                                                       ;
 +----------------+---------------------------------------------------------------------------------------------------------------+
 ; JTAG usercode  ; 0xFFFFFFFF                                                                                                    ;
-; Checksum       ; 0x06EA840D                                                                                                    ;
-; Design hash    ; 3277686C43E2A18D1E46DB207BB133D0A5E7E52AAB746D25ED00F4DDB7781FE7                                              ;
+; Checksum       ; 0x06F57698                                                                                                    ;
+; Design hash    ; 063AE6BD9A19D73C9F3F21EE222CF2415F45DBCC79C246341F5D16098CF2F070                                              ;
 ; HPS IO hash    ; 0000111122223333444455556666777788889999AAAABBBBCCCCDDDDEEEEFFFF                                              ;
 +----------------+---------------------------------------------------------------------------------------------------------------+
 
