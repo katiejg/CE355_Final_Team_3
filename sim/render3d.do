@@ -58,8 +58,13 @@ file mkdir $outdir
 set log $tb
 if {$extra ne ""} { append log "_" [string map {-g "" = "" " " "_"} $extra] }
 transcript file $outdir/$log.log
-onerror {quit -code 1 -f}
-onbreak {quit -f}
+# batch (-c): quit at the end or on any error. GUI: stay open to look at waves.
+if {[batch_mode]} {
+    onerror {quit -code 1 -f}
+    onbreak {quit -f}
+} else {
+    onbreak {resume}
+}
 
 if {[file exists work]} { vdel -lib work -all }
 vlib work
@@ -100,10 +105,16 @@ vcom -2008 -work work \
     $R/tb/tb_image_processor.vhd \
     $R/tb/tb_cursor_control.vhd
 
-eval vsim -gDATA=../vhdl/render3d/tb_data/$shape/ -gOUT_DIR=$outdir/ $extra work.$tb
+# GUI: keep internal signals visible for the wave window (vopt hides them)
+set acc ""
+if {![batch_mode]} { set acc "-voptargs=+acc" }
+eval vsim $acc -gDATA=../vhdl/render3d/tb_data/$shape/ -gOUT_DIR=$outdir/ $extra work.$tb
 # numeric_std warns whenever a combinational process sees an unset ('X') RAM
 # output between clock edges (thousands per run, never used). Silence them so
 # real messages stand out; results are checked by compare.py anyway.
 set NumericStdNoWarnings 1
+# GUI only: load wave_<tb>.do if there is one (signals for the report figures)
+if {![batch_mode] && [file exists wave_$tb.do]} { do wave_$tb.do }
 run -all
-quit -f
+if {[batch_mode]} { quit -f }
+if {![batch_mode]} { wave zoom full }
