@@ -11,7 +11,7 @@ Satviki Madaan, Katie Jiang
 Final Project for COMP_ENG 355 (Fall 2026)
 
 # System Architecture
-![Initial Design Architecture](./docs/assets/diagram.svg)
+![Top Level Block Diagram](./docs/assets/CE355_Draw_in_3D.png)
 
 ## VHDL Files
 Every block is one VHDL file. A block inside another is instantiated by it.
